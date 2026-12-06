@@ -210,3 +210,16 @@ figcaption a{flex:none}
 }
 .prose .rl{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink)}
 .prose .rl .m{display:block;color:var(--amber);margin-bottom:6px}
+
+/* floating vertical profile rail (desktop and tablet) */
+.rail{position:fixed;z-index:15;top:50%;left:calc((var(--gut) - 44px) / 2);transform:translateY(-50%)}
+.rail ul{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px;width:44px;background:rgba(9,9,10,.82);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.rail ul::before,.rail ul::after{content:"";width:1px;height:28px;background:var(--line)}
+.rail ul::before{margin-bottom:6px}.rail ul::after{margin-top:6px}
+.rail a{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--soft)}
+.rail a:hover,.rail a:focus-visible{color:var(--amber)}
+.rail a:focus-visible{outline-offset:0}
+.rail .tip{position:absolute;left:52px;top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:7px 10px;background:#09090a;border:1px solid var(--line);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.rail a:hover .tip,.rail a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+.bc{display:none}
+@media (max-width:860px){.rail{display:none}.bc{display:block}}
