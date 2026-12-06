@@ -1,0 +1,74 @@
+---
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/inter/300.css';
+import '@fontsource/inter/400.css';
+import '../styles/global.css';
+import { person, nav } from '../data/site';
+
+interface Props { title?: string; description?: string; current?: string; footer?: boolean }
+const { title, description = person.description, current = '', footer = true } = Astro.props;
+const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · Geotechnical earthquake engineering`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = new URL('/og.jpg', Astro.site).href;
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta name="theme-color" content="#09090a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={og}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip m" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand m halo" href="/">{person.short}</a>
+    <nav class="nav m halo" aria-label="Main">
+      <button class="menu m" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+      <ul id="navlist">
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+        <li><a class="acc" href={person.cv}>CV (PDF) ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+  <slot />
+  {footer && (
+    <footer class="foot solid m">
+      <span>© {year} {person.name}</span>
+      <span><a href="/#contact">Contact</a> · <a href={person.cv}>CV (PDF)</a></span>
+    </footer>
+  )}
+  <script is:inline>
+    (function(){
+      var nav=document.querySelector('.nav'),btn=nav&&nav.querySelector('.menu');
+      if(!btn)return;
+      function set(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':'';}
+      btn.addEventListener('click',function(){var o=btn.getAttribute('aria-expanded')!=='true';set(o);if(o){var a=nav.querySelector('ul a');a&&a.focus();}});
+      nav.addEventListener('click',function(e){if(e.target.closest('ul a'))set(false);});
+      document.addEventListener('keydown',function(e){
+        if(!nav.classList.contains('open'))return;
+        if(e.key==='Escape'){set(false);btn.focus();return;}
+        if(e.key==='Tab'){var f=[btn].concat([].slice.call(nav.querySelectorAll('ul a'))),i=f.indexOf(document.activeElement);
+          if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}
+      });
+      matchMedia('(min-width:861px)').addEventListener('change',function(m){if(m.matches)set(false);});
+    })();
+  </script>
+</body>
+</html>

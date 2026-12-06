@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
+import Figure from '../../components/Figure.astro';
+import { projects, pad } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const p = projects[i];
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+const photo = p.slug === 'madhabdi-reconnaissance';
+---
+<Base title={p.title} current="Portfolio" description={p.summary}>
+  <Band crumb={`Portfolio / ${pad(i)}`} crumbHref="/portfolio/" title={p.title} lead={p.summary}>
+    <p class="facts m"><span>Type <b>{p.kind}</b></span><span>Status <b class="acc">{p.status}</b></span>{p.period && <span>Period <b>{p.period}</b></span>}</p>
+  </Band>
+  <main id="main">
+    <section class="sec" aria-labelledby="h-ctx">
+      <h2 class="m" id="h-ctx">Context</h2>
+      <div class="body prose">
+        {p.context.map((t) => <p>{t}</p>)}
+        <p class="rl"><span class="m">My role</span>{p.role}</p>
+      </div>
+    </section>
+    <section class="sec" aria-labelledby="h-meth">
+      <h2 class="m" id="h-meth">Methods</h2>
+      <div class="body"><ol class="steps">{p.methods.map((t) => <li>{t}</li>)}</ol></div>
+    </section>
+    {p.blocks && (
+      <section class="sec" aria-labelledby="h-work">
+        <h2 class="m" id="h-work">{p.blocks.some((b) => b.figs) ? 'Models and evidence' : 'Results'}</h2>
+        <div class="body">
+          {p.blocks.map((b) => (
+            <div class="blk">
+              <header><h3>{b.heading}</h3>{b.tag && <span class="m">{b.tag}</span>}</header>
+              {b.points && <ol class="steps">{b.points.map((t) => <li>{t}</li>)}</ol>}
+              {b.body && <div class="prose" style={b.points ? 'margin-top:18px' : ''}>{b.body.map((t) => <p>{t}</p>)}</div>}
+              {b.figs && <div class="figs">{b.figs.map((f) => <Figure fig={f} />)}</div>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {(p.evidence || p.evidenceNote) && (
+      <section class="sec" aria-labelledby="h-ev">
+        <h2 class="m" id="h-ev">Evidence</h2>
+        <div class="body">
+          {p.evidenceNote && <p class="note">{p.evidenceNote}</p>}
+          {p.evidence && <div class="figs" style="margin-top:28px">{p.evidence.map((f) => <Figure fig={f} photo={photo} />)}</div>}
+        </div>
+      </section>
+    )}
+    <section class="sec" aria-labelledby="h-pub">
+      <h2 class="m" id="h-pub">Publication status</h2>
+      <div class="body"><p class="cite">{p.publication}</p></div>
+    </section>
+    <section class="sec" aria-labelledby="h-out">
+      <h2 class="m" id="h-out">Outputs</h2>
+      <div class="body">
+        <ul class="outs">{p.outputs.map((o) => <li>{o.href ? <a href={o.href} rel="noopener">{o.label} ↗</a> : o.label}</li>)}</ul>
+      </div>
+    </section>
+    <nav class="sec" aria-label="More projects">
+      <h2 class="m">More</h2>
+      <div class="body pager m">
+        <a href={`/portfolio/${prev.slug}/`}>← Previous<b>{prev.title}</b></a>
+        <a class="nx" href={`/portfolio/${next.slug}/`}>Next →<b>{next.title}</b></a>
+      </div>
+    </nav>
+  </main>
+</Base>

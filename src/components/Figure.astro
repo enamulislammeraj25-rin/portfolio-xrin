@@ -1,0 +1,17 @@
+---
+import type { Fig } from '../data/projects';
+interface Props { fig: Fig; photo?: boolean }
+const { fig, photo = false } = Astro.props;
+const kb = fig.pdfKB ? (fig.pdfKB >= 1000 ? `${(fig.pdfKB / 1024).toFixed(1)} MB` : `${fig.pdfKB} KB`) : '';
+---
+<figure>
+  <div class:list={['fimg', { photo }]}>
+    <img src={fig.src} width={fig.w} height={fig.h} alt={fig.alt} loading="lazy" decoding="async">
+  </div>
+  <figcaption>
+    <span>{fig.caption}</span>
+    {fig.pdf && (
+      <a class="m acc" href={fig.pdf} target="_blank" rel="noopener">PDF, {kb} ↗<span class="sr">: {fig.caption} (opens in a new tab)</span></a>
+    )}
+  </figcaption>
+</figure>

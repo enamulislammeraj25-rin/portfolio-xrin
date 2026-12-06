@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, links, interests, education, publications, skills, awards } from '../data/site';
+import { featured, projects, pad } from '../data/projects';
+const year = new Date().getFullYear();
+---
+<Base footer={false}>
+  <link slot="head" rel="preload" as="image" href="/img/bg/bg-contours.webp" imagesrcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <div class="hero">
+    <img class="bgimg" src="/img/bg/bg-contours.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="frame">
+      <div class="mid halo">
+        <h1>{person.nameLines[0]}<br>{person.nameLines[1]} <span class="acc">{person.surname}</span></h1>
+        <p class="role m">{person.role} <span>{person.dept}</span></p>
+      </div>
+      <div class="ctas m">
+        <a class="btn" href="/portfolio/">Explore research</a>
+        <a class="btn ghost" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
+      </div>
+      <div class="bl m halo">{person.location}</div>
+      <div class="bc m halo">{links.map((l) => <a href={l.href} rel="me noopener">{l.label}</a>)}</div>
+      <div class="br m halo"><a href="#contact">Contact ↗</a></div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="sec" id="research" aria-labelledby="h-research">
+      <h2 class="m" id="h-research">Selected research</h2>
+      <div class="body">
+        <ol class="list">
+          {featured.map((p, i) => (
+            <li><a href={`/portfolio/${p.slug}/`}>
+              <span class="m n">{pad(i)}</span>
+              <span><b>{p.title}</b><small>{p.summary}</small></span>
+              <span class="m st">{p.status}<span>{p.kind}</span></span>
+            </a></li>
+          ))}
+        </ol>
+        <a class="more m btn ghost" href="/portfolio/">All {projects.length} projects →</a>
+      </div>
+    </section>
+
+    <section class="sec" id="publications" aria-labelledby="h-pubs">
+      <h2 class="m" id="h-pubs">Publications</h2>
+      <div class="body pubs">
+        {publications.map((g) => (
+          <div>
+            <h3 class="m">{g.group}</h3>
+            <ol>
+              {g.items.map((it) => (
+                <li><span set:html={it.text} /><a class="m" href={it.href}>Project →</a></li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec" id="education" aria-labelledby="h-edu">
+      <h2 class="m" id="h-edu">Education</h2>
+      <div class="body edu">
+        {education.map((e) => (
+          <article>
+            <div>
+              <h3>{e.degree}</h3>
+              <p>{e.school}</p>
+              <p><span class="m">Thesis</span><br><a class="th" href={e.href}>{e.thesis}</a></p>
+              <p>Supervisor: {e.supervisor}</p>
+              {e.note && <p>{e.note}</p>}
+            </div>
+            <div class="meta m">{e.period}<br>{e.grade}<br>{e.place}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec" id="interests" aria-labelledby="h-int">
+      <h2 class="m" id="h-int">Interests and tools</h2>
+      <div class="body split">
+        <ol class="steps">{interests.map((t) => <li>{t}</li>)}</ol>
+        <dl class="kv">
+          {skills.map((s) => (<><dt class="m">{s.k}</dt><dd>{s.v}</dd></>))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="awards" aria-labelledby="h-aw">
+      <h2 class="m" id="h-aw">Awards</h2>
+      <div class="body">
+        <ul class="plain">{awards.map((a) => <li><span>{a.t}</span><span class="m">{a.y}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="ground" id="contact" aria-labelledby="h-contact">
+      <img class="bgimg" src="/img/bg/bg-pointcloud.webp" srcset="/img/bg/bg-pointcloud-sm.webp 1200w, /img/bg/bg-pointcloud.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="gin">
+        <h2 class="m" id="h-contact">Contact</h2>
+        <div class="c">
+          <a class="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
+          <p class="gnote">{person.dept}, Dhaka 1000. Institutional: <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a></p>
+          <div class="gl m">
+            {links.map((l) => <a href={l.href} rel="me noopener">{l.label} ↗</a>)}
+            <a class="acc" href={person.cv}>CV (PDF) ↗</a>
+          </div>
+        </div>
+      </div>
+      <footer class="foot m"><span>© {year} {person.name}</span><span>{person.location}</span></footer>
+    </section>
+  </main>
+</Base>
