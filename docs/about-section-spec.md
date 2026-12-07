@@ -49,3 +49,8 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 - No horizontal overflow and no console errors.
 - Internal links: 25 checked, 0 broken.
 - Tested with reduced motion, with no JS, and with the keyboard (labels are links with visible focus).
+
+
+## Round 12 (7 Dec 2026)
+- Dots back to black and white (contour palette, as in round 10). Photo-colour dots removed.
+- Amber outline retraced from a new person cut-out (seg2.py: GrabCut seeded with a torso/face/neck foreground and a background band beside the head). The old cut-out lost the dark suit shoulders against the dark background, so the line cut into the body. It now follows head, neck and both shoulders.
