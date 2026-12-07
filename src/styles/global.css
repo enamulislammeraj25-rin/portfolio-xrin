@@ -223,3 +223,8 @@ figcaption a{flex:none}
 .rail a:hover .tip,.rail a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
 .bc{display:none}
 @media (max-width:860px){.rail{display:none}.bc{display:block}}
+.rail .tip.lc{text-transform:none;letter-spacing:.02em}
+.irow ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;margin-left:-10px}
+.irow a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--soft);filter:drop-shadow(0 0 6px rgba(9,9,10,.95))}
+.irow .tip{display:none}
+@media (max-width:860px){.ground .scrim{background:linear-gradient(180deg,#09090a 0%,rgba(9,9,10,.94) 40%,rgba(9,9,10,.6) 60%,rgba(9,9,10,0) 80%)}}

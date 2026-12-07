@@ -17,6 +17,7 @@ export const person = {
 export const links = [
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=3FnVQfEAAAAJ&hl=en' },
   { label: 'ORCID', href: 'https://orcid.org/0009-0008-2293-0272' },
+  { label: 'ResearchGate', href: 'https://www.researchgate.net/profile/Md-Enamul-Islam-Meraj' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-enamul-islam-bhuiyan-meraj/' },
 ];
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Rail from '../components/Rail.astro';
 import { person, links, interests, education, publications, skills, awards } from '../data/site';
 import { featured, projects, pad } from '../data/projects';
 const year = new Date().getFullYear();
@@ -20,7 +21,7 @@ const year = new Date().getFullYear();
         <a class="btn ghost" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
       </div>
       <div class="bl m halo">{person.location}</div>
-      <div class="bc m halo">{links.map((l) => <a href={l.href} rel="me noopener">{l.label}</a>)}</div>
+      <div class="bc"><Rail inline /></div>
       <div class="br m halo"><a href="#contact">Contact ↗</a></div>
     </div>
   </div>
