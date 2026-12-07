@@ -2,9 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
+import Background from '../components/Background.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
-import { person, links, education, publications, skills, awards, directions, experience, statement } from '../data/site';
+import { person, links, education, publications, directions } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const jsonld = {
@@ -57,6 +58,11 @@ const jsonld = {
     <section class="sec" id="path" aria-labelledby="h-path">
       <h2 class="m" id="h-path">Path so far</h2>
       <div class="pathwrap"><PathProfile /></div>
+    </section>
+
+    <section class="sec" id="background" aria-labelledby="h-bg">
+      <h2 class="m" id="h-bg">Research background</h2>
+      <div class="bgwrap"><Background /></div>
     </section>
 
     <section class="sec" id="research" aria-labelledby="h-research">
@@ -112,33 +118,6 @@ const jsonld = {
       </div>
     </section>
 
-    <section class="sec" id="experience" aria-labelledby="h-exp">
-      <h2 class="m" id="h-exp">Experience</h2>
-      <div class="body">
-        <div class="edu">
-          {experience.map((x) => (
-            <article>
-              <div>
-                <h3><a href={x.href}>{x.role}</a></h3>
-                <p>{x.org}</p>
-                <p>{x.text}</p>
-              </div>
-              <div class="meta m">{x.period}</div>
-            </article>
-          ))}
-        </div>
-        <div class="split xs">
-          <div>
-            <h3 class="m sub">Methods and tools</h3>
-            <dl class="kv">{skills.map((s) => (<><dt class="m">{s.k}</dt><dd>{s.v}</dd></>))}</dl>
-          </div>
-          <div>
-            <h3 class="m sub">Awards and fellowships</h3>
-            <ul class="plain">{awards.map((a) => <li><span>{a.t}</span><span class="m">{a.y}</span></li>)}</ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="ground" id="contact" aria-labelledby="h-contact">
       <img class="bgimg" src="/img/bg/bg-pointcloud.webp" srcset="/img/bg/bg-pointcloud-sm.webp 1200w, /img/bg/bg-pointcloud.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">

@@ -26,7 +26,7 @@ export const nav = [
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Education', href: '/#education' },
-  { label: 'Experience', href: '/#experience' },
+  { label: 'Background', href: '/#background' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -151,7 +151,7 @@ export const now = { label: 'Now', text: 'M.Sc. thesis on Vs-based liquefaction 
 
 export const recent = [
   { d: 'Oct 2026', t: 'Systematic review on vacuum-based soft soil improvement submitted to Innovative Infrastructure Solutions.', href: '/research/hvdm-review/' },
-  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship.', href: '/#experience' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship.', href: '/#background' },
   { d: 'Nov 2025', t: 'Joined the BUET reconnaissance team after the Madhabdi earthquake.', href: '/research/madhabdi-reconnaissance/' },
   { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024.', href: '/publications/' },
 ];
@@ -192,6 +192,30 @@ export const awards = [
   { t: 'Board Scholarship, Dhaka Education Board (SSC)', y: '2016' },
 ];
 
+// Research background mosaic (home, after Path so far). Facts only from the CV and projects.ts.
+export const grew = [
+  { n: '25 mm', u: 'model piles', t: 'Lateral load tests on level and sloping ground, RUET geotechnical lab', d: '2023–24', href: '/research/pile-sloping-ground/' },
+  { n: '50+', u: 'structures', t: 'Rapid ATC-20 safety checks after the Madhabdi earthquake', d: 'Nov 2025', href: '/research/madhabdi-reconnaissance/' },
+  { n: '1,530 km²', u: 'DMDP area', t: 'Liquefaction mapping of Dhaka from about 400 shear-wave velocity profiles', d: 'M.Sc., 2025 –', href: '/research/dmdp-liquefaction/' },
+  { n: '69', u: 'studies reviewed', t: 'Systematic review of vacuum-based soft-soil improvement, now under peer review', d: 'Submitted Oct 2026', href: '/research/hvdm-review/' },
+];
+export const practice = {
+  field: [
+    { t: 'ATC-20 rapid safety evaluation of damaged buildings, Narsingdi and Narayanganj', href: '/research/madhabdi-reconnaissance/' },
+    { t: 'Electrical resistivity tomography survey on the BUET campus (assisted)', href: '/research/ert-survey/' },
+  ],
+  lab: [
+    { t: 'Model-scale lateral load tests on single piles', href: '/research/pile-sloping-ground/' },
+    { t: 'Direct shear and consolidation tests on sand–TDA mixtures', href: '/research/sand-tda/' },
+    { t: 'Index and engineering property tests', href: '' },
+  ],
+  numerical: {
+    t: 'Published excavation, tunnelling and embankment cases rebuilt in PLAXIS and checked against reported results. Liquefaction hazard with Monte Carlo simulation and GIS. Embankment carbon and cost in openLCA.',
+    href: '/research/plaxis-modelling/',
+    tools: ['PLAXIS 2D/3D', 'GeoStudio SEEP/W', 'ArcGIS Pro', 'Python', 'openLCA', 'AutoCAD'],
+  },
+};
+
 // About Me (text A, approved 7 Dec 2026). Typed on screen; the full text is always in the page for screen readers and no-JS.
 export const aboutMe = {
   lead: 'Most of what we build rests on soil, and soil rarely behaves the way a drawing assumes. I study how it behaves, and how to make it behave better.',
@@ -209,7 +233,7 @@ export const path = [
   { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024', href: '/publications/' },
   { d: 'May 2025', t: 'Began M.Sc. Engg. at BUET', href: '/research/dmdp-liquefaction/' },
   { d: 'Nov 2025', t: 'Madhabdi earthquake reconnaissance', href: '/research/madhabdi-reconnaissance/' },
-  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship', href: '/#experience' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship', href: '/#background' },
   { d: 'Oct 2026', t: 'Systematic review submitted for peer review', href: '/research/hvdm-review/' },
   { d: 'Feb 2027', t: 'M.Sc. thesis expected', href: '/research/dmdp-liquefaction/', future: true },
   { d: 'Next', t: 'A PhD position', href: '/#contact', future: true },

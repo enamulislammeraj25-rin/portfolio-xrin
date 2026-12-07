@@ -1,0 +1,43 @@
+---
+// Research background: one outlined block made of boxes of different sizes (not a stack of cards).
+// Big box = how the work grew in scale; the others = field, lab, numerical, current role, recognition.
+import { grew, practice, experience, awards } from '../data/site';
+const role = experience[0];
+---
+<div class="bg-grid">
+  <div class="bx bx-grew">
+    <h3 class="m">How the work grew</h3>
+    <ol class="grew">
+      {grew.map((g) => (
+        <li><a href={g.href}>
+          <span class="gn"><b>{g.n}</b><span class="m">{g.u}</span></span>
+          <span class="gt">{g.t}<span class="m">{g.d}</span></span>
+        </a></li>
+      ))}
+    </ol>
+  </div>
+  <div class="bx bx-field">
+    <h3 class="m">Field</h3>
+    <ul class="bxl">{practice.field.map((f) => <li><a href={f.href}>{f.t}</a></li>)}</ul>
+  </div>
+  <div class="bx bx-lab">
+    <h3 class="m">Laboratory</h3>
+    <ul class="bxl">{practice.lab.map((f) => <li>{f.href ? <a href={f.href}>{f.t}</a> : f.t}</li>)}</ul>
+  </div>
+  <div class="bx bx-num">
+    <h3 class="m">Numerical and computational</h3>
+    <p><a href={practice.numerical.href}>{practice.numerical.t}</a></p>
+    <ul class="tools m" aria-label="Software and programming">{practice.numerical.tools.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="bx bx-role">
+    <h3 class="m">Now</h3>
+    <p class="rl"><a href={role.href}>{role.role}</a></p>
+    <p>{role.org}</p>
+    <p class="m dt">Since Dec 2025</p>
+    <p class="sup">Supervisor: Prof. Dr. Mehedi Ahmed Ansary</p>
+  </div>
+  <div class="bx bx-aw">
+    <h3 class="m">Recognition</h3>
+    <ul class="aw">{awards.map((a) => <li><span>{a.t}</span><span class="m">{a.y}</span></li>)}</ul>
+  </div>
+</div>
