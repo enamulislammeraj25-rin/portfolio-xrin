@@ -22,6 +22,7 @@ export const links = [
 ];
 
 export const nav = [
+  { label: 'About', href: '/#about' },
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Education', href: '/#education' },
@@ -189,4 +190,34 @@ export const awards = [
   { t: 'Postgraduate Fellowship, BUET', y: '2025' },
   { t: 'Technical Education Scholarship, Bangladesh Technical Education Board', y: '2019 – 2022' },
   { t: 'Board Scholarship, Dhaka Education Board (SSC)', y: '2016' },
+];
+
+// About: third person, no pronouns, facts from the approved CV only.
+export const about = {
+  paras: [
+    'Meraj is a geotechnical researcher and Postgraduate Fellow in the Department of Civil Engineering at BUET, Dhaka, working with Prof. Dr. Mehedi Ahmed Ansary.',
+    'The M.Sc. thesis applies shear wave velocity methods to about 400 downhole Vs profiles across the 1,530 km² DMDP area: deterministic triggering, Monte Carlo treatment of uncertainty, and GIS mapping of where liquefaction would show at the surface and how severely.',
+    'The work began in the RUET geotechnical laboratory with model-scale lateral load tests on piles in level and sloping sand. It has since widened to finite-element modelling in PLAXIS, a systematic review of vacuum-based soil improvement, life cycle assessment of road embankments and, after the November 2025 Madhabdi earthquake, rapid safety evaluations of more than 50 structures.',
+  ],
+  facts: [
+    { k: 'Based in', v: 'Dhaka, Bangladesh' },
+    { k: 'Position', v: 'Postgraduate Fellow, BUET, since December 2025' },
+    { k: 'Degrees', v: 'M.Sc. Engg. (Civil and Geotechnical), BUET, expected February 2027. B.Sc. in Civil Engineering, RUET, 2024.' },
+    { k: 'Works with', v: 'PLAXIS 2D/3D, ArcGIS Pro, Python, openLCA, laboratory and field testing' },
+    { k: 'Looking for', v: 'PhD opportunities', href: '#contact' },
+  ],
+};
+
+// Path: a real sequence, in date order. `now` marks today's position between two steps.
+export const path = [
+  { d: 'Feb 2019', t: 'Began B.Sc. in Civil Engineering at RUET', href: '/#education' },
+  { d: '2023–24', t: 'Lateral load tests on model piles, RUET geotechnical lab', href: '/research/pile-sloping-ground/' },
+  { d: 'Apr 2024', t: 'Completed the B.Sc., CGPA 3.63', href: '/#education' },
+  { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024', href: '/publications/' },
+  { d: 'May 2025', t: 'Began M.Sc. Engg. at BUET', href: '/research/dmdp-liquefaction/' },
+  { d: 'Nov 2025', t: 'Madhabdi earthquake reconnaissance', href: '/research/madhabdi-reconnaissance/' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship', href: '/#experience' },
+  { d: 'Oct 2026', t: 'Systematic review submitted for peer review', href: '/research/hvdm-review/' },
+  { d: 'Feb 2027', t: 'M.Sc. thesis expected', href: '/research/dmdp-liquefaction/', future: true },
+  { d: 'Next', t: 'A PhD position', href: '/#contact', future: true },
 ];

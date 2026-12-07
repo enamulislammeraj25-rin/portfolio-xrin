@@ -1,0 +1,54 @@
+---
+// "Path so far": the timeline drawn as a ground profile. Steps are evenly spaced (not to time scale);
+// the line is solid up to "Now" and dashed after it. Phones get a vertical list.
+import { path } from '../data/site';
+const n = path.length;
+const nowAt = path.findIndex((p) => p.future) - 0.5; // between the last past step and the first future one
+const X = (i: number) => ((i + 0.5) / (n + 1)) * 1000; // one spare column on the right: the line runs on past "Next"
+// Deterministic gentle relief, in viewBox units (0–1000 by 0–100).
+const Y = (x: number) => 52 + 15 * Math.sin(x / 118 + 0.6) + 7 * Math.sin(x / 47 + 1.9) + 3 * Math.sin(x / 19);
+const line = (a: number, b: number) => {
+  let d = '';
+  for (let x = a; x <= b + 0.01; x += 4) d += (d ? 'L' : 'M') + x.toFixed(1) + ',' + Y(x).toFixed(2);
+  return d;
+};
+const xNow = X(nowAt);
+const solid = line(0, xNow);
+const dashed = line(xNow, 1000);
+const area = line(0, 1000) + 'L1000,100L0,100Z';
+const pct = (v: number) => v.toFixed(3) + '%';
+---
+<div class="path" data-path style={`--n:${n + 1}`}>
+  <div class="path-draw" aria-hidden="true">
+    <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+      <defs><linearGradient id="pathfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f1ec" stop-opacity=".07"/><stop offset="1" stop-color="#f2f1ec" stop-opacity="0"/></linearGradient></defs>
+      <path class="path-area" d={area} fill="url(#pathfill)" />
+      <path class="path-solid" d={solid} vector-effect="non-scaling-stroke" />
+      <path class="path-dash" d={dashed} vector-effect="non-scaling-stroke" />
+    </svg>
+    {path.map((p, i) => <span class:list={['path-node', { f: p.future }]} data-i={i} style={`left:${pct(X(i) / 10)};top:${pct(Y(X(i)))};--d:${(1.8 * X(i) / 1000).toFixed(2)}s`}></span>)}
+    <span class="path-now" style={`left:${pct(xNow / 10)};top:${pct(Y(xNow))};--d:${(1.8 * xNow / 1000).toFixed(2)}s`}><b class="m">Now</b></span>
+  </div>
+  <ol class="path-steps">
+    {path.map((p, i) => (
+      <li class:list={[i % 2 ? 'dn' : 'up', { f: p.future }]} style={`--i:${i};--y:${(Y(X(i))/100).toFixed(3)}`}>
+        <a href={p.href} data-i={i}><span class="m">{p.d}</span>{p.t}</a>
+      </li>
+    ))}
+  </ol>
+</div>
+<script is:inline>
+(function(){
+  var root=document.querySelector('[data-path]'); if(!root) return;
+  var nodes=root.querySelectorAll('.path-node');
+  root.querySelectorAll('.path-steps a').forEach(function(a){
+    var n=nodes[+a.dataset.i];
+    function on(){ n.classList.add('hot'); } function off(){ n.classList.remove('hot'); }
+    a.addEventListener('mouseenter',on); a.addEventListener('mouseleave',off); a.addEventListener('focus',on); a.addEventListener('blur',off);
+  });
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  root.classList.add('pre');
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); requestAnimationFrame(function(){ root.classList.add('drawn'); }); } },{rootMargin:'0px 0px -25% 0px'});
+  io.observe(root);
+})();
+</script>

@@ -1,0 +1,42 @@
+# About section: handoff spec
+
+Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`about`, `path`, `statement`, `now`).
+
+## Structure
+| Row | Desktop (4-col grid, 8vw gutters) | Phone (<860px) |
+|---|---|---|
+| 1 | Label "About" (col 1), statement (cols 2–4), Inter 300, clamp(28px, 3.1vw, 46px) | Stacked |
+| 2 | Portrait point cloud (cols 1–2, max 620px, sticky top 40px). Bio + Now line + facts list (cols 3–4) | Portrait, then text |
+| 3 | "Path so far" ground profile (cols 1–4) | Vertical list with node line |
+
+## Components
+**PortraitCloud.astro** (inline JS, about 3 KB)
+- No JS: the plain photo `<img>`, which holds the alt text.
+- With JS: the photo is sampled to a halftone point cloud on a canvas.
+  - Contrast stretch: 36th–99.5th percentile, gamma 0.8.
+  - Dot radius is proportional to √L.
+  - Dots are drawn in 7 alpha buckets, with one fill per bucket.
+- Reveal: a single amber scan line, 1.5 s, triggered when the section enters view. It plays once.
+- Pointer: a lens of radius max(46px, 13% of width) shows the real photo, with a 1px amber ring and a few amber dots around it.
+- "Show photo" button cross-fades to the photo in 0.5 s.
+- Reduced motion: no scan; the dots are drawn once. The lens still follows the pointer because it is direct manipulation.
+
+**PathProfile.astro** (inline JS, under 1 KB)
+- Steps are evenly spaced, not to time scale. There are n + 1 columns, so the line continues past "Next".
+- The line is a deterministic sum of sines in an SVG with `preserveAspectRatio="none"` and a non-scaling stroke.
+- Nodes are HTML elements positioned in %, so they stay circular.
+- The line is solid up to Now and dashed after it. Future nodes are dashed.
+- The Now marker is an amber dot with a glow.
+- Labels alternate above and below the line. Each label starts at its node, with a hairline leader to the node (length from `--y`).
+- Hover or focus on a label scales its node and turns it amber.
+- Reveal: a clip-path wipe, 2 s, played once. Nodes fade in with the wipe. Skipped under reduced motion.
+
+## Tokens used
+- Colours: `--ink #f2f1ec`, `--soft #dedcd5`, `--mute #b4b2ab`, `--line rgba(242,241,236,.13)`, `--amber #f2a65a`, background `rgb(var(--bg-rgb))`.
+- Type: labels JetBrains Mono 11–12px uppercase. Body Inter 300, 17px with line-height 1.7. Lead paragraph 20px.
+
+## Checks (7 Dec 2026)
+- Contrast: minimum 9.27:1 on desktop, 9.38:1 on phone and tablet.
+- No horizontal overflow and no console errors.
+- Internal links: 25 checked, 0 broken.
+- Tested with reduced motion, with no JS, and with the keyboard (labels are links with visible focus).
