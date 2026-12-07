@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
-import FitMap from '../components/FitMap.astro';
-import PortraitCloud from '../components/PortraitCloud.astro';
 import PathProfile from '../components/PathProfile.astro';
-import { person, links, education, publications, skills, awards, directions, experience, statement, now, about } from '../data/site';
+import { person, links, education, publications, skills, awards, directions, experience, statement, about } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const jsonld = {
@@ -53,38 +51,39 @@ const jsonld = {
       <h2 class="m" id="h-about">About</h2>
       <div class="body">
         <p class="statement">{statement}</p>
-      </div>
-      <div class="ab-fig"><PortraitCloud /></div>
-      <div class="ab-text">
-        <h3 class="m sub">Questions behind the work</h3>
-        <ol class="qs">
-          {about.questions.map((x) => (
-            <li><a href={x.href}><span class="q">{x.q}</span><span class="e">{x.e}</span></a></li>
+        <h3 class="m sub aq-h">Questions behind the work</h3>
+        <div class="aq">
+          {about.questions.map((x, i) => (
+            <details class="aq-item" name="about-q" open={i === 0}>
+              <summary><span class="aq-q">{x.q}</span><span class="aq-tg" aria-hidden="true"></span></summary>
+              <div class="aq-panel">
+                <div class="aq-col aq-ev">
+                  <h4 class="m">Evidence</h4>
+                  <ul>{x.evidence.map((e) => <li><a href={e.href}>{e.t}</a></li>)}</ul>
+                </div>
+                <div class="aq-col">
+                  <h4 class="m">Methods</h4>
+                  <p>{x.methods}</p>
+                </div>
+                <div class="aq-col aq-next">
+                  <h4 class="m acc">Next question</h4>
+                  <p>{x.next}</p>
+                </div>
+              </div>
+            </details>
           ))}
-        </ol>
-        <h3 class="m sub">How the work is done</h3>
-        <dl class="habits">
-          {about.habits.map((h) => <div><dt>{h.k}</dt><dd><a href={h.href}>{h.v}</a></dd></div>)}
-        </dl>
-        <p class="nowline"><span class="m acc">{now.label}</span><a href={now.href}>{now.text}</a></p>
-        <dl class="kv ab-facts">
-          {about.facts.map((f) => <><dt class="m">{f.k}</dt><dd>{f.href ? <a href={f.href}>{f.v}</a> : f.v}</dd></>)}
-        </dl>
+        </div>
+        <div class="aq-end">
+          <p>Open to PhD opportunities.</p>
+          <a class="btn" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
       </div>
     </section>
 
     <section class="sec" id="path" aria-labelledby="h-path">
       <h2 class="m" id="h-path">Path so far</h2>
       <div class="pathwrap"><PathProfile /></div>
-    </section>
-
-    <section class="sec" id="directions" aria-labelledby="h-dirs">
-      <h2 class="m" id="h-dirs">Directions</h2>
-      <div class="body">
-        <h3 class="m sub fit-h0">How the work connects</h3>
-        <FitMap />
-        <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
-      </div>
     </section>
 
     <section class="sec" id="research" aria-labelledby="h-research">

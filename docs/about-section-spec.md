@@ -54,3 +54,11 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 ## Round 12 (7 Dec 2026)
 - Dots back to black and white (contour palette, as in round 10). Photo-colour dots removed.
 - Amber outline retraced from a new person cut-out (seg2.py: GrabCut seeded with a torso/face/neck foreground and a background band beside the head). The old cut-out lost the dark suit shoulders against the dark background, so the line cut into the body. It now follows head, neck and both shoulders.
+
+## Round 13 (7 Dec 2026): three questions preview
+- About = statement + "Questions behind the work": three native `<details name="about-q">` rows (exclusive accordion, no JS, first open by default).
+- Each question opens to three columns: Evidence (links to project pages), Methods (tools from the CV only), Next question (amber label; draft open questions, not a fixed PhD topic, awaiting Meraj's OK).
+- Closing row: "Open to PhD opportunities." + Download CV + Contact.
+- Cut from home: portrait (for now), habits, facts, Now line, Directions section (FitMap stays on /research/).
+- Motion: height via `::details-content` + `interpolate-size` where supported, instant elsewhere and under reduced motion. Plus turns to minus.
+- Phone: one column; question 22px; buttons in a row.

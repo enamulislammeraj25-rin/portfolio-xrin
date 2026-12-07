@@ -390,26 +390,7 @@ html:not(.js) .fit-hint{display:none}
 
 /* round 5: contour portrait, questions, habits */
 .pc-tg[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
-.qs{list-style:none;margin:0 0 8px;padding:0;counter-reset:q}
-.qs li{border-top:1px solid var(--line)}
-.qs li:first-child{border-top:0}
-.qs a{display:block;padding:20px 0 22px}
-.qs li:first-child a{padding-top:4px}
-.qs .q{display:block;font:300 clamp(21px,1.75vw,27px)/1.28 var(--sans);letter-spacing:-.006em;color:var(--ink);max-width:24em;text-wrap:balance}
-.qs .e{display:block;margin-top:10px;color:var(--mute);font-size:15px;line-height:1.55;max-width:40em}
-.qs a:hover .q,.qs a:focus-visible .q{color:var(--amber)}
-.qs a:hover .e{color:var(--soft)}
-.habits{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.habits div{border-top:1px solid var(--line);padding:16px 0 18px}
-.habits dt{font:500 22px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.01em;color:var(--ink)}
-.habits dd{margin:8px 0 0;font-size:15px;line-height:1.55}
-.habits dd a{color:var(--soft)}.habits dd a:hover{color:var(--amber)}
-.ab-text .sub{margin-top:56px}
-.ab-text .sub:first-child{margin-top:0}
-.ab-text .nowline{margin:52px 0 36px}
 @media (max-width:860px){
-  .habits{grid-template-columns:minmax(0,1fr)}
-  .qs .q{font-size:21px}
   .pc-frame{cursor:auto}
 }
 
@@ -419,3 +400,46 @@ html:not(.js) .fit-hint{display:none}
 .pc-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;touch-action:pan-y}
 .pc.on .pc-img{opacity:0}.pc.on .pc-cv{opacity:1}
 .pc.on.photo .pc-img{opacity:1}.pc.on.photo .pc-cv{opacity:0;pointer-events:none}
+
+/* round 13: About = three questions (details/summary, exclusive accordion, no JS) */
+.about .aq-h{margin-top:72px}
+.aq{border-bottom:1px solid var(--line)}
+.aq-item{border-top:1px solid var(--line)}
+.aq-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:24px;align-items:start;padding:28px 0 30px}
+.aq-item summary::-webkit-details-marker{display:none}
+.aq-q{font:300 clamp(24px,2.35vw,36px)/1.2 var(--sans);letter-spacing:-.012em;color:var(--soft);max-width:22em;text-wrap:balance;transition:color .2s ease}
+.aq-item[open] .aq-q{color:var(--ink)}
+.aq-item summary:hover .aq-q{color:var(--amber)}
+.aq-item summary:focus-visible{outline-offset:6px}
+.aq-tg{position:relative;width:44px;height:44px;border:1px solid var(--line);margin-top:2px;transition:border-color .2s ease}
+.aq-tg::before,.aq-tg::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--ink);transition:transform .25s ease}
+.aq-tg::after{transform:rotate(90deg)}
+.aq-item[open] .aq-tg{border-color:var(--amber)}
+.aq-item[open] .aq-tg::after{transform:rotate(0deg)}
+.aq-item[open] .aq-tg::before,.aq-item[open] .aq-tg::after{background:var(--amber)}
+.aq-item summary:hover .aq-tg{border-color:var(--amber)}
+.aq-panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding:2px 68px 40px 0}
+.aq-col h4{margin:0 0 12px;color:var(--mute);font-weight:400}
+.aq-col h4.acc{color:var(--amber)}
+.aq-col p{margin:0;color:var(--soft);font-size:15px;line-height:1.6}
+.aq-ev ul{list-style:none;margin:0;padding:0}
+.aq-ev li+li{margin-top:12px}
+.aq-ev a{color:var(--soft);font-size:15px;line-height:1.55;border-bottom:1px solid var(--line);transition:color .2s ease,border-color .2s ease}
+.aq-ev a:hover{color:var(--amber);border-color:var(--amber)}
+.aq-next p{color:var(--ink);font-size:17px;line-height:1.5}
+.aq-end{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:40px}
+.aq-end p{margin:0 12px 0 0;color:var(--ink);font-size:18px}
+@supports (interpolate-size:allow-keywords){
+  .aq{interpolate-size:allow-keywords}
+  .aq-item::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+  .aq-item[open]::details-content{block-size:auto}
+}
+@media (max-width:1100px){.aq-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aq-ev{grid-column:1/-1}}
+@media (max-width:860px){
+  .about .aq-h{margin-top:48px}
+  .aq-item summary{grid-template-columns:minmax(0,1fr) 44px;gap:16px;padding:22px 0}
+  .aq-q{font-size:22px}
+  .aq-panel{grid-template-columns:minmax(0,1fr);gap:26px;padding:0 0 30px}
+  .aq-end p{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){.aq-item::details-content,.aq-tg::before,.aq-tg::after{transition:none!important}}
