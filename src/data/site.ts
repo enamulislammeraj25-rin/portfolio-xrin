@@ -194,9 +194,9 @@ export const awards = [
 
 // About Me (text A, approved 7 Dec 2026). Typed on screen; the full text is always in the page for screen readers and no-JS.
 export const aboutMe = {
-  lead: 'When an earth\u00adquake hits a city built on soft ground, the ground itself can fail. That is the problem I work on.',
+  lead: 'Most of what we build rests on soil, and soil rarely behaves the way a drawing assumes. I study how it behaves, and how to make it behave better.',
   body: [
-    'At BUET, where I am a Post\u00adgrad\u00adu\u00adate Fellow, my M.Sc. thesis maps lique\u00adfac\u00adtion across Dhaka\u2019s 1,530 km\u00b2 DMDP area from about 400 shear-wave ve\u00adloc\u00adi\u00adty pro\u00adfiles, and tests how cer\u00adtain such a map can be. After the 2025 Mad\u00adhabdi earth\u00adquake, I was part of the BUET team that carried out rapid safety checks on more than 50 struc\u00adtures. I also model ex\u00adca\u00adva\u00adtions and em\u00adbank\u00adments in PLAXIS and study lower-car\u00adbon ground im\u00adprove\u00adment.',
+    'At BUET, where I am a Post\u00adgrad\u00adu\u00adate Fellow, my M.Sc. thesis maps lique\u00adfac\u00adtion across Dhaka\u2019s 1,530 km\u00b2 DMDP area from about 400 shear-wave ve\u00adloc\u00adi\u00adty pro\u00adfiles. Along\u00adside it, I have a sys\u00adtem\u00adat\u00adic review of vacuum-based soft-soil im\u00adprove\u00adment under peer review, and I am com\u00adpar\u00ading the carbon and cost of re\u00adin\u00adforced and con\u00adven\u00adtion\u00adal road em\u00adbank\u00adments, testing sand mixed with tyre-derived ag\u00adgre\u00adgate, and mod\u00adel\u00adling ex\u00adca\u00adva\u00adtions in PLAXIS. After the 2025 Mad\u00adhabdi earth\u00adquake, I joined BUET\u2019s rapid safety checks on more than 50 struc\u00adtures.',
     'I am looking for a PhD position.',
   ],
 };
