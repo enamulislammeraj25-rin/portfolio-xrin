@@ -75,3 +75,8 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 - Only the rectangle around the cursor and live ripples is recomputed and repainted. The loop stops when the cursor rests or leaves; it pauses when the hero is off screen.
 - Phones, touch screens, reduced motion and no-JS keep the still image (checked).
 - Also fixed: nav labels ran together at 1280 px (nav now spans columns 2-4, no wrapping).
+
+## Round 16 (7 Dec 2026)
+- Background: user-supplied amber-contour rock image, graded to #17181B (tools rockbg.py), edges faded, top-left glow removed. Served as about-bg-{900,1600,2400}.webp. Source and licence still to be confirmed by the user before going live.
+- Portrait: photo no. 3 as warm sand grain (copper, amber, ivory by brightness) with amber outline grains (grain3.py). Flattened on charcoal, `mix-blend-mode: lighten` + edge masks so no box shows.
+- Text: one near-opaque panel (.88 desktop, .97 phone) with amber corner brackets. Only the lead sentence types (~3 s); the body fades in; typing runs once per session; reduced motion shows everything at once.
