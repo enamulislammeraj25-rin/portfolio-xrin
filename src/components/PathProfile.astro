@@ -22,11 +22,18 @@ const pct = (v: number) => v.toFixed(3) + '%';
   <div class="path-draw" aria-hidden="true">
     <svg viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
       <defs><linearGradient id="pathfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f1ec" stop-opacity=".07"/><stop offset="1" stop-color="#f2f1ec" stop-opacity="0"/></linearGradient></defs>
+      <defs>
+        <linearGradient id="pathwarm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={xNow} y2="0"><stop offset="0" stop-color="#f2f1ec"/><stop offset=".55" stop-color="#f2f1ec"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
+        <filter id="pathblur" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        <clipPath id="pathhi"><rect class="path-hirect" x="0" y="-60" width="0" height="220"/></clipPath>
+      </defs>
       <path class="path-area" d={area} fill="url(#pathfill)" />
-      <path class="path-solid" d={solid} vector-effect="non-scaling-stroke" />
+      <path class="path-glow" d={solid} filter="url(#pathblur)" />
+      <path class="path-solid" d={solid} stroke="url(#pathwarm)" vector-effect="non-scaling-stroke" />
+      <path class="path-hi" d={line(0, 1000)} clip-path="url(#pathhi)" vector-effect="non-scaling-stroke" />
       <path class="path-dash" d={dashed} vector-effect="non-scaling-stroke" />
     </svg>
-    {path.map((p, i) => <span class:list={['path-node', { f: p.future }]} data-i={i} style={`left:${pct(X(i) / 10)};top:${pct(Y(X(i)))};--d:${(1.8 * X(i) / 1000).toFixed(2)}s`}></span>)}
+    {path.map((p, i) => <span class:list={['path-node', { f: p.future }]} data-i={i} data-x={X(i).toFixed(1)} style={`left:${pct(X(i) / 10)};top:${pct(Y(X(i)))};--d:${(1.8 * X(i) / 1000).toFixed(2)}s`}></span>)}
     <span class="path-now" style={`left:${pct(xNow / 10)};top:${pct(Y(xNow))};--d:${(1.8 * xNow / 1000).toFixed(2)}s`}><b class="m">Now</b></span>
   </div>
   <ol class="path-steps">
@@ -43,7 +50,8 @@ const pct = (v: number) => v.toFixed(3) + '%';
   var nodes=root.querySelectorAll('.path-node');
   root.querySelectorAll('.path-steps a').forEach(function(a){
     var n=nodes[+a.dataset.i];
-    function on(){ n.classList.add('hot'); } function off(){ n.classList.remove('hot'); }
+    var hr=root.querySelector('.path-hirect');
+    function on(){ n.classList.add('hot'); if(hr) hr.style.width=n.dataset.x+'px'; } function off(){ n.classList.remove('hot'); if(hr) hr.style.width='0px'; }
     a.addEventListener('mouseenter',on); a.addEventListener('mouseleave',off); a.addEventListener('focus',on); a.addEventListener('blur',off);
   });
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
