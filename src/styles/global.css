@@ -420,7 +420,6 @@ html:not(.js) .fit-hint{display:none}
 .am-panel.glass::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
 /* both versions: a dark halo hugs each letter so text never melts into a glowing line */
 .am-panel{text-shadow:0 0 2px rgba(var(--bg-rgb),.9),0 0 10px rgba(var(--bg-rgb),.85),0 0 22px rgba(var(--bg-rgb),.6)}
-.am-panel.bare{text-shadow:0 0 2px rgb(var(--bg-rgb)),0 0 7px rgba(var(--bg-rgb),.95),0 0 16px rgba(var(--bg-rgb),.9),0 0 30px rgba(var(--bg-rgb),.7)}
 .am-panel h2{margin:0 0 26px;color:var(--mute);font-weight:400}
 .am-copy{position:relative;font-family:"Newsreader Variable",Georgia,serif;font-optical-sizing:auto}
 .am-copy p{margin:0 0 18px;font-size:19.5px;line-height:1.62;font-weight:380;color:var(--soft);text-align:justify;text-align-last:left;hyphens:manual}
