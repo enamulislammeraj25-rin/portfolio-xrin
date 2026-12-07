@@ -1,0 +1,22 @@
+{
+  "$description": "Site design tokens (W3C DTCG format). Mirrors :root in src/styles/global.css. Import into Figma variables with a DTCG-compatible plugin such as Tokens Studio.",
+  "color": {
+    "bg":    { "$type": "color", "$value": "#09090a", "$description": "Page background (--bg-rgb 9,9,10). Navy option pending: #0b1322" },
+    "ink":   { "$type": "color", "$value": "#f2f1ec", "$description": "Primary text" },
+    "soft":  { "$type": "color", "$value": "#dedcd5", "$description": "Body text" },
+    "mute":  { "$type": "color", "$value": "#b4b2ab", "$description": "Secondary text and labels" },
+    "line":  { "$type": "color", "$value": "#f2f1ec21", "$description": "Hairline rules (13% ink)" },
+    "amber": { "$type": "color", "$value": "#f2a65a", "$description": "Single accent: links on hover, Now, status" }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Barlow Condensed", "Arial Narrow", "sans-serif"] },
+    "body":    { "$type": "fontFamily", "$value": ["Inter", "system-ui", "sans-serif"] },
+    "mono":    { "$type": "fontFamily", "$value": ["JetBrains Mono", "ui-monospace", "monospace"] }
+  },
+  "size": {
+    "gutter": { "$type": "dimension", "$value": "8vw" },
+    "pad":    { "$type": "dimension", "$value": "14px" },
+    "label":  { "$type": "dimension", "$value": "12px" },
+    "body":   { "$type": "dimension", "$value": "16px" }
+  }
+}

@@ -192,18 +192,23 @@ export const awards = [
   { t: 'Board Scholarship, Dhaka Education Board (SSC)', y: '2016' },
 ];
 
-// About: third person, no pronouns, facts from the approved CV only.
+// About: not a biography. The questions behind the work, and how it is done, each tied to evidence in the CV.
 export const about = {
-  paras: [
-    'Meraj is a geotechnical researcher and Postgraduate Fellow in the Department of Civil Engineering at BUET, Dhaka, working with Prof. Dr. Mehedi Ahmed Ansary.',
-    'The M.Sc. thesis applies shear wave velocity methods to about 400 downhole Vs profiles across the 1,530 km² DMDP area: deterministic triggering, Monte Carlo treatment of uncertainty, and GIS mapping of where liquefaction would show at the surface and how severely.',
-    'The work began in the RUET geotechnical laboratory with model-scale lateral load tests on piles in level and sloping sand. It has since widened to finite-element modelling in PLAXIS, a systematic review of vacuum-based soil improvement, life cycle assessment of road embankments and, after the November 2025 Madhabdi earthquake, rapid safety evaluations of more than 50 structures.',
+  questions: [
+    { q: 'Where will soft ground in Dhaka liquefy in a strong earthquake, and how sure can a map be?', e: 'M.Sc. thesis: about 400 downhole Vs profiles across the 1,530 km² DMDP area, with Monte Carlo uncertainty.', href: '/research/dmdp-liquefaction/' },
+    { q: 'What does the field show that a model misses?', e: 'Madhabdi earthquake reconnaissance, an ERT survey, and PLAXIS models checked against published cases.', href: '/research/madhabdi-reconnaissance/' },
+    { q: 'Can weak ground be made safe at lower cost and carbon?', e: 'A systematic review of vacuum-based improvement, life cycle assessment of embankments, and sand–TDA tests.', href: '/research/hvdm-review/' },
+  ],
+  habits: [
+    { k: 'Field first', v: 'Rapid safety evaluations of more than 50 structures after the 21 November 2025 earthquake.', href: '/research/madhabdi-reconnaissance/' },
+    { k: 'Models checked', v: 'PLAXIS 2D/3D models of published excavation and embankment cases, compared with reported results.', href: '/research/plaxis-modelling/' },
+    { k: 'Uncertainty stated', v: 'Deterministic, probabilistic and Bayesian liquefaction methods compared on the same data.', href: '/research/dmdp-liquefaction/' },
+    { k: 'Reading systematic', v: '860 records screened to 69 studies in a PRISMA-guided review, now under peer review.', href: '/research/hvdm-review/' },
   ],
   facts: [
     { k: 'Based in', v: 'Dhaka, Bangladesh' },
     { k: 'Position', v: 'Postgraduate Fellow, BUET, since December 2025' },
     { k: 'Degrees', v: 'M.Sc. Engg. (Civil and Geotechnical), BUET, expected February 2027. B.Sc. in Civil Engineering, RUET, 2024.' },
-    { k: 'Works with', v: 'PLAXIS 2D/3D, ArcGIS Pro, Python, openLCA, laboratory and field testing' },
     { k: 'Looking for', v: 'PhD opportunities', href: '#contact' },
   ],
 };

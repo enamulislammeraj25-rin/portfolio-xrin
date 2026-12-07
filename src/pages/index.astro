@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import FitMap from '../components/FitMap.astro';
-import PortraitCloud from '../components/PortraitCloud.astro';
+import PortraitContour from '../components/PortraitContour.astro';
 import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, skills, awards, directions, experience, statement, now, about } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
@@ -54,18 +54,28 @@ const jsonld = {
       <div class="body">
         <p class="statement">{statement}</p>
       </div>
-      <div class="ab-fig"><PortraitCloud /></div>
+      <div class="ab-fig"><PortraitContour /></div>
       <div class="ab-text">
-        {about.paras.map((t) => <p>{t}</p>)}
+        <h3 class="m sub">Questions behind the work</h3>
+        <ol class="qs">
+          {about.questions.map((x) => (
+            <li><a href={x.href}><span class="q">{x.q}</span><span class="e">{x.e}</span></a></li>
+          ))}
+        </ol>
+        <h3 class="m sub">How the work is done</h3>
+        <dl class="habits">
+          {about.habits.map((h) => <div><dt>{h.k}</dt><dd><a href={h.href}>{h.v}</a></dd></div>)}
+        </dl>
         <p class="nowline"><span class="m acc">{now.label}</span><a href={now.href}>{now.text}</a></p>
         <dl class="kv ab-facts">
           {about.facts.map((f) => <><dt class="m">{f.k}</dt><dd>{f.href ? <a href={f.href}>{f.v}</a> : f.v}</dd></>)}
         </dl>
       </div>
-      <div class="ab-path">
-        <h3 class="m sub" id="h-path">Path so far</h3>
-        <PathProfile />
-      </div>
+    </section>
+
+    <section class="sec" id="path" aria-labelledby="h-path">
+      <h2 class="m" id="h-path">Path so far</h2>
+      <div class="pathwrap"><PathProfile /></div>
     </section>
 
     <section class="sec" id="directions" aria-labelledby="h-dirs">
