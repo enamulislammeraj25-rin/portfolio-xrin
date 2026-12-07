@@ -10,12 +10,12 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 | 3 | "Path so far" ground profile (cols 1–4) | Vertical list with node line |
 
 ## Components
-**PortraitContour.astro** (round 5, replaces the point cloud; inline JS under 1 KB)
+**PortraitContour.astro** (rounds 5–6, REMOVED 7 Dec: user chose the point cloud)
 - Art (round 6): `public/img/portrait-contours.webp` (1266x1280, 220 KB; 633 px version 80 KB), made by `portrait-contours.py` (copy in project files, site-build/). The settings match the landing page exactly: closed contours of a terrain field (60 levels), thin lines at 33% opacity, every 5th line an index contour at 60%, and one amber contour, which is the longest line at that level and traces the silhouette. The field is landing-page fbm terrain plus a person-shaped rise (GrabCut mask, blurred) plus light face detail from the photo. Underneath sits a faint brightness tint of the photo (30%), like hypsometric tint on a map.
 - Reveal: clip-path wipe from bottom to top, 1.8 s, once. Lens: the photo under the pointer through an 84 px CSS radial mask with a 1 px amber ring. "Show photo" button (aria-pressed) shows the whole photo. Frame edges fade by mask.
 - About content now: "Questions behind the work" (3, each linked to evidence), "How the work is done" (4 habits with evidence), Now line, facts. "Path so far" is its own section (#path).
 
-**PortraitCloud.astro** (round 4, removed; notes kept for reference)
+**PortraitCloud.astro** (CURRENT, restored in round 7)
 - No JS: the plain photo `<img>`, which holds the alt text.
 - With JS: the photo is sampled to a halftone point cloud on a canvas.
   - Contrast stretch: 36th–99.5th percentile, gamma 0.8.

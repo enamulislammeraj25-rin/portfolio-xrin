@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import FitMap from '../components/FitMap.astro';
-import PortraitContour from '../components/PortraitContour.astro';
+import PortraitCloud from '../components/PortraitCloud.astro';
 import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, skills, awards, directions, experience, statement, now, about } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
@@ -54,7 +54,7 @@ const jsonld = {
       <div class="body">
         <p class="statement">{statement}</p>
       </div>
-      <div class="ab-fig"><PortraitContour /></div>
+      <div class="ab-fig"><PortraitCloud /></div>
       <div class="ab-text">
         <h3 class="m sub">Questions behind the work</h3>
         <ol class="qs">
