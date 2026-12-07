@@ -404,44 +404,45 @@ html:not(.js) .fit-hint{display:none}
 .pc.on .pc-img{opacity:0}.pc.on .pc-cv{opacity:1}
 .pc.on.photo .pc-img{opacity:1}.pc.on.photo .pc-cv{opacity:0;pointer-events:none}
 
-/* round 14: About Me = cut-out photo with outside-only contour lines + typed, justified text */
-@property --r{syntax:'<percentage>';inherits:false;initial-value:160%}
-.about-me{margin:0 var(--gut);padding:24px 0 110px}
-.am{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
-.am-fig{grid-column:1/3;position:relative;margin:0;aspect-ratio:1010/1130}
-.am-lines,.am-photo{position:absolute;inset:0;width:100%;height:100%}
-.am-lines{fill:none;stroke-linejoin:round;stroke-linecap:round;
-  -webkit-mask-image:radial-gradient(circle at 50% 62%,#000 calc(var(--r) - 14%),transparent var(--r)),radial-gradient(ellipse 54% 52% at 50% 52%,#000 58%,transparent 100%);
-  -webkit-mask-composite:source-in;mask-image:radial-gradient(circle at 50% 62%,#000 calc(var(--r) - 14%),transparent var(--r)),radial-gradient(ellipse 54% 52% at 50% 52%,#000 58%,transparent 100%);mask-composite:intersect;
-  transition:--r 2.6s cubic-bezier(.22,.7,.2,1) .15s}
-.am-lines .n{stroke:rgb(217,219,209);stroke-width:1.15;stroke-opacity:.36}
-.am-lines .i{stroke:rgb(230,230,219);stroke-width:1.8;stroke-opacity:.62}
-.am-lines .a{stroke:rgb(237,158,77);stroke-width:2.6;stroke-opacity:.95}
-.am-photo{object-fit:contain;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 99%);mask-image:linear-gradient(180deg,#000 74%,transparent 99%);transition:opacity 1s ease,transform 1.2s cubic-bezier(.22,.7,.2,1)}
-.am-fig figcaption{position:absolute;left:var(--pad);bottom:10px;color:var(--mute)}
-.js .am:not(.in) .am-lines{--r:0%}
-.js .am:not(.in) .am-photo{opacity:0;transform:translateY(10px)}
-.am-text{grid-column:3/5;padding:0 var(--pad) 0 44px;max-width:640px}
-.am-text h2{margin:0 0 30px;color:var(--mute);font-weight:400}
+/* round 16: About Me = graded rock-contour background, grain portrait left, text in one dark panel right */
+.about-me{position:relative;isolation:isolate;overflow:clip;padding:40px 0 120px}
+.am-bg{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:100% 50%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
+.am{margin:0 var(--gut);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.am-fig{grid-column:1/3;position:relative;margin:0;padding-right:28px}
+.am-photo{display:block;width:100%;max-width:600px;height:auto;margin:0 auto;mix-blend-mode:lighten;
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect;
+  transition:opacity 1.4s ease,filter 1.6s ease}
+.js .am:not(.in) .am-photo{opacity:0;filter:blur(6px)}
+.am-panel{grid-column:3/5;position:relative;max-width:620px;padding:46px 48px 44px;
+  background:rgba(var(--bg-rgb),.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(242,241,236,.10)}
+.am-panel::before,.am-panel::after{content:"";position:absolute;width:16px;height:16px;border:1px solid var(--amber);opacity:.85}
+.am-panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.am-panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.am-panel h2{margin:0 0 26px;color:var(--mute);font-weight:400}
 .am-copy{position:relative;font-family:"Newsreader Variable",Georgia,serif;font-optical-sizing:auto}
-.am-copy p{margin:0 0 20px;font-size:20.5px;line-height:1.62;font-weight:380;color:var(--soft);text-align:justify;text-align-last:left;hyphens:manual}
-.am-copy .am-lead{margin-bottom:30px;font-size:clamp(27px,2.35vw,35px);line-height:1.24;font-weight:420;color:var(--ink);letter-spacing:-.008em}
-.am-copy p:last-child{color:var(--ink)}
-.typing .am-copy .w>span{opacity:0}
-.typing .am-copy .w>span.on{opacity:1}
+.am-copy p{margin:0 0 18px;font-size:19.5px;line-height:1.62;font-weight:380;color:var(--soft);text-align:justify;text-align-last:left;hyphens:manual}
+.am-copy .am-lead{margin-bottom:26px;font-size:clamp(25px,2.2vw,33px);line-height:1.24;font-weight:420;color:var(--ink);letter-spacing:-.008em;text-align:left}
+.am-body p:last-child{color:var(--ink);margin-bottom:0}
+.am-body{transition:opacity .9s ease .1s,transform .9s cubic-bezier(.22,.7,.2,1) .1s}
+.js .am:not(.done) .am-body{opacity:0;transform:translateY(8px)}
+.typing .am-lead .w>span{opacity:0}
+.typing .am-lead .w>span.on{opacity:1}
 .am-copy .caret{position:absolute;left:0;top:0;width:2px;height:1em;background:var(--amber);pointer-events:none;animation:caret 1s steps(1) infinite}
 .am-copy .caret.off{opacity:0;transition:opacity .6s ease;animation:none}
 .typing .am-copy .caret{animation:none}
 @keyframes caret{50%{opacity:0}}
-.am-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-@media (prefers-reduced-motion:reduce){.am-lines{transition:none!important}}
+.am-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+@media (prefers-reduced-motion:reduce){.am-photo,.am-body{transition:none!important}}
+@media (max-width:1100px) and (min-width:861px){.am-panel{padding:38px 34px 36px}.am-copy p{font-size:18px}}
 @media (max-width:860px){
-  .about-me{padding:8px 0 72px}
+  .about-me{padding:8px 0 64px}
+  .am-bg{top:auto;bottom:0;height:62%;object-position:72% 70%}
   .am{grid-template-columns:minmax(0,1fr)}
-  .am-fig{grid-column:1;margin:0 -8px}
-  .am-text{grid-column:1;padding:8px var(--pad) 0;max-width:none}
+  .am-fig{grid-column:1;padding:0;margin:0 -4px}
+  .am-photo{max-width:440px}
+  .am-panel{grid-column:1;margin-top:-28px;padding:30px 22px 28px;max-width:none;background:rgba(var(--bg-rgb),.93)}
   .am-copy p{font-size:17.5px;line-height:1.6}
   .am-copy .am-lead{font-size:23.5px}
-  .am-fig figcaption{bottom:2px}
-  .am-text h2{margin-top:18px}
 }
