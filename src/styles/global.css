@@ -442,7 +442,7 @@ html:not(.js) .fit-hint{display:none}
   .am{grid-template-columns:minmax(0,1fr)}
   .am-fig{grid-column:1;padding:0;margin:0 -4px}
   .am-photo{max-width:440px}
-  .am-panel{grid-column:1;margin-top:-28px;padding:30px 22px 28px;max-width:none;background:rgba(var(--bg-rgb),.93)}
+  .am-panel{grid-column:1;margin-top:-28px;padding:30px 22px 28px;max-width:none;background:rgba(var(--bg-rgb),.97)}
   .am-copy p{font-size:17.5px;line-height:1.6}
   .am-copy .am-lead{font-size:23.5px}
 }
