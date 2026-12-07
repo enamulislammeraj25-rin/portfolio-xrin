@@ -1,17 +1,17 @@
 ---
 // Research background: one outlined block made of boxes of different sizes (not a stack of cards).
 // Big box = how the work grew in scale; the others = field, lab, numerical, current role, recognition.
-import { grew, practice, experience, awards } from '../data/site';
+import { grew, grewTitle, practice, experience, awards } from '../data/site';
 const role = experience[0];
 ---
 <div class="bg-grid">
   <div class="bx bx-grew">
-    <h3 class="m">How the work grew</h3>
+    <h3 class="gh">{grewTitle}</h3>
     <ol class="grew">
       {grew.map((g) => (
         <li><a href={g.href}>
-          <span class="gn"><b>{g.n}</b><span class="m">{g.u}</span></span>
-          <span class="gt">{g.t}<span class="m">{g.d}</span></span>
+          <span class="gn"><b>{g.n}</b><span class="m">{g.d}</span></span>
+          <span class="gt">{g.t}</span>
         </a></li>
       ))}
     </ol>

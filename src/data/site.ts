@@ -193,11 +193,12 @@ export const awards = [
 ];
 
 // Research background mosaic (home, after Path so far). Facts only from the CV and projects.ts.
+export const grewTitle = 'From a model pile to a whole city';
 export const grew = [
-  { n: '25 mm', u: 'model piles', t: 'Lateral load tests on level and sloping ground, RUET geotechnical lab', d: '2023–24', href: '/research/pile-sloping-ground/' },
-  { n: '50+', u: 'structures', t: 'Rapid ATC-20 safety checks after the Madhabdi earthquake', d: 'Nov 2025', href: '/research/madhabdi-reconnaissance/' },
-  { n: '1,530 km²', u: 'DMDP area', t: 'Liquefaction mapping of Dhaka from about 400 shear-wave velocity profiles', d: 'M.Sc., 2025 –', href: '/research/dmdp-liquefaction/' },
-  { n: '69', u: 'studies reviewed', t: 'Systematic review of vacuum-based soft-soil improvement, now under peer review', d: 'Submitted Oct 2026', href: '/research/hvdm-review/' },
+  { n: 'Lab scale', d: '2023–24, RUET', t: 'Lateral load tests on small model piles in sand, on level and on sloping ground.', href: '/research/pile-sloping-ground/' },
+  { n: 'Building scale', d: 'Nov 2025', t: 'Rapid ATC-20 safety checks of more than 50 buildings after the Madhabdi earthquake.', href: '/research/madhabdi-reconnaissance/' },
+  { n: 'City scale', d: 'M.Sc., 2025 –', t: 'Liquefaction map of Dhaka\u2019s 1,530 km\u00b2 DMDP area from about 400 shear-wave velocity profiles.', href: '/research/dmdp-liquefaction/' },
+  { n: 'Across the field', d: 'Submitted Oct 2026', t: 'Systematic review of 69 studies on vacuum-based soft-soil improvement, now under peer review.', href: '/research/hvdm-review/' },
 ];
 export const practice = {
   field: [
