@@ -389,7 +389,7 @@ html:not(.js) .fit-hint{display:none}
 }
 
 /* round 5: contour portrait, questions, habits */
-.pc-frame{cursor:crosshair;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 92%,transparent);mask-composite:intersect}
+.pc-frame{cursor:crosshair}
 .pc-tg[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
 .qs{list-style:none;margin:0 0 8px;padding:0;counter-reset:q}
 .qs li{border-top:1px solid var(--line)}
@@ -422,3 +422,4 @@ html:not(.js) .fit-hint{display:none}
 .pc.pre.drawn .pc-art{clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,0,.2,1)}
 .pc-frame::before{content:"";position:absolute;z-index:2;width:168px;height:168px;left:calc(var(--mx,-999px) - 84px);top:calc(var(--my,-999px) - 84px);border:1px solid rgba(242,166,90,.85);border-radius:50%;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .pc.on.lens:not(.photo) .pc-frame::before{opacity:1}
+.pc-art{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
