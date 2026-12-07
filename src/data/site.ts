@@ -138,12 +138,15 @@ export const publications: { group: string; home?: boolean; items: Pub[] }[] = [
 ];
 
 export const directions = [
-  { t: 'Earthquake-induced ground failure', d: 'Liquefaction triggering and manifestation from in-situ data such as Vs and SPT profiles.' },
-  { t: 'Uncertainty and reliability', d: 'Probabilistic and Bayesian treatment of geotechnical hazard, with Monte Carlo simulation.' },
-  { t: 'Regional hazard mapping', d: 'GIS-based mapping and seismic microzonation from regional borehole datasets.' },
-  { t: 'Computational geotechnics', d: 'Finite-element analysis of excavations, piles, embankments and soil–structure interaction.' },
-  { t: 'Sustainable ground engineering', d: 'Soft-soil improvement and life cycle assessment of geotechnical alternatives.' },
+  { id: 'ground-failure', t: 'Earthquake-induced ground failure', d: 'Liquefaction triggering and manifestation from in-situ data such as Vs and SPT profiles.', projects: ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'ert-survey'] },
+  { id: 'uncertainty', t: 'Uncertainty and reliability', d: 'Probabilistic and Bayesian treatment of geotechnical hazard, with Monte Carlo simulation.', projects: ['dmdp-liquefaction'] },
+  { id: 'mapping', t: 'Regional hazard mapping', d: 'GIS-based mapping and seismic microzonation from regional borehole datasets.', projects: ['dmdp-liquefaction'] },
+  { id: 'computational', t: 'Computational geotechnics', d: 'Finite-element analysis of excavations, piles, embankments and soil–structure interaction.', projects: ['plaxis-modelling', 'pile-sloping-ground'] },
+  { id: 'sustainable', t: 'Sustainable ground engineering', d: 'Soft-soil improvement and life cycle assessment of geotechnical alternatives.', projects: ['hvdm-review', 'lca-embankment', 'sand-tda'] },
 ];
+
+export const statement = 'Geotechnical research that connects field data, numerical models and probability to the hazards of soft, earthquake-prone ground.';
+export const now = { label: 'Now', text: 'M.Sc. thesis on Vs-based liquefaction assessment of the DMDP area, BUET. Expected February 2027.', href: '/research/dmdp-liquefaction/' };
 
 export const recent = [
   { d: 'Oct 2026', t: 'Systematic review on vacuum-based soft soil improvement submitted to Innovative Infrastructure Solutions.', href: '/research/hvdm-review/' },

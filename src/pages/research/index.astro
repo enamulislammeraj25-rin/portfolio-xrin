@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import { projects, groups, pad, indexOf } from '../../data/projects';
-import { directions } from '../../data/site';
+import FitMap from '../../components/FitMap.astro';
 ---
 <Base title="Research" current="Research" description="Research of Md Enamul Islam Bhuiyan Meraj: Vs-based liquefaction assessment, soft-soil improvement, life cycle assessment, field reconnaissance, laboratory testing and PLAXIS modelling.">
   <Band crumb="Research" title="Research" lead="Projects in geotechnical earthquake engineering and ground engineering. Each page sets out the context, role, methods, evidence that can be shared, and publication status." />
@@ -10,7 +10,8 @@ import { directions } from '../../data/site';
     <section class="sec" aria-labelledby="h-dir">
       <h2 class="m" id="h-dir">Research directions</h2>
       <div class="body">
-        <ol class="dirs">{directions.map((d) => <li><b>{d.t}</b><span>{d.d}</span></li>)}</ol>
+        <FitMap />
+        <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
       </div>
     </section>
     {groups.map((g, gi) => (

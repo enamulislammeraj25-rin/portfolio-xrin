@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
-import { person, links, education, publications, skills, awards, directions, recent, experience } from '../data/site';
+import FitMap from '../components/FitMap.astro';
+import { person, links, education, publications, skills, awards, directions, recent, experience, statement, now } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const jsonld = {
@@ -48,14 +49,12 @@ const jsonld = {
   <main id="main">
     <section class="sec" id="profile" aria-labelledby="h-profile">
       <h2 class="m" id="h-profile">Profile</h2>
-      <div class="body profile">
-        <figure class="portrait"><img src="/img/portrait.webp" width="633" height="640" alt="Portrait of Md Enamul Islam Bhuiyan Meraj." loading="lazy" decoding="async"></figure>
-        <div>
-          <h3 class="m sub">Research directions</h3>
-          <ol class="dirs">{directions.map((d) => <li><b>{d.t}</b><span>{d.d}</span></li>)}</ol>
-          <h3 class="m sub">Recent</h3>
-          <ul class="recent">{recent.map((r) => <li><span class="m">{r.d}</span><a href={r.href}>{r.t}</a></li>)}</ul>
-        </div>
+      <div class="body">
+        <p class="statement">{statement}</p>
+        <p class="nowline"><span class="m acc">{now.label}</span><a href={now.href}>{now.text}</a></p>
+        <h3 class="m sub fit-h">How the work connects</h3>
+        <FitMap />
+        <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
       </div>
     </section>
 
@@ -140,11 +139,21 @@ const jsonld = {
       </div>
     </section>
 
+    <section class="sec" id="recent" aria-labelledby="h-recent">
+      <h2 class="m" id="h-recent">Recent</h2>
+      <div class="body">
+        <ul class="recent">{recent.map((r) => <li><span class="m">{r.d}</span><a href={r.href}>{r.t}</a></li>)}</ul>
+      </div>
+    </section>
+
     <section class="ground" id="contact" aria-labelledby="h-contact">
       <img class="bgimg" src="/img/bg/bg-pointcloud.webp" srcset="/img/bg/bg-pointcloud-sm.webp 1200w, /img/bg/bg-pointcloud.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       <div class="scrim" aria-hidden="true"></div>
       <div class="gin">
-        <h2 class="m" id="h-contact">Contact</h2>
+        <div class="gside">
+          <h2 class="m" id="h-contact">Contact</h2>
+          <img class="gport" src="/img/portrait.webp" width="633" height="640" alt="Portrait of Md Enamul Islam Bhuiyan Meraj." loading="lazy" decoding="async">
+        </div>
         <div class="c">
           <a class="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
           <p class="gnote">{person.dept}, Dhaka 1000. Institutional: <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a></p>

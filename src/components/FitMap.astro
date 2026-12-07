@@ -1,0 +1,96 @@
+---
+// "How the work connects": research directions linked to the projects that build them.
+import { directions } from '../data/site';
+import { projects } from '../data/projects';
+const used = projects.filter((p) => directions.some((d) => d.projects.includes(p.slug)));
+const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(slug)).map((d) => d.id);
+---
+<div class="fit" data-fit>
+  <svg class="fit-lines" aria-hidden="true" focusable="false"></svg>
+  <ul class="fit-dirs" aria-label="Research directions">
+    {directions.map((d) => (
+      <li>
+        <button type="button" class="fit-dir" data-dir={d.id} aria-pressed="false" aria-describedby={`fd-${d.id}`}>
+          <span class="fit-dot" aria-hidden="true"></span>
+          <span class="fit-dt">{d.t}</span>
+        </button>
+        <p class="fit-dd" id={`fd-${d.id}`}>{d.d}</p>
+        <p class="fit-chips">
+          <span class="sr">Projects: </span>
+          {d.projects.map((s) => { const p = projects.find((x) => x.slug === s)!; return <a href={`/research/${s}/`}>{p.title}</a>; })}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <ul class="fit-projs" aria-label="Projects">
+    {used.map((p) => (
+      <li>
+        <a class="fit-proj" href={`/research/${p.slug}/`} data-proj={p.slug} data-dirs={dirsOf(p.slug).join(' ')}>
+          <span class="fit-pt">{p.title}</span>
+          <span class="fit-ps">{p.status}, {p.kind.replace(/^[A-Z][a-z]/, (c) => c.toLowerCase())}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+<script is:inline>
+(function(){
+  var root=document.querySelector('[data-fit]'); if(!root) return;
+  var svg=root.querySelector('.fit-lines'), NS='http://www.w3.org/2000/svg';
+  var dirs=[].slice.call(root.querySelectorAll('.fit-dir')), projs=[].slice.call(root.querySelectorAll('.fit-proj'));
+  var pinned=null, paths=[];
+  root.classList.add('on');
+  function draw(){
+    while(svg.firstChild) svg.removeChild(svg.firstChild); paths=[];
+    if(getComputedStyle(svg).display==='none') return;
+    var R=root.getBoundingClientRect(); svg.setAttribute('width',R.width); svg.setAttribute('height',R.height);
+    var colR=root.querySelector('.fit-dirs').getBoundingClientRect().right-R.left+18;
+    var ends={};
+    function node(x,y,key){ if(ends[key]) return; ends[key]=1; var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',2.6); c.dataset.key=key; svg.appendChild(c); }
+    projs.forEach(function(p){
+      var pr=p.querySelector('.fit-pt').getBoundingClientRect();
+      p.dataset.dirs.split(' ').forEach(function(id){
+        var d=root.querySelector('.fit-dir[data-dir="'+id+'"] .fit-dot'); if(!d) return;
+        var dr=d.getBoundingClientRect();
+        var x1=colR, y1=dr.top+dr.height/2-R.top, x2=pr.left-R.left-14, y2=pr.top+Math.min(pr.height/2,12)-R.top, mx=(x1+x2)/2;
+        node(x1,y1,'d:'+id); node(x2,y2,'p:'+p.dataset.proj);
+        var path=document.createElementNS(NS,'path');
+        path.setAttribute('d','M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2);
+        path.setAttribute('pathLength','1'); path.dataset.dir=id; path.dataset.proj=p.dataset.proj; svg.appendChild(path); paths.push(path);
+      });
+    });
+    apply();
+  }
+  function state(dir,proj){
+    var act = dir ? {dir:dir} : proj ? {proj:proj} : pinned ? {dir:pinned} : null;
+    root.classList.toggle('focus',!!act);
+    var hotDirs={}, hotProjs={};
+    if(act&&act.dir){hotDirs[act.dir]=1; projs.forEach(function(p){ if((' '+p.dataset.dirs+' ').indexOf(' '+act.dir+' ')>-1) hotProjs[p.dataset.proj]=1;});}
+    if(act&&act.proj){hotProjs[act.proj]=1; var p=projs.filter(function(x){return x.dataset.proj===act.proj;})[0]; p&&p.dataset.dirs.split(' ').forEach(function(i){hotDirs[i]=1;});}
+    dirs.forEach(function(d){d.parentNode.classList.toggle('hot',!!hotDirs[d.dataset.dir]);});
+    projs.forEach(function(p){p.parentNode.classList.toggle('hot',!!hotProjs[p.dataset.proj]);});
+    paths.forEach(function(l){l.classList.toggle('hot',act&&(act.dir?l.dataset.dir===act.dir:l.dataset.proj===act.proj));});
+    [].forEach.call(svg.querySelectorAll('circle'),function(c){var k=c.dataset.key.split(':');c.classList.toggle('hot',!!(k[0]==='d'?hotDirs[k[1]]:hotProjs[k[1]]));});
+  }
+  var cur={dir:null,proj:null};
+  function apply(){state(cur.dir,cur.proj);}
+  dirs.forEach(function(d){
+    d.addEventListener('mouseenter',function(){cur={dir:d.dataset.dir};apply();});
+    d.addEventListener('focus',function(){cur={dir:d.dataset.dir};apply();});
+    d.addEventListener('mouseleave',function(){cur={};apply();});
+    d.addEventListener('blur',function(){cur={};apply();});
+    d.addEventListener('click',function(){pinned = pinned===d.dataset.dir ? null : d.dataset.dir; dirs.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.dir===pinned));}); apply();});
+  });
+  projs.forEach(function(p){
+    ['mouseenter','focus'].forEach(function(e){p.addEventListener(e,function(){cur={proj:p.dataset.proj};apply();});});
+    ['mouseleave','blur'].forEach(function(e){p.addEventListener(e,function(){cur={};apply();});});
+  });
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120);});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(draw); else draw();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    root.classList.add('pre');
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){root.classList.remove('pre');root.classList.add('drawn');o.disconnect();}});},{threshold:.35}).observe(root);
+  }
+})();
+</script>
