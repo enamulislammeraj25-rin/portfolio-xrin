@@ -62,3 +62,9 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 - Cut from home: portrait (for now), habits, facts, Now line, Directions section (FitMap stays on /research/).
 - Motion: height via `::details-content` + `interpolate-size` where supported, instant elsewhere and under reduced motion. Plus turns to minus.
 - Phone: one column; question 22px; buttons in a row.
+
+## Round 14 (7 Dec 2026): About Me = photo + typed text (replaces rounds 4-13)
+- Photo: IMG_20240304_230520_085 (user's pick from his uploads). Cut out with rembg BiRefNet-portrait; only semi-transparent edge pixels are colour-cleaned (pymatting). Fully opaque pixels are byte-identical to the resized source (checked: max diff 0). Suit unchanged. Files: public/img/about-1400.webp, about-760.webp. Script: tools/p3/portrait.py (copy in /mnt/project-files/site-build/).
+- Contour lines (src/data/about-lines.json, inline SVG): iso-lines of distance-from-body + terrain noise that fades to zero at the outline, so lines hug the body and never enter it (body pixels forced below the lowest level). First line amber, every 5th brighter, landing colours. Reveal: lines spread outward from the body (registered --r mask), photo fades in.
+- Text A, Newsreader Variable (opsz), justified with text-align-last:left and manual soft hyphens. Typed per character (~6 s) with an amber caret; layout is final from the start so justification never jumps. Click or any key finishes it. Screen readers get a plain .sr copy; reduced motion and no-JS show full text at once.
+- Site bg is now #17181B (--bg-rgb 23,24,27). Hero and contact backgrounds re-rendered on that exact face (tools/charcoal.py); hero scrim ends on var(--bg) and the hero column rules fade out, so there is no seam (measured identical RGB above and below the join at 1440, 1024 and 390 px).

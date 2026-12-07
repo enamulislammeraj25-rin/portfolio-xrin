@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
+import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
-import { person, links, education, publications, skills, awards, directions, experience, statement, about } from '../data/site';
+import { person, links, education, publications, skills, awards, directions, experience, statement } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const jsonld = {
@@ -47,38 +48,8 @@ const jsonld = {
   </div>
 
   <main id="main">
-    <section class="sec about" id="about" aria-labelledby="h-about">
-      <h2 class="m" id="h-about">About</h2>
-      <div class="body">
-        <p class="statement">{statement}</p>
-        <h3 class="m sub aq-h">Questions behind the work</h3>
-        <div class="aq">
-          {about.questions.map((x, i) => (
-            <details class="aq-item" name="about-q" open={i === 0}>
-              <summary><span class="aq-q">{x.q}</span><span class="aq-tg" aria-hidden="true"></span></summary>
-              <div class="aq-panel">
-                <div class="aq-col aq-ev">
-                  <h4 class="m">Evidence</h4>
-                  <ul>{x.evidence.map((e) => <li><a href={e.href}>{e.t}</a></li>)}</ul>
-                </div>
-                <div class="aq-col">
-                  <h4 class="m">Methods</h4>
-                  <p>{x.methods}</p>
-                </div>
-                <div class="aq-col aq-next">
-                  <h4 class="m acc">Next question</h4>
-                  <p>{x.next}</p>
-                </div>
-              </div>
-            </details>
-          ))}
-        </div>
-        <div class="aq-end">
-          <p>Open to PhD opportunities.</p>
-          <a class="btn" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
-          <a class="btn ghost" href="#contact">Contact</a>
-        </div>
-      </div>
+    <section class="about-me" id="about" aria-labelledby="h-about">
+      <AboutMe />
     </section>
 
     <section class="sec" id="path" aria-labelledby="h-path">

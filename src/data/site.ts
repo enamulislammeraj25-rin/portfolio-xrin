@@ -192,43 +192,12 @@ export const awards = [
   { t: 'Board Scholarship, Dhaka Education Board (SSC)', y: '2016' },
 ];
 
-// About: not a biography. Three questions behind the work, each opening to its evidence, methods and the next question.
-// `next` lines are drafts for Meraj to approve; they stay open questions, not a fixed PhD topic.
-export type AboutQ = { id: string; q: string; evidence: { t: string; href: string }[]; methods: string; next: string };
-export const about: { questions: AboutQ[] } = {
-  questions: [
-    {
-      id: 'aq-liquefy',
-      q: 'Where will soft ground in Dhaka liquefy in a strong earthquake, and how sure can a map be?',
-      evidence: [
-        { t: 'M.Sc. thesis: about 400 downhole Vs profiles across the 1,530 km² DMDP area.', href: '/research/dmdp-liquefaction/' },
-        { t: 'Deterministic, probabilistic and Bayesian methods compared on the same data, with Monte Carlo uncertainty.', href: '/research/dmdp-liquefaction/' },
-      ],
-      methods: 'Downhole Vs profiles, GIS mapping in ArcGIS Pro, Monte Carlo simulation in Python, Bayesian assessment.',
-      next: 'How should a liquefaction map show what it does not know, so that planners can still use it?',
-    },
-    {
-      id: 'aq-field',
-      q: 'What does the field show that a model misses?',
-      evidence: [
-        { t: 'ATC-20 rapid safety evaluations of more than 50 structures after the 21 November 2025 Madhabdi earthquake.', href: '/research/madhabdi-reconnaissance/' },
-        { t: 'An electrical resistivity survey on the BUET campus, assisting with layout and data acquisition.', href: '/research/ert-survey/' },
-        { t: 'PLAXIS 2D and 3D models of published excavation, tunnelling and embankment cases, checked against reported results.', href: '/research/plaxis-modelling/' },
-      ],
-      methods: 'ATC-20 rapid evaluation, ERT acquisition, PLAXIS 2D and 3D.',
-      next: 'How can damage seen after an earthquake be used to test and calibrate numerical models?',
-    },
-    {
-      id: 'aq-weak',
-      q: 'Can weak ground be made safe at lower cost and carbon?',
-      evidence: [
-        { t: 'PRISMA-guided review of vacuum-based soft soil improvement: 860 records screened to 69 studies, under peer review.', href: '/research/hvdm-review/' },
-        { t: 'Life cycle and cost comparison of a geotextile-reinforced and a conventional road embankment.', href: '/research/lca-embankment/' },
-        { t: 'Direct shear tests on sand and tire-derived aggregate mixtures, with consolidation tests ongoing.', href: '/research/sand-tda/' },
-      ],
-      methods: 'Systematic review (PRISMA), openLCA with ecoinvent, direct shear and consolidation testing.',
-      next: 'Which ground improvement choices cut cost and carbon without adding seismic risk?',
-    },
+// About Me (text A, approved 7 Dec 2026). Typed on screen; the full text is always in the page for screen readers and no-JS.
+export const aboutMe = {
+  lead: 'When an earth\u00adquake hits a city built on soft ground, the ground itself can fail. That is the problem I work on.',
+  body: [
+    'At BUET, where I am a Post\u00adgrad\u00adu\u00adate Fellow, my M.Sc. thesis maps lique\u00adfac\u00adtion across Dhaka\u2019s 1,530 km\u00b2 DMDP area from about 400 shear-wave ve\u00adloc\u00adi\u00adty pro\u00adfiles, and tests how cer\u00adtain such a map can be. After the 2025 Mad\u00adhabdi earth\u00adquake, I was part of the BUET team that carried out rapid safety checks on more than 50 struc\u00adtures. I also model ex\u00adca\u00adva\u00adtions and em\u00adbank\u00adments in PLAXIS and study lower-car\u00adbon ground im\u00adprove\u00adment.',
+    'I am looking for a PhD position.',
   ],
 };
 
