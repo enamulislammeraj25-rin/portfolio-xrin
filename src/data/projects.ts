@@ -23,6 +23,8 @@ export type Project = {
   slug: string;
   title: string;
   kind: string;
+  group: string;
+  tags: string[];
   status: string;
   period: string;
   summary: string;
@@ -37,9 +39,11 @@ export type Project = {
   outputs: { label: string; href?: string }[];
 };
 
-export const projects: Project[] = [
+const all: Project[] = [
   {
     slug: 'dmdp-liquefaction',
+    group: 'Research and manuscripts',
+    tags: ['Vs profiles', 'Monte Carlo', 'Bayesian', 'GIS'],
     title: 'Vs-based liquefaction assessment of the DMDP area',
     kind: 'M.Sc. thesis',
     status: 'Ongoing',
@@ -69,6 +73,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'hvdm-review',
+    group: 'Research and manuscripts',
+    tags: ['PRISMA', 'Soft soil', 'Vacuum methods'],
     title: 'Vacuum-based soft soil improvement, systematic review',
     kind: 'Journal manuscript',
     status: 'Under peer review',
@@ -93,6 +99,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'madhabdi-reconnaissance',
+    group: 'Field and laboratory',
+    tags: ['ATC-20', 'Damage survey', 'Earthquake'],
     title: 'Madhabdi earthquake reconnaissance',
     kind: 'Field survey',
     status: 'Completed',
@@ -110,6 +118,16 @@ export const projects: Project[] = [
     ],
     evidence: [
       {
+        src: '/img/work/madhabdi-team-college.webp', w: 800, h: 600,
+        alt: 'Five members of the reconnaissance team standing in front of a college administration building.',
+        caption: 'Reconnaissance team at Palash Residential Model College, Palash, Narsingdi.',
+      },
+      {
+        src: '/img/work/madhabdi-team-masonry.webp', w: 800, h: 800,
+        alt: 'Reconnaissance team standing beside the rubble of a collapsed masonry building.',
+        caption: 'With the reconnaissance team at a collapsed masonry building.',
+      },
+      {
         src: '/img/work/crack.webp', w: 675, h: 900,
         alt: 'Interior masonry wall with diagonal and stepped cracks.',
         caption: 'Interior wall with diagonal and stepped cracking.',
@@ -126,6 +144,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'plaxis-modelling',
+    group: 'Numerical practice',
+    tags: ['PLAXIS 2D/3D', 'Mohr–Coulomb', 'Consolidation'],
     title: 'Numerical modelling in PLAXIS 2D and 3D',
     kind: 'Numerical',
     status: 'Self-directed',
@@ -195,6 +215,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'lca-embankment',
+    group: 'Research and manuscripts',
+    tags: ['openLCA', 'LCA', 'LCCA', 'Geotextile'],
     title: 'Life cycle and cost of reinforced vs conventional road embankments',
     kind: 'Research',
     status: 'In progress',
@@ -216,6 +238,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'sand-tda',
+    group: 'Research and manuscripts',
+    tags: ['Direct shear', 'Consolidation', 'TDA'],
     title: 'Sand gradation and TDA content in sand–TDA mixtures',
     kind: 'Laboratory',
     status: 'Ongoing',
@@ -231,7 +255,39 @@ export const projects: Project[] = [
     outputs: [{ label: 'Laboratory dataset (in progress)' }],
   },
   {
+    slug: 'ert-survey',
+    group: 'Field and laboratory',
+    tags: ['ERT', 'PASI system', 'Site characterisation'],
+    title: 'Electrical resistivity tomography survey, BUET campus',
+    kind: 'Field survey',
+    status: 'Assisted',
+    period: '',
+    summary: 'Assisted electrode layout, cabling and data acquisition on a PASI ERT survey on the BUET campus.',
+    role: 'Assisting team member: electrode layout, cabling and data acquisition.',
+    context: [
+      'An electrical resistivity tomography (ERT) field survey on the BUET campus, using a PASI resistivity and tomography system.',
+    ],
+    methods: [
+      'Electrode line layout on site.',
+      'Cabling through link boxes to the acquisition console.',
+      'Data acquisition on the PASI console.',
+    ],
+    evidence: [
+      { src: '/img/work/ert-console.webp', w: 1280, h: 718, alt: 'Kneeling at the open PASI acquisition console connected to batteries and cables on a lawn.', caption: 'At the PASI acquisition console during the survey.' },
+      { src: '/img/work/ert-setup.webp', w: 1280, h: 718, alt: 'Open PASI equipment cases, batteries and cables laid out on grass.', caption: 'Field set-up: PASI cases, batteries and cabling.' },
+      { src: '/img/work/ert-electrode-line.webp', w: 1280, h: 718, alt: 'A straight line of electrode stakes with orange cables across a campus lawn.', caption: 'Electrode line on the BUET campus lawn.' },
+      { src: '/img/work/ert-electrodes-close.webp', w: 718, h: 1280, alt: 'Close view of electrode stakes and take-out cables in the grass.', caption: 'Electrode stakes and take-out cables.' },
+      { src: '/img/work/ert-spread.webp', w: 1280, h: 722, alt: 'Overhead view of the console, link boxes and electrode cables.', caption: 'Instrument spread: console, link boxes and electrode cables.' },
+      { src: '/img/work/ert-console-boxes.webp', w: 1280, h: 718, alt: 'PASI acquisition console with link boxes and batteries.', caption: 'PASI acquisition console and link boxes.' },
+    ],
+    evidenceNote: 'Survey results are not shown here.',
+    publication: 'Field survey; no publication.',
+    outputs: [{ label: 'Hands-on ERT acquisition experience (assisted)' }],
+  },
+  {
     slug: 'pile-sloping-ground',
+    group: 'Field and laboratory',
+    tags: ['Model tests', 'Lateral load', 'Sloping ground'],
     title: 'Lateral response of single piles on level and sloping ground',
     kind: 'B.Sc. thesis',
     status: 'ICACE 2024',
@@ -259,11 +315,16 @@ export const projects: Project[] = [
     publication:
       'Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh.',
     outputs: [
+      { label: 'Full paper (PDF, 444 KB)', href: '/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf' },
+      { label: 'Presented online at ICACE 2024, CUET, 12–14 December 2024' },
       { label: 'Conference paper on ResearchGate', href: 'https://www.researchgate.net/publication/389965030_Behavior_of_single_pile_in_cohesionless_soil_on_horizontal_and_sloping_ground_surface_under_lateral_loading' },
       { label: 'B.Sc. thesis, RUET, 2024' },
     ],
   },
 ];
 
+export const groups = ['Research and manuscripts', 'Field and laboratory', 'Numerical practice'];
+export const projects: Project[] = groups.flatMap((g) => all.filter((p) => p.group === g));
 export const featured = projects.filter((p) => p.featured);
+export const indexOf = (slug: string) => projects.findIndex((p) => p.slug === slug);
 export const pad = (i: number) => String(i + 1).padStart(2, '0');

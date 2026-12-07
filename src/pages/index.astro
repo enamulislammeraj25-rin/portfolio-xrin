@@ -1,12 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
-import { person, links, interests, education, publications, skills, awards } from '../data/site';
-import { featured, projects, pad } from '../data/projects';
+import { person, links, education, publications, skills, awards, directions, recent, experience } from '../data/site';
+import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  alternateName: person.short,
+  jobTitle: person.role,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Bangladesh University of Engineering and Technology' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Rajshahi University of Engineering and Technology' },
+  ],
+  email: `mailto:${person.email}`,
+  url: 'https://enamul-islam-meraj.vercel.app/',
+  image: 'https://enamul-islam-meraj.vercel.app/img/portrait.webp',
+  sameAs: links.map((l) => l.href),
+  knowsAbout: directions.map((d) => d.t),
+};
 ---
 <Base footer={false}>
-  <link slot="head" rel="preload" as="image" href="/img/bg/bg-contours.webp" imagesrcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href="/img/bg/bg-contours.webp" imagesrcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" imagesizes="100vw" fetchpriority="high">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
   <div class="hero">
     <img class="bgimg" src="/img/bg/bg-contours.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
     <div class="scrim" aria-hidden="true"></div>
@@ -17,45 +36,61 @@ const year = new Date().getFullYear();
         <p class="role m">{person.role} <span>{person.dept}</span></p>
       </div>
       <div class="ctas m">
-        <a class="btn" href="/portfolio/">Explore research</a>
+        <a class="btn" href="/research/">Explore research</a>
         <a class="btn ghost" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
       </div>
       <div class="bl m halo">{person.location}</div>
       <div class="bc"><Rail inline /></div>
-      <div class="br m halo"><a href="#contact">Contact ↗</a></div>
+      <div class="br m halo"><a href="#contact">Open to PhD opportunities ↗</a></div>
     </div>
   </div>
 
   <main id="main">
+    <section class="sec" id="profile" aria-labelledby="h-profile">
+      <h2 class="m" id="h-profile">Profile</h2>
+      <div class="body profile">
+        <figure class="portrait"><img src="/img/portrait.webp" width="633" height="640" alt="Portrait of Md Enamul Islam Bhuiyan Meraj." loading="lazy" decoding="async"></figure>
+        <div>
+          <h3 class="m sub">Research directions</h3>
+          <ol class="dirs">{directions.map((d) => <li><b>{d.t}</b><span>{d.d}</span></li>)}</ol>
+          <h3 class="m sub">Recent</h3>
+          <ul class="recent">{recent.map((r) => <li><span class="m">{r.d}</span><a href={r.href}>{r.t}</a></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="research" aria-labelledby="h-research">
       <h2 class="m" id="h-research">Selected research</h2>
       <div class="body">
         <ol class="list">
-          {featured.map((p, i) => (
-            <li><a href={`/portfolio/${p.slug}/`}>
-              <span class="m n">{pad(i)}</span>
-              <span><b>{p.title}</b><small>{p.summary}</small></span>
+          {featured.map((p) => (
+            <li><a href={`/research/${p.slug}/`}>
+              <span class="m n">{pad(indexOf(p.slug))}</span>
+              <span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
               <span class="m st">{p.status}<span>{p.kind}</span></span>
             </a></li>
           ))}
         </ol>
-        <a class="more m btn ghost" href="/portfolio/">All {projects.length} projects →</a>
+        <a class="more m btn ghost" href="/research/">All {projects.length} projects →</a>
       </div>
     </section>
 
     <section class="sec" id="publications" aria-labelledby="h-pubs">
       <h2 class="m" id="h-pubs">Publications</h2>
       <div class="body pubs">
-        {publications.map((g) => (
+        {publications.filter((g) => g.home).map((g) => (
           <div>
             <h3 class="m">{g.group}</h3>
             <ol>
               {g.items.map((it) => (
-                <li><span set:html={it.text} /><a class="m" href={it.href}>Project →</a></li>
+                <li><div><span set:html={it.text} /><p class="pst m">{it.status}</p></div>
+                  <span class="plinks m">{it.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}{l.href.startsWith('/research') ? ' →' : ' ↗'}{l.href.endsWith('.pdf') && <span class="sr"> (PDF)</span>}</a>)}</span>
+                </li>
               ))}
             </ol>
           </div>
         ))}
+        <a class="more m btn ghost" href="/publications/">Theses and presentations →</a>
       </div>
     </section>
 
@@ -77,20 +112,31 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
-    <section class="sec" id="interests" aria-labelledby="h-int">
-      <h2 class="m" id="h-int">Interests and tools</h2>
-      <div class="body split">
-        <ol class="steps">{interests.map((t) => <li>{t}</li>)}</ol>
-        <dl class="kv">
-          {skills.map((s) => (<><dt class="m">{s.k}</dt><dd>{s.v}</dd></>))}
-        </dl>
-      </div>
-    </section>
-
-    <section class="sec" id="awards" aria-labelledby="h-aw">
-      <h2 class="m" id="h-aw">Awards</h2>
+    <section class="sec" id="experience" aria-labelledby="h-exp">
+      <h2 class="m" id="h-exp">Experience</h2>
       <div class="body">
-        <ul class="plain">{awards.map((a) => <li><span>{a.t}</span><span class="m">{a.y}</span></li>)}</ul>
+        <div class="edu">
+          {experience.map((x) => (
+            <article>
+              <div>
+                <h3><a href={x.href}>{x.role}</a></h3>
+                <p>{x.org}</p>
+                <p>{x.text}</p>
+              </div>
+              <div class="meta m">{x.period}</div>
+            </article>
+          ))}
+        </div>
+        <div class="split xs">
+          <div>
+            <h3 class="m sub">Methods and tools</h3>
+            <dl class="kv">{skills.map((s) => (<><dt class="m">{s.k}</dt><dd>{s.v}</dd></>))}</dl>
+          </div>
+          <div>
+            <h3 class="m sub">Awards and fellowships</h3>
+            <ul class="plain">{awards.map((a) => <li><span>{a.t}</span><span class="m">{a.y}</span></li>)}</ul>
+          </div>
+        </div>
       </div>
     </section>
 

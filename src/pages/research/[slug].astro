@@ -11,11 +11,12 @@ const { i } = Astro.props;
 const p = projects[i];
 const prev = projects[(i - 1 + projects.length) % projects.length];
 const next = projects[(i + 1) % projects.length];
-const photo = p.slug === 'madhabdi-reconnaissance';
+const photo = ['madhabdi-reconnaissance', 'ert-survey'].includes(p.slug);
 ---
-<Base title={p.title} current="Portfolio" description={p.summary}>
-  <Band crumb={`Portfolio / ${pad(i)}`} crumbHref="/portfolio/" title={p.title} lead={p.summary}>
-    <p class="facts m"><span>Type <b>{p.kind}</b></span><span>Status <b class="acc">{p.status}</b></span>{p.period && <span>Period <b>{p.period}</b></span>}</p>
+<Base title={p.title} current="Research" description={p.summary}>
+  <Band crumb={`Research / ${pad(i)}`} crumbHref="/research/" title={p.title} lead={p.summary}>
+    <p class="facts m"><span>Type <b>{p.kind}</b></span><span>Area <b>{p.group}</b></span><span>Status <b class="acc">{p.status}</b></span>{p.period && <span>Period <b>{p.period}</b></span>}</p>
+    <p class="tags m">{p.tags.map((t) => <i>{t}</i>)}</p>
   </Band>
   <main id="main">
     <section class="sec" aria-labelledby="h-ctx">
@@ -66,8 +67,8 @@ const photo = p.slug === 'madhabdi-reconnaissance';
     <nav class="sec" aria-label="More projects">
       <h2 class="m">More</h2>
       <div class="body pager m">
-        <a href={`/portfolio/${prev.slug}/`}>← Previous<b>{prev.title}</b></a>
-        <a class="nx" href={`/portfolio/${next.slug}/`}>Next →<b>{next.title}</b></a>
+        <a href={`/research/${prev.slug}/`}>← Previous<b>{prev.title}</b></a>
+        <a class="nx" href={`/research/${next.slug}/`}>Next →<b>{next.title}</b></a>
       </div>
     </nav>
   </main>

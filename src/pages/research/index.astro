@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Band from '../../components/Band.astro';
+import { projects, groups, pad, indexOf } from '../../data/projects';
+import { directions } from '../../data/site';
+---
+<Base title="Research" current="Research" description="Research of Md Enamul Islam Bhuiyan Meraj: Vs-based liquefaction assessment, soft-soil improvement, life cycle assessment, field reconnaissance, laboratory testing and PLAXIS modelling.">
+  <Band crumb="Research" title="Research" lead="Projects in geotechnical earthquake engineering and ground engineering. Each page sets out the context, role, methods, evidence that can be shared, and publication status." />
+  <main id="main">
+    <section class="sec" aria-labelledby="h-dir">
+      <h2 class="m" id="h-dir">Research directions</h2>
+      <div class="body">
+        <ol class="dirs">{directions.map((d) => <li><b>{d.t}</b><span>{d.d}</span></li>)}</ol>
+      </div>
+    </section>
+    {groups.map((g, gi) => (
+      <section class="sec" aria-labelledby={`h-g${gi}`}>
+        <h2 class="m" id={`h-g${gi}`}>{g}</h2>
+        <div class="body">
+          <ol class="list">
+            {projects.filter((p) => p.group === g).map((p) => (
+              <li><a href={`/research/${p.slug}/`}>
+                <span class="m n">{pad(indexOf(p.slug))}</span>
+                <span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
+                <span class="m st">{p.status}<span>{p.kind}{p.period && ` · ${p.period}`}</span></span>
+              </a></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>

@@ -22,10 +22,10 @@ export const links = [
 ];
 
 export const nav = [
-  { label: 'Research', href: '/#research' },
-  { label: 'Publications', href: '/#publications' },
-  { label: 'Portfolio', href: '/portfolio/' },
+  { label: 'Research', href: '/research/' },
+  { label: 'Publications', href: '/publications/' },
   { label: 'Education', href: '/#education' },
+  { label: 'Experience', href: '/#experience' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -48,7 +48,7 @@ export const education = [
       'Shear Wave Velocity Based Deterministic and Probabilistic Liquefaction Assessment of DMDP Area in Bangladesh',
     supervisor: 'Prof. Dr. Mehedi Ahmed Ansary',
     note: 'Coursework: Soil Mechanics I and II, Earthquake Engineering, Reinforced Earth, Constitutive Modeling in Soil Mechanics, Earth Dams and Stability of Slopes.',
-    href: '/portfolio/dmdp-liquefaction/',
+    href: '/research/dmdp-liquefaction/',
   },
   {
     degree: 'B.Sc. in Civil Engineering',
@@ -59,41 +59,120 @@ export const education = [
     thesis:
       'Behavior of Single Pile in Cohesionless Soil on Horizontal and Sloping Ground Surface under Lateral Loading',
     supervisor: 'Prof. Dr. Md. Abdul Alim',
-    href: '/portfolio/pile-sloping-ground/',
+    href: '/research/pile-sloping-ground/',
   },
 ];
 
-export const publications = [
+const ICACE_PDF = '/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf';
+const ICACE_RG = 'https://www.researchgate.net/publication/389965030_Behavior_of_single_pile_in_cohesionless_soil_on_horizontal_and_sloping_ground_surface_under_lateral_loading';
+
+export type Pub = { text: string; status: string; links: { label: string; href: string }[] };
+export const publications: { group: string; home?: boolean; items: Pub[] }[] = [
   {
-    group: 'Under peer review',
+    group: 'Journal articles',
+    home: true,
     items: [
       {
-        text: 'Mottaqi, A., <b>Meraj, M. E. I. B.</b>, & Ansary, M. A. Vacuum-based soft soil improvement: A PRISMA-guided systematic review with special emphasis on the High Vacuum Densification Method (HVDM). <i>Innovative Infrastructure Solutions</i> (Springer). Submitted October 2026.',
-        href: '/portfolio/hvdm-review/',
+        text: 'Mottaqi, A., <b>Meraj, M. E. I. B.</b>, & Ansary, M. A. Vacuum-based soft soil improvement: A PRISMA-guided systematic review with special emphasis on the High Vacuum Densification Method (HVDM). <i>Innovative Infrastructure Solutions</i> (Springer).',
+        status: 'Under peer review · submitted Oct 2026',
+        links: [{ label: 'Project', href: '/research/hvdm-review/' }],
       },
     ],
   },
   {
-    group: 'Conference proceedings',
+    group: 'Conference papers',
+    home: true,
     items: [
       {
         text: '<b>Meraj, M. E. I. B.</b>, Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. <i>Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024)</i>, CUET, Chattogram, Bangladesh.',
-        href: '/portfolio/pile-sloping-ground/',
+        status: 'Published 2024 · presented online',
+        links: [
+          { label: 'PDF', href: ICACE_PDF },
+          { label: 'ResearchGate', href: ICACE_RG },
+          { label: 'Project', href: '/research/pile-sloping-ground/' },
+        ],
       },
     ],
   },
   {
-    group: 'In preparation',
+    group: 'Manuscripts in preparation',
+    home: true,
     items: [
       {
         text: '<b>Meraj, M. E. I. B.</b>, & Ansary, M. A. Regional liquefaction assessment of the DMDP area, Bangladesh, using shear wave velocity profiles: Deterministic, probabilistic, and manifestation-based approaches.',
-        href: '/portfolio/dmdp-liquefaction/',
+        status: 'In preparation',
+        links: [{ label: 'Project', href: '/research/dmdp-liquefaction/' }],
       },
       {
         text: '<b>Meraj, M. E. I. B.</b>, & Ansary, M. A. Comparative life cycle assessment and life cycle cost assessment of a geotextile-reinforced wrapped-face road embankment and a conventional earthen slope.',
-        href: '/portfolio/lca-embankment/',
+        status: 'In preparation',
+        links: [{ label: 'Project', href: '/research/lca-embankment/' }],
       },
     ],
+  },
+  {
+    group: 'Theses',
+    items: [
+      {
+        text: '<b>Meraj, M. E. I. B.</b> Shear Wave Velocity Based Deterministic and Probabilistic Liquefaction Assessment of DMDP Area in Bangladesh. M.Sc. Engg. thesis, Bangladesh University of Engineering and Technology. Supervisor: Prof. Dr. Mehedi Ahmed Ansary.',
+        status: 'In progress · expected Feb 2027',
+        links: [{ label: 'Project', href: '/research/dmdp-liquefaction/' }],
+      },
+      {
+        text: '<b>Meraj, M. E. I. B.</b> (2024). Behavior of Single Pile in Cohesionless Soil on Horizontal and Sloping Ground Surface under Lateral Loading. B.Sc. thesis, Rajshahi University of Engineering and Technology. Supervisor: Prof. Dr. Md. Abdul Alim.',
+        status: 'Completed 2024',
+        links: [{ label: 'Project', href: '/research/pile-sloping-ground/' }],
+      },
+    ],
+  },
+  {
+    group: 'Presentations',
+    items: [
+      {
+        text: 'Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh, 12–14 December 2024.',
+        status: 'Presented online',
+        links: [{ label: 'PDF', href: ICACE_PDF }],
+      },
+    ],
+  },
+];
+
+export const directions = [
+  { t: 'Earthquake-induced ground failure', d: 'Liquefaction triggering and manifestation from in-situ data such as Vs and SPT profiles.' },
+  { t: 'Uncertainty and reliability', d: 'Probabilistic and Bayesian treatment of geotechnical hazard, with Monte Carlo simulation.' },
+  { t: 'Regional hazard mapping', d: 'GIS-based mapping and seismic microzonation from regional borehole datasets.' },
+  { t: 'Computational geotechnics', d: 'Finite-element analysis of excavations, piles, embankments and soil–structure interaction.' },
+  { t: 'Sustainable ground engineering', d: 'Soft-soil improvement and life cycle assessment of geotechnical alternatives.' },
+];
+
+export const recent = [
+  { d: 'Oct 2026', t: 'Systematic review on vacuum-based soft soil improvement submitted to Innovative Infrastructure Solutions.', href: '/research/hvdm-review/' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship.', href: '/#experience' },
+  { d: 'Nov 2025', t: 'Joined the BUET reconnaissance team after the Madhabdi earthquake.', href: '/research/madhabdi-reconnaissance/' },
+  { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024.', href: '/publications/' },
+];
+
+export const experience = [
+  {
+    role: 'Postgraduate Fellow',
+    org: 'Department of Civil Engineering, BUET',
+    period: '17 Dec 2025 – present',
+    text: 'Merit-based BUET Postgraduate Fellowship. Research on Vs-based liquefaction assessment, life cycle assessment of road embankments, sand–TDA laboratory testing and a systematic review of vacuum-based soil improvement. Supervisor: Prof. Dr. Mehedi Ahmed Ansary.',
+    href: '/research/',
+  },
+  {
+    role: 'Reconnaissance team member',
+    org: 'BUET post-earthquake reconnaissance',
+    period: 'Nov 2025',
+    text: 'ATC-20 rapid safety evaluations of more than 50 structures in Narsingdi and Narayanganj after the 21 November 2025 Madhabdi earthquake.',
+    href: '/research/madhabdi-reconnaissance/',
+  },
+  {
+    role: 'Undergraduate thesis researcher',
+    org: 'Geotechnical Engineering Laboratory, RUET',
+    period: '2023 – 2024',
+    text: 'Model-scale lateral load tests on single piles on level and sloping ground. Supervisor: Prof. Dr. Md. Abdul Alim.',
+    href: '/research/pile-sloping-ground/',
   },
 ];
 

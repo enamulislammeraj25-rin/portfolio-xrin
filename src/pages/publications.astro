@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Band from '../components/Band.astro';
+import { publications, links } from '../data/site';
+const count = publications.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title="Publications" current="Publications" description="Publications, manuscripts, theses and presentations of Md Enamul Islam Bhuiyan Meraj.">
+  <Band crumb="Publications" title="Publications" lead="Journal and conference papers, manuscripts in preparation, theses and presentations.">
+    <p class="facts m">{links.slice(0, 3).map((l) => <a href={l.href} rel="me noopener">{l.label} ↗</a>)}</p>
+  </Band>
+  <main id="main">
+    {publications.map((g, gi) => (
+      <section class="sec" aria-labelledby={`h-p${gi}`}>
+        <h2 class="m" id={`h-p${gi}`}>{g.group}</h2>
+        <div class="body pubs">
+          <ol>
+            {g.items.map((it) => (
+              <li>
+                <div>
+                  <span set:html={it.text} />
+                  <p class="pst m">{it.status}</p>
+                </div>
+                <span class="plinks m">{it.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}{l.href.endsWith('.pdf') ? ' ↗' : l.href.startsWith('http') ? ' ↗' : ' →'}{l.href.endsWith('.pdf') && <span class="sr"> (PDF)</span>}</a>)}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    ))}
+    <p class="sr">{count} entries</p>
+  </main>
+</Base>
