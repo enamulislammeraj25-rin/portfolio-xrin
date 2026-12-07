@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
+import HeroField from '../components/HeroField.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, skills, awards, directions, experience, statement } from '../data/site';
@@ -30,6 +31,7 @@ const jsonld = {
   </Fragment>
   <div class="hero">
     <img class="bgimg" src="/img/bg/bg-contours.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    <HeroField />
     <div class="scrim" aria-hidden="true"></div>
     <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="frame">

@@ -1,0 +1,129 @@
+---
+// Live landing contours (desktop with a fine pointer only). Same terrain as bg-contours.webp,
+// redrawn on a canvas so the cursor can press a dent into it and leave ripples behind.
+// Phones, touch screens, reduced motion and no-JS keep the still image.
+---
+<canvas class="bgcv" aria-hidden="true"></canvas>
+<script is:inline>
+(function(){
+  var cv=document.querySelector('.bgcv'), hero=cv&&cv.closest('.hero'); if(!hero) return;
+  var mq=window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 861px)');
+  if(!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var img=hero.querySelector('.bgimg'), ctx=cv.getContext('2d'), glow=document.createElement('canvas');
+  var GW=240, GH=135, U=2, W=(GW-1)*U+1, H=(GH-1)*U+1;   // upsampled working grid
+  var IMW=1920, IMH=1080, LV=45, AMBER=27;
+  var base, cur, vign, dpr=1, sc=1, ox=0, oy=0, vw=0, vh=0;
+  var mx=-1e4, my=-1e4, sx=-1e4, sy=-1e4, depth=0, want=0, waves=[], lastEmit=0, running=false, visible=true;
+  function cubic(p0,p1,p2,p3,t){ return p1+0.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0))); }
+  function upsample(g){
+    var o=new Float32Array(W*H), tmp=new Float32Array(W*GH), x,y,i;
+    for(y=0;y<GH;y++) for(x=0;x<W;x++){ var fx=x/U, i0=Math.floor(fx), t=fx-i0; i=y*GW;
+      tmp[y*W+x]=cubic(g[i+Math.max(0,i0-1)],g[i+i0],g[i+Math.min(GW-1,i0+1)],g[i+Math.min(GW-1,i0+2)],t); }
+    for(y=0;y<H;y++){ var fy=y/U, j0=Math.floor(fy), s=fy-j0; for(x=0;x<W;x++){
+      o[y*W+x]=cubic(tmp[Math.max(0,j0-1)*W+x],tmp[j0*W+x],tmp[Math.min(GH-1,j0+1)*W+x],tmp[Math.min(GH-1,j0+2)*W+x],s); } }
+    return o;
+  }
+  function size(){
+    var r=hero.getBoundingClientRect(); vw=r.width; vh=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr); glow.width=cv.width; glow.height=cv.height;
+    sc=Math.max(vw/IMW,vh/IMH); ox=(vw-IMW*sc)/2; oy=(vh-IMH*sc)/2;   // same as object-fit: cover
+    // vignette mask, matching the still image (lines fade towards the edges)
+    vign=document.createElement('canvas'); vign.width=192; vign.height=108; var v=vign.getContext('2d'), d=v.createImageData(192,108);
+    for(var y=0;y<108;y++) for(var x=0;x<192;x++){ var X=x/191*IMW, Y=y/107*IMH;
+      var a=Math.min(1,Math.max(0.15,1.15-0.9*(Math.pow((X-IMW*0.62)/(IMW*0.75),2)+Math.pow((Y-IMH*0.5)/(IMH*0.85),2))));
+      d.data[(y*192+x)*4+3]=Math.round(a*255); }
+    v.putImageData(d,0,0);
+  }
+  var kx, ky, prev=null;
+  function bbox(){ // grid-space rectangle touched by the cursor lens and live ripples
+    var t=performance.now()/1000, r=null, px=(sx-ox)/sc, py=(sy-oy)/sc;
+    function add(x,y,R){ var q=[Math.max(0,(x-R)/kx-2|0),Math.max(0,(y-R)/ky-2|0),Math.min(W-1,(x+R)/kx+3|0),Math.min(H-1,(y+R)/ky+3|0)];
+      if(q[0]>q[2]||q[1]>q[3]) return; r=r?[Math.min(r[0],q[0]),Math.min(r[1],q[1]),Math.max(r[2],q[2]),Math.max(r[3],q[3])]:q; }
+    if(depth>0.002) add(px,py,290);
+    waves.forEach(function(w){ var age=t-w.t; if(age<=1.2) add(w.x,w.y,age*320+90); });
+    return r;
+  }
+  function draw(full){
+    var t=performance.now()/1000, x, y, i;
+    for(var k=waves.length-1;k>=0;k--) if(t-waves[k].t>1.2) waves.splice(k,1);
+    var now=full?[0,0,W-1,H-1]:bbox(), R=now;
+    if(!full){ if(prev) R=R?[Math.min(R[0],prev[0]),Math.min(R[1],prev[1]),Math.max(R[2],prev[2]),Math.max(R[3],prev[3])]:prev; prev=now; if(!R) return; }
+    var gx0=R[0], gy0=R[1], gx1=R[2], gy1=R[3];
+    // field inside R = terrain sampled through a displacement (lens around the cursor + ripple rings)
+    var px=(sx-ox)/sc, py=(sy-oy)/sc, srcs=[];
+    if(depth>0.002) srcs.push({x:px,y:py,R:270,k:0});
+    waves.forEach(function(w){ var age=t-w.t; srcs.push({x:w.x,y:w.y,R:age*320+80,k:1,rad:age*320,amp:w.s*Math.exp(-age/0.45)}); });
+    for(y=gy0;y<=gy1;y++) for(x=gx0;x<=gx1;x++){
+      var X=x*kx, Y=y*ky, DX=0, DY=0, o=y*W+x;
+      for(var j=0;j<srcs.length;j++){ var q=srcs[j], ddx=X-q.x, ddy=Y-q.y, rr2=ddx*ddx+ddy*ddy; if(rr2>q.R*q.R) continue;
+        var r=Math.sqrt(rr2)+1e-6, f;
+        if(q.k===0){ var u=1-r/q.R; f=depth*u*u*r; } else { var e=r-q.rad; f=q.amp*Math.sin(e/22)*Math.exp(-e*e/2312); }
+        DX+=ddx/r*f; DY+=ddy/r*f; }
+      if(DX===0&&DY===0){ cur[o]=base[o]; continue; }
+      var sxp=(X-DX)/kx, syp=(Y-DY)/ky; sxp=sxp<0?0:(sxp>W-1.001?W-1.001:sxp); syp=syp<0?0:(syp>H-1.001?H-1.001:syp);
+      var ix=sxp|0, iy=syp|0, fx=sxp-ix, fy=syp-iy, b0=iy*W+ix;
+      cur[o]=(base[b0]*(1-fx)+base[b0+1]*fx)*(1-fy)+(base[b0+W]*(1-fx)+base[b0+W+1]*fx)*fy;
+    }
+    // marching squares over R only; each cell visits only the levels it spans
+    var minor=new Path2D(), major=new Path2D(), amb=new Path2D(), qx=kx*sc, qy=ky*sc;
+    var cx0=Math.max(0,gx0-1), cy0=Math.max(0,gy0-1), cx1=Math.min(W-2,gx1+1), cy1=Math.min(H-2,gy1+1);
+    for(y=cy0;y<=cy1;y++){ for(x=cx0;x<=cx1;x++){
+      i=y*W+x; var a=cur[i], b=cur[i+1], c=cur[i+W+1], d=cur[i+W];
+      var lo=Math.min(a,b,c,d)*LV, hi=Math.max(a,b,c,d)*LV, l0=Math.ceil(lo), l1=Math.floor(hi);
+      for(var l=l0;l<=l1;l++){ if(l<0||l>LV) continue; var L=l/LV;
+        var idx=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(d>L?1:0); if(idx===0||idx===15) continue;
+        var P=l===AMBER?amb:(l%5===0?major:minor), tX=ox+x*qx, tY=oy+y*qy;
+        var e0x=tX+qx*(L-a)/(b-a), e0y=tY, e1x=tX+qx, e1y=tY+qy*(L-b)/(c-b), e2x=tX+qx*(L-d)/(c-d), e2y=tY+qy, e3x=tX, e3y=tY+qy*(L-a)/(d-a);
+        switch(idx){
+          case 1: case 14: P.moveTo(e3x,e3y); P.lineTo(e2x,e2y); break;
+          case 2: case 13: P.moveTo(e2x,e2y); P.lineTo(e1x,e1y); break;
+          case 3: case 12: P.moveTo(e3x,e3y); P.lineTo(e1x,e1y); break;
+          case 4: case 11: P.moveTo(e0x,e0y); P.lineTo(e1x,e1y); break;
+          case 5: P.moveTo(e3x,e3y); P.lineTo(e0x,e0y); P.moveTo(e2x,e2y); P.lineTo(e1x,e1y); break;
+          case 6: case 9: P.moveTo(e0x,e0y); P.lineTo(e2x,e2y); break;
+          case 7: case 8: P.moveTo(e3x,e3y); P.lineTo(e0x,e0y); break;
+          case 10: P.moveTo(e3x,e3y); P.lineTo(e2x,e2y); P.moveTo(e0x,e0y); P.lineTo(e1x,e1y); break;
+        } } } }
+    // repaint only the rectangle that changed
+    var rx=ox+gx0*qx, ry=oy+gy0*qy, rw=(gx1-gx0)*qx, rh=(gy1-gy0)*qy, lw=Math.max(0.6,sc);
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.save(); ctx.beginPath(); ctx.rect(rx,ry,rw,rh); ctx.clip(); ctx.clearRect(rx,ry,rw,rh);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.strokeStyle='rgba(217,219,209,.33)'; ctx.lineWidth=0.78*lw; ctx.stroke(minor);
+    ctx.strokeStyle='rgba(230,230,219,.6)'; ctx.lineWidth=1.2*lw; ctx.stroke(major);
+    ctx.strokeStyle='rgba(237,158,77,.95)'; ctx.lineWidth=1.7*lw; ctx.stroke(amb);
+    ctx.globalCompositeOperation='destination-in'; ctx.drawImage(vign,ox,oy,IMW*sc,IMH*sc);
+    ctx.globalCompositeOperation='source-over';
+    if(depth>0.02){ // a soft light under the cursor: nearby lines brighten, warm at the centre
+      var g=glow.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.save(); g.beginPath(); g.rect(rx,ry,rw,rh); g.clip(); g.clearRect(rx,ry,rw,rh);
+      g.lineJoin='round'; g.lineCap='round';
+      g.strokeStyle='rgba(242,241,236,.9)'; g.lineWidth=1.2*lw; g.stroke(minor); g.lineWidth=1.3*lw; g.stroke(major);
+      g.strokeStyle='rgba(242,166,90,1)'; g.lineWidth=1.8*lw; g.stroke(amb);
+      g.globalCompositeOperation='destination-in'; var al=Math.min(1,depth/1.1), gr=g.createRadialGradient(sx,sy,0,sx,sy,240);
+      gr.addColorStop(0,'rgba(0,0,0,'+al+')'); gr.addColorStop(0.5,'rgba(0,0,0,'+(0.55*al)+')'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(rx,ry,rw,rh);
+      g.globalCompositeOperation='source-atop'; var gw=g.createRadialGradient(sx,sy,0,sx,sy,180);
+      gw.addColorStop(0,'rgba(242,166,90,1)'); gw.addColorStop(.55,'rgba(242,166,90,.45)'); gw.addColorStop(1,'rgba(242,166,90,0)'); g.fillStyle=gw; g.fillRect(rx,ry,rw,rh); g.restore();
+      ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(glow,rx*dpr,ry*dpr,rw*dpr,rh*dpr,rx*dpr,ry*dpr,rw*dpr,rh*dpr);
+    }
+    ctx.restore();
+  }
+  function frame(){
+    var t=performance.now()/1000;
+    sx+=(mx-sx)*0.14; sy+=(my-sy)*0.14; depth+=(want-depth)*0.08;
+    var moving=Math.abs(mx-sx)>0.3||Math.abs(my-sy)>0.3;
+    var sp=Math.hypot(mx-sx,my-sy);
+    if(want>0 && sp>6 && t-lastEmit>0.07 && waves.length<14){ lastEmit=t; waves.push({x:(sx-ox)/sc,y:(sy-oy)/sc,t:t,s:Math.min(24,sp*0.6)}); }
+    draw(false);
+    if(visible && (moving||waves.length||Math.abs(want-depth)>0.002||(prev&&depth<=0.002))) requestAnimationFrame(frame); else running=false;
+  }
+  function kick(){ if(!running&&visible){ running=true; requestAnimationFrame(frame); } }
+  fetch('/img/bg/terrain-240x135.u16').then(function(r){ return r.arrayBuffer(); }).then(function(buf){
+    var u=new Uint16Array(buf), g=new Float32Array(u.length); for(var i=0;i<u.length;i++) g[i]=u[i]/65535;
+    base=upsample(g); cur=new Float32Array(base.length); kx=IMW/(W-1); ky=IMH/(H-1);
+    size(); draw(true); hero.classList.add('live');
+    hero.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; var r=hero.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top; if(sx<-1e3){ sx=mx; sy=my; } want=1.1; kick(); });
+    hero.addEventListener('pointerleave',function(){ want=0; kick(); });
+    var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ size(); prev=null; draw(true); },120); });
+    new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(visible) kick(); }).observe(hero);
+  }).catch(function(){});
+})();
+</script>

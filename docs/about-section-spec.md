@@ -68,3 +68,10 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 - Contour lines (src/data/about-lines.json, inline SVG): iso-lines of distance-from-body + terrain noise that fades to zero at the outline, so lines hug the body and never enter it (body pixels forced below the lowest level). First line amber, every 5th brighter, landing colours. Reveal: lines spread outward from the body (registered --r mask), photo fades in.
 - Text A, Newsreader Variable (opsz), justified with text-align-last:left and manual soft hyphens. Typed per character (~6 s) with an amber caret; layout is final from the start so justification never jumps. Click or any key finishes it. Screen readers get a plain .sr copy; reduced motion and no-JS show full text at once.
 - Site bg is now #17181B (--bg-rgb 23,24,27). Hero and contact backgrounds re-rendered on that exact face (tools/charcoal.py); hero scrim ends on var(--bg) and the hero column rules fade out, so there is no seam (measured identical RGB above and below the join at 1440, 1024 and 390 px).
+
+## Round 15 (7 Dec 2026): landing contours react to the mouse
+- src/components/HeroField.astro: on desktop with a fine pointer, the hero's still contour image is replaced by a canvas that redraws the same terrain (public/img/bg/terrain-240x135.u16, 65 KB, same fbm/seed as bg-contours.webp) with marching squares.
+- Cursor: a lens that parts the lines around it (samples pulled toward the centre, radius 270 image px), plus a soft light (nearby lines brighten, warm amber at the centre). Moving fast leaves ripple rings that travel outward and fade within 1.2 s.
+- Only the rectangle around the cursor and live ripples is recomputed and repainted. The loop stops when the cursor rests or leaves; it pauses when the hero is off screen.
+- Phones, touch screens, reduced motion and no-JS keep the still image (checked).
+- Also fixed: nav labels ran together at 1280 px (nav now spans columns 2-4, no wrapping).
