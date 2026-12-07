@@ -391,10 +391,6 @@ html:not(.js) .fit-hint{display:none}
 /* round 5: contour portrait, questions, habits */
 .pc-frame{cursor:crosshair;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 92%,transparent);mask-composite:intersect}
 .pc-tg[aria-pressed="true"]{color:var(--amber);border-color:var(--amber)}
-.pc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease}
-.pc-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease;touch-action:pan-y}
-.pc.on .pc-img{opacity:0}.pc.on .pc-cv{opacity:1}
-.pc.on.photo .pc-img{opacity:1}.pc.on.photo .pc-cv{opacity:0;pointer-events:none}
 .qs{list-style:none;margin:0 0 8px;padding:0;counter-reset:q}
 .qs li{border-top:1px solid var(--line)}
 .qs li:first-child{border-top:0}
@@ -417,3 +413,12 @@ html:not(.js) .fit-hint{display:none}
   .qs .q{font-size:21px}
   .pc-frame{cursor:auto}
 }
+
+.pc-art,.pc-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc-photo{opacity:0;transition:opacity .45s ease}
+.pc.on.lens .pc-photo{opacity:1;-webkit-mask-image:radial-gradient(circle 84px at var(--mx,-999px) var(--my,-999px),#000 97%,transparent 100%);mask-image:radial-gradient(circle 84px at var(--mx,-999px) var(--my,-999px),#000 97%,transparent 100%)}
+.pc.on.photo .pc-photo{opacity:1;-webkit-mask-image:none;mask-image:none}
+.pc.pre .pc-art{clip-path:inset(100% 0 0 0)}
+.pc.pre.drawn .pc-art{clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.3,0,.2,1)}
+.pc-frame::before{content:"";position:absolute;z-index:2;width:168px;height:168px;left:calc(var(--mx,-999px) - 84px);top:calc(var(--my,-999px) - 84px);border:1px solid rgba(242,166,90,.85);border-radius:50%;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.pc.on.lens:not(.photo) .pc-frame::before{opacity:1}

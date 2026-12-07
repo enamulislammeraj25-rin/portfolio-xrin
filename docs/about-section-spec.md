@@ -15,7 +15,9 @@ Home page, directly after the hero (`#about`). Data in `src/data/site.ts` (`abou
 - Reveal: clip-path wipe from bottom to top, 1.8 s, once. Lens: the photo under the pointer through an 84 px CSS radial mask with a 1 px amber ring. "Show photo" button (aria-pressed) shows the whole photo. Frame edges fade by mask.
 - About content now: "Questions behind the work" (3, each linked to evidence), "How the work is done" (4 habits with evidence), Now line, facts. "Path so far" is its own section (#path).
 
-**PortraitCloud.astro** (CURRENT, restored in round 7)
+**PortraitGrain.astro** (CURRENT, round 8): static `portrait-grain.webp` (1266 px, 338 KB; 633 px, 106 KB) made by `portrait-grain.py` with the same method as the contact background: random points sampled by photo brightness, warm/neutral/cool tones, depth-scaled intensity, 0.6 px blur, soft shoulder so specks stay separate. Same lens, button and upward reveal as the contour version.
+
+**PortraitCloud.astro** (round 4/7 halftone canvas, removed in round 8)
 - No JS: the plain photo `<img>`, which holds the alt text.
 - With JS: the photo is sampled to a halftone point cloud on a canvas.
   - Contrast stretch: 36th–99.5th percentile, gamma 0.8.
