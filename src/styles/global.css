@@ -513,85 +513,49 @@ html:not(.js) .fit-hint{display:none}
   .gn{display:flex;align-items:baseline;gap:12px}.gn .m{margin-top:0}
 }
 
-/* round 23: readability. Text weight 400, larger labels, and "paper panels":
-   reading text sits dark on warm paper, so no background image shows behind it. */
-:root{--paper:#f1ebe0;--paper-2:#e7dfd1;--pline:#d8cfbf;--pink:#1a1b1e;--psoft:#2c2d31;--pmute:#5a564e;--pamber:#8a400a;
-  --soft:#ecebe5;--mute:#cfcdc6}
+
+/* round 24: no panels, no boxes. Text sits on the page itself; the background
+   image fades naturally to deep charcoal wherever text is, and stays visible around it. */
+:root{--soft:#ecebe5;--mute:#cfcdc6;--label:#ffb86b;--deep:16,17,19}
 body{font-weight:400}
 .m{font-size:13px;font-weight:500;letter-spacing:.07em}
-.list small{font-size:17px;font-weight:400;line-height:1.55}
+.list small{font-size:17px;font-weight:400;line-height:1.55;color:var(--soft)}
 .tags i,.tools li{font-size:12.5px;font-weight:500}
 .btn{font-weight:500}
+.pubs h3{font-size:13px;font-weight:500;color:var(--label)}
 
-/* paper surfaces */
-.paper{background:var(--paper);color:var(--pink);text-shadow:none}
-.paper a:hover,.paper a:focus-visible{color:var(--pamber)}
-.paper :focus-visible{outline-color:var(--pamber)}
-.paper .btn{background:transparent;color:var(--pink)}
-.paper .btn.ghost{color:var(--pmute)}
-.paper .btn:hover{color:var(--pamber)}
+/* About: the glass panel becomes open text; a feathered dark pool replaces it */
+.am-panel.glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;isolation:isolate}
+.am-panel.glass::after{display:none}
+.am-panel.glass::before{left:-22%;top:-26%;right:-30%;bottom:-26%;width:auto;height:auto;border:0;opacity:1;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(var(--deep),.97) 0%,rgba(var(--deep),.94) 52%,rgba(var(--deep),.7) 74%,rgba(var(--deep),.3) 90%,rgba(var(--deep),0) 100%)}
+.am-panel{text-shadow:0 0 14px rgba(var(--deep),.8)}
+.am-panel h2{color:var(--label)}
+.am-copy p{font-weight:420;font-size:20px;color:var(--soft)}
 
-/* About panel */
-.am-panel.glass{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--pline);text-shadow:none}
-.am-panel.glass::before,.am-panel.glass::after{border-color:var(--pamber);opacity:1}
-.am-panel h2{color:var(--pamber)}
-.am-copy p{color:var(--psoft);font-weight:450;font-size:20px}
-.am-copy .am-lead{color:var(--pink)}
-.am-body p:last-child{color:var(--pink)}
-
-/* Research background: separate paper boxes, 0.85 cm apart */
-.bg-grid{gap:.85cm;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;text-shadow:none}
+/* Research background: open layout on the page, groups separated by space and one hairline */
+.bgsec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 64% at 50% 54%,rgba(var(--deep),.97) 0%,rgba(var(--deep),.95) 55%,rgba(var(--deep),.62) 80%,rgba(var(--deep),0) 100%)}
+.bg-grid{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;column-gap:.85cm;row-gap:56px;text-shadow:0 0 12px rgba(var(--deep),.8)}
 .bg-grid::before,.bg-grid::after{display:none}
-.bx{background:var(--paper);color:var(--pink);border:1px solid var(--pline)}
-.bx h3{color:var(--pamber);font-size:13.5px;font-weight:500}
-.bx p,.bxl li,.gt,.aw li{color:var(--psoft);font-weight:400;font-size:18px}
-.bx-grew .gh,.gn b,.bx-role .rl{color:var(--pink)}
-.gn .m,.aw .m{color:var(--pmute);font-size:13.5px}
-.bx-role .dt{color:var(--pamber);font-size:13.5px}
-.bx-role .sup{color:var(--psoft);font-size:17px}
-.grew a,.bxl li,.aw li{border-color:var(--pline)}
-.bx p a,.bxl a,.bx-role .rl a{text-decoration-color:rgba(138,64,10,.45)}
-.bx a:hover,.bx a:focus-visible,.grew a:hover .gn b,.grew a:focus-visible .gn b{color:var(--pamber);text-decoration-color:var(--pamber)}
-.grew a:hover .gt,.grew a:focus-visible .gt{color:var(--pink)}
-.bx :focus-visible{outline-color:var(--pamber)}
-.tools li{color:var(--psoft);border-color:#c9bfae;background:var(--paper-2)}
-.bx-grew{grid-row:1/3}
-.bx-field,.bx-lab,.bx-num,.bx-role,.bx-aw{align-self:stretch}
+.bx{padding:22px 0 0;border:0;border-top:1px solid rgba(242,241,236,.22)}
+.bx h3{color:var(--label);font-size:13.5px;font-weight:500;margin:0 0 20px}
+.bx p,.bxl li,.gt,.aw li{font-weight:400;font-size:18px;color:var(--soft)}
+.gn .m,.aw .m,.bx-role .dt{font-size:13.5px;font-weight:500}
+.gn .m,.aw .m{color:var(--mute)}
+.bx-role .sup{font-size:17px;color:var(--mute)}
+.bx-grew{grid-column:1/7;grid-row:1/3;padding-top:22px}
+.bx-grew .gh{margin-bottom:18px}
+.tools li{background:none;border-color:rgba(242,241,236,.28);color:var(--soft)}
+.bx-num{grid-column:7/13}
+.aw li{border-left-color:rgba(242,241,236,.22)}
+@media (max-width:1100px){.bx-grew{grid-row:auto}}
+@media (max-width:860px){.bg-grid{row-gap:40px}
+  .bgsec::after{background:linear-gradient(180deg,rgba(var(--deep),.6),rgba(var(--deep),.95) 12%,rgba(var(--deep),.95) 88%,rgba(var(--deep),.6))}}
 
-/* Selected research: paper band that fades in and out of the dark page */
-#research{--fade:120px;margin:0;border-top:0;padding:calc(88px + var(--fade)) var(--gut);
-  background:linear-gradient(180deg,var(--bg) 0,var(--paper) var(--fade),var(--paper) calc(100% - var(--fade)),var(--bg) 100%);color:var(--pink)}
-#research>h2{color:var(--pamber);padding-left:var(--pad)}
-#research .list li a{border-color:var(--pline)}
-#research .list b{color:var(--pink)}
-#research .list small{color:var(--psoft)}
-#research .list .n,#research .list .st span{color:var(--pmute)}
-#research .list .st{color:var(--pamber)}
-#research .list li a:hover b,#research .list li a:focus-visible b{color:var(--pamber)}
-#research .list li a:hover small{color:var(--pink)}
-#research .tags i{color:var(--psoft);border-color:#c9bfae;background:var(--paper-2)}
-#research .btn{background:transparent;color:var(--pink)}
-#research .btn:hover{color:var(--pamber)}
-#research :focus-visible{outline-color:var(--pamber)}
-#research+.sec{border-top:0}
-
-/* page-to-page: soft cross-fade (browsers that support cross-document view transitions) */
+/* page-to-page: soft cross-fade where supported */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:ease}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-
-@media (max-width:1100px){.bx-grew{grid-row:auto}}
-@media (max-width:860px){.bg-grid{gap:.6cm}#research{--fade:72px;padding:calc(56px + var(--fade)) var(--gut)}}
-.am-panel .btn{background:transparent;color:var(--pink)}
-.am-panel .btn.ghost{color:var(--pmute)}
-.am-panel .btn:hover,.am-panel .btn:focus-visible{color:var(--pamber)}
-.am-panel :focus-visible{outline-color:var(--pamber)}
-.pubs h3{font-size:13px;font-weight:500;color:#ffc07a}
-/* eased fade (smoother than a straight two-stop gradient) */
-#research{--fade:240px;background:linear-gradient(in oklab 180deg,
-  var(--bg) 0,color-mix(in oklab,var(--bg),var(--paper) 8%) calc(var(--fade)*.25),color-mix(in oklab,var(--bg),var(--paper) 30%) calc(var(--fade)*.5),
-  color-mix(in oklab,var(--bg),var(--paper) 70%) calc(var(--fade)*.75),var(--paper) var(--fade),
-  var(--paper) calc(100% - var(--fade)),color-mix(in oklab,var(--bg),var(--paper) 70%) calc(100% - var(--fade)*.75),
-  color-mix(in oklab,var(--bg),var(--paper) 30%) calc(100% - var(--fade)*.5),color-mix(in oklab,var(--bg),var(--paper) 8%) calc(100% - var(--fade)*.25),var(--bg) 100%);
-  padding-top:calc(48px + var(--fade));padding-bottom:calc(48px + var(--fade))}
-@media (max-width:860px){#research{--fade:120px}}
+.sec>h2,.gin h2{color:var(--soft);text-shadow:0 0 10px rgba(var(--deep),.9)}
+.list .st,.bx-role .dt{color:var(--label)}
