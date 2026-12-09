@@ -22,8 +22,7 @@ import FitMap from '../../components/FitMap.astro';
             {projects.filter((p) => p.group === g).map((p) => (
               <li><a href={`/research/${p.slug}/`}>
                 <span class="m n">{pad(indexOf(p.slug))}</span>
-                <span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
-                <span class="m st">{p.status}<span>{p.kind}{p.period && ` · ${p.period}`}</span></span>
+                <span><span class="meta m"><span class="pill" data-s={p.status.toLowerCase().replace(/[^a-z]+/g,'-')}>{p.status}</span><span>{p.kind}</span>{p.period && <span>{p.period}</span>}</span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
               </a></li>
             ))}
           </ol>

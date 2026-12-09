@@ -687,3 +687,49 @@ p a:hover,p a:focus-visible,.prose a:hover,.bxl a:hover,.bxl a:focus-visible,.bx
 .mail{transition:color .2s ease,border-color .2s ease}
 .mail:hover,.mail:focus-visible{color:var(--amber)}
 .rail a:hover,.rail a:focus-visible,.irow a:hover{color:var(--amber)}
+
+/* round 29: no wrapped right-hand meta columns. Every entry carries a one-line meta row above its title */
+.list li a{grid-template-columns:56px minmax(0,1fr)}
+.list .st{display:none}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 10px;color:var(--sea);white-space:nowrap}
+.meta>span{position:relative}
+.meta>span+span::before{content:"";position:absolute;left:-10px;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--mute);opacity:.7}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:3px 9px 3px 8px;border:1px solid currentColor;border-radius:999px;color:var(--label)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill[data-s="ongoing"],.pill[data-s="in-progress"]{color:#ffb86b}
+.pill[data-s="ongoing"]::before,.pill[data-s="in-progress"]::before{box-shadow:0 0 0 0 rgba(255,184,107,.6);animation:pulse 2.4s ease-out infinite}
+.pill[data-s="under-peer-review"]{color:var(--sea)}
+.pill[data-s="completed"],.pill[data-s="icace-"]{color:#b9dc8f}
+.pill[data-s="self-directed"],.pill[data-s="assisted"]{color:var(--soft)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,184,107,.55)}70%{box-shadow:0 0 0 7px rgba(255,184,107,0)}100%{box-shadow:0 0 0 0 rgba(255,184,107,0)}}
+.list .n{padding-top:4px}
+.list li a::before{top:18px;bottom:18px}
+
+/* education: meta row above the degree, one line */
+.edu article{grid-template-columns:minmax(0,1fr);position:relative;transition:background-color .25s ease}
+.edu article>.meta{order:-1;margin:0 0 4px;text-align:left}
+.edu article>div{max-width:48em}
+.edu article::before{content:"";position:absolute;left:-18px;top:28px;bottom:28px;width:2px;background:var(--amber);transform:scaleY(0);transition:transform .25s ease}
+.edu article:first-child::before{top:4px}
+.edu article:hover::before,.edu article:focus-within::before{transform:scaleY(1)}
+.edu article:hover h3,.edu article:focus-within h3{color:var(--amber);text-shadow:0 0 18px rgba(255,184,107,.3)}
+.edu h3{transition:color .2s ease,text-shadow .2s ease}
+.school-l li{position:relative;transition:color .2s ease}
+.school-l li:hover b{color:var(--amber)}
+
+/* publications: status above, links in one row below, no right column */
+.pubs li{grid-template-columns:minmax(0,1fr);position:relative;gap:10px;transition:background-color .25s ease}
+.pubs li>div{display:flex;flex-direction:column}
+.pubs li .pst{order:-1;margin:0 0 8px;color:var(--sea)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 22px;text-align:left}
+.plinks a{display:inline-block}
+.pubs li::before{content:"";position:absolute;left:-18px;top:18px;bottom:18px;width:2px;background:var(--amber);transform:scaleY(0);transition:transform .25s ease}
+.pubs li:hover::before,.pubs li:focus-within::before{transform:scaleY(1)}
+.pubs li:hover>div>span,.pubs li:focus-within>div>span{color:var(--ink)}
+.pubs li:hover b{color:var(--amber)}
+.pubs li>div>span{transition:color .2s ease}
+.pubs li b{transition:color .2s ease}
+@media (max-width:860px){.meta{white-space:normal}.list li a::before,.edu article::before,.pubs li::before{left:-10px}}
+.plinks{flex-direction:row;align-items:center;justify-content:flex-start}
+.school-l li{grid-template-columns:minmax(0,1fr);gap:4px}.school-l li>.m{order:-1;text-align:left;color:var(--sea)}.school-l li>div{display:flex;flex-direction:column}
+.edu p:has(.th){text-align:left;hyphens:manual}
