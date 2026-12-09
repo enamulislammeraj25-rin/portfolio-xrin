@@ -31,7 +31,7 @@ const year = new Date().getFullYear();
   <meta property="og:image" content={og}>
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script is:inline>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}if(!d.dataset.theme)d.dataset.theme='dark';})(document.documentElement)</script>
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <slot name="head" />
 </head>
 <body>
@@ -45,8 +45,6 @@ const year = new Date().getFullYear();
           <li><a href={n.href} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a></li>
         ))}
         <li><a class="acc" href={person.cv}>CV (PDF) ↗</a></li>
-        <li><button class="theme m" type="button" title="Switch between dark and light">
-          <span class="t-l">Light</span><span class="t-d">Dark</span><span class="sr"> theme</span></button></li>
       </ul>
     </nav>
   </header>
@@ -60,12 +58,7 @@ const year = new Date().getFullYear();
   )}
   <script is:inline>
     (function(){
-      var d=document.documentElement,m=document.querySelector('meta[name="theme-color"]');
-      function sync(){var l=d.dataset.theme==='light';if(m)m.content=l?'#e8e7e4':'#17181b';}
-      sync();
       document.addEventListener('click',function(e){
-        var b=e.target.closest('.theme');
-        if(b){d.dataset.theme=d.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('theme',d.dataset.theme);}catch(x){}sync();return;}
         var c=e.target.closest('[data-copy]');
         if(c){var el=document.getElementById(c.dataset.copy),txt=c.dataset.text||(el&&el.textContent)||'',lab=c.textContent;
           (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){c.textContent='Copied';},function(){c.textContent='Select and copy';}).then(function(){setTimeout(function(){c.textContent=lab;},1800);});}
