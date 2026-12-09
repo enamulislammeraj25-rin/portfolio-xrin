@@ -639,3 +639,51 @@ h3,.list b{font-size:clamp(19px,1.6vw,23px)}
 .bxl li,.aw li span:first-child{text-align:left;hyphens:manual}
 .am-copy .am-int{text-align:justify!important;text-align-last:left;hyphens:auto}
 @media (max-width:860px){.am-copy .am-int{text-align:left!important}}
+
+/* round 28: smaller, centred page titles on inner pages */
+.bin{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:150px 0 52px}
+.bin .crumb{display:none}
+.bin .t{grid-column:1;padding:0 var(--pad);max-width:52em;display:flex;flex-direction:column;align-items:center}
+.bin h1{font-size:clamp(30px,3.2vw,46px);line-height:1.02;letter-spacing:.01em;text-wrap:balance}
+.bin .lead{font-size:16.5px;max-width:42em;text-align:justify;text-align-last:center}
+.bin .facts{justify-content:center}
+.bin .tags{justify-content:center}
+.fit-dt{font-size:clamp(19px,1.6vw,23px)}
+@media (max-width:860px){.bin{justify-items:start;text-align:left;padding:120px 0 40px}.bin .t{align-items:flex-start}.bin .lead{text-align:left;text-align-last:left}.bin .facts,.bin .tags{justify-content:flex-start}}
+
+/* round 28: colour and hover. Amber = headings and actions; sea-green = dates and in-text links */
+:root{--sea:#86d6c6}
+.sec>h2,.gin h2,.bgsec>h2{color:var(--label)}
+.gn .m,.edu .meta,.path-steps a .m,.aw .m,.school-l li>.m,.list .n,.list .st span,.bx-role .sup,.pst{color:var(--sea)}
+
+/* nav: underline grows from the left on hover/focus */
+.nav ul a{position:relative;transition:color .2s ease}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav ul a:hover::after,.nav ul a:focus-visible::after,.nav ul a[aria-current="page"]::after{transform:scaleX(1)}
+.brand:hover,.brand:focus-visible{color:var(--amber)}
+
+/* headline links: amber + soft glow */
+.list li a b,.gn b,.bx-role .rl a,.edu h3 a,.fit-pt,.path-steps a{transition:color .2s ease,text-shadow .2s ease}
+.list li a:hover b,.list li a:focus-visible b,.grew a:hover .gn b,.grew a:focus-visible .gn b,.bx-role .rl a:hover,.edu h3 a:hover,.fit-pt:hover{color:var(--amber);text-shadow:0 0 18px rgba(255,184,107,.35)}
+/* list rows: amber edge and faint warm wash */
+.list li a{position:relative;transition:background-color .25s ease}
+.list li a::before{content:"";position:absolute;left:-18px;top:22px;bottom:22px;width:2px;background:var(--amber);transform:scaleY(0);transition:transform .25s ease}
+.list li a:hover::before,.list li a:focus-visible::before{transform:scaleY(1)}
+.list li a:hover small,.list li a:focus-visible small{color:var(--ink)}
+.list li a:hover .tags i{border-color:rgba(255,184,107,.5);color:var(--ink)}
+.grew a{transition:background-color .25s ease}
+.grew a:hover,.grew a:focus-visible{background:linear-gradient(90deg,rgba(255,184,107,.06),rgba(255,184,107,0) 70%)}
+
+/* in-text links: sea-green */
+p a,.prose a,.bxl a,.bx p a,.edu .th,.gnote a,.plinks a,.gl a,.cite-d summary,.school summary{transition:color .2s ease,border-color .2s ease,text-decoration-color .2s ease}
+p a:hover,p a:focus-visible,.prose a:hover,.bxl a:hover,.bxl a:focus-visible,.bx p a:hover,.bx p a:focus-visible,.edu .th:hover,.edu .th:focus-visible,.gnote a:hover,.plinks a:hover,.plinks a:focus-visible,.gl a:hover,.gl a:focus-visible{color:var(--sea);border-color:var(--sea);text-decoration-color:var(--sea)}
+.cite-d summary:hover,.school summary:hover,.cite-d summary:focus-visible,.school summary:focus-visible{color:var(--sea);border-color:var(--sea)}
+.tags i,.tools li{transition:border-color .2s ease,color .2s ease}
+.tools li:hover{border-color:var(--sea);color:var(--sea)}
+/* buttons */
+.btn{transition:color .2s ease,background-color .2s ease}
+.btn:hover,.btn:focus-visible{color:var(--amber);background:rgba(255,184,107,.07)}
+.copy:hover,.copy:focus-visible{color:var(--sea);border-color:var(--sea)}
+.mail{transition:color .2s ease,border-color .2s ease}
+.mail:hover,.mail:focus-visible{color:var(--amber)}
+.rail a:hover,.rail a:focus-visible,.irow a:hover{color:var(--amber)}
