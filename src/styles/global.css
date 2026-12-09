@@ -559,3 +559,15 @@ body{font-weight:400}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 .sec>h2,.gin h2{color:var(--soft);text-shadow:0 0 10px rgba(var(--deep),.9)}
 .list .st,.bx-role .dt{color:var(--label)}
+
+/* round 25: whole-home consistency pass */
+.sec>h2,.gin h2{text-shadow:none}
+.bgsec>h2{text-shadow:0 0 10px rgba(var(--deep),.9)}
+.path-now b,.path-steps li.now .m{color:var(--label)}
+/* contact: email on one line, in its real lower case so it reads and copies correctly */
+.mail{text-transform:none;font-size:clamp(30px,4.1vw,62px);letter-spacing:0;white-space:nowrap}
+@media (max-width:860px){.mail{white-space:normal;font-size:clamp(26px,8vw,40px)}}
+.gnote{font-size:17px}
+/* footer: no dark band, just a hairline */
+.foot{background:none;border-top:1px solid var(--line);color:var(--mute)}
+a.acc,.nav .acc{color:var(--label)}
