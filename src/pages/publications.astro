@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pubs from '../components/Pubs.astro';
+import Contact from '../components/Contact.astro';
+import { publications, links } from '../data/site';
+const scholar = links.find((l) => l.label === 'Google Scholar')!;
+---
+<Base title="Publications" description="Publications, manuscripts, theses and presentations of M. E. I. B. Meraj.">
+  <PageHead title="Publications" seed={5}>
+    <p class="intro">Journal and conference papers, manuscripts in preparation, theses and presentations. Statuses are current as of December 2026.</p>
+  </PageHead>
+  <div class="body"><div class="wrap">
+    <Pubs groups={publications} />
+    <p class="gs">Also on <a href={scholar.href} target="_blank" rel="noopener">Google Scholar<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+  </div></div>
+  <Contact />
+</Base>
+<style>
+  .body { background: var(--l1); padding: clamp(24px, 4vw, 56px) 0 clamp(110px, 12vw, 170px); }
+  .gs { margin-top: 48px; color: var(--ink-2); }
+</style>

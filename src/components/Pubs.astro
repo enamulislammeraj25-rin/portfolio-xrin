@@ -1,0 +1,72 @@
+---
+import type { Pub } from '../data/site';
+import { statusKey } from '../data/b';
+interface Props { groups: { group: string; items: Pub[] }[] }
+const { groups } = Astro.props;
+---
+<div class="pubs">
+  {groups.map((g) => (
+    <section class="pg" aria-label={g.group}>
+      <h3>{g.group}</h3>
+      <ol>
+        {g.items.map((it) => (
+          <li class="pub">
+            <span class="status" data-s={statusKey(it.status)}>{it.status.replace(/ · /g, ", ")}</span>
+            <p class="cite" set:html={it.text} />
+            <div class="plinks">
+              {it.links.map((l) => {
+                const ext = l.href.startsWith('http');
+                const pdf = l.href.endsWith('.pdf');
+                return <a href={l.href} target={ext || pdf ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{l.label === 'Project' ? 'Project page' : l.label}{pdf && <span class="sr-only"> (PDF, opens in a new tab)</span>}{ext && <span class="sr-only"> (opens in a new tab)</span>}</a>;
+              })}
+              {it.cite && (
+                <details class="citebox">
+                  <summary>Cite</summary>
+                  <div class="cb">
+                    <p class="cb-h">APA</p>
+                    <pre data-c>{it.cite.apa}</pre>
+                    <button type="button" class="copy" data-copy>Copy APA</button>
+                    <p class="cb-h">BibTeX</p>
+                    <pre data-c>{it.cite.bibtex}</pre>
+                    <button type="button" class="copy" data-copy>Copy BibTeX</button>
+                  </div>
+                </details>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.pubs [data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      const pre = b.previousElementSibling as HTMLElement;
+      try { await navigator.clipboard.writeText(pre.textContent || ''); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select the text to copy'; }
+      setTimeout(() => (b.textContent = label), 1800);
+    });
+  });
+</script>
+<style>
+  .pubs { display: grid; gap: clamp(36px, 4vw, 56px); }
+  .pg { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 12px clamp(24px, 5vw, 72px); }
+  .pg h3 { font-size: 1.6rem; color: var(--deep-2); padding-top: 18px; border-top: 1px solid var(--deep-2); align-self: start; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .pub { padding: 18px 0 22px; border-top: 1px solid var(--rule); }
+  .cite { margin: 8px 0 10px; max-width: 46rem; }
+  .cite :global(b) { font-weight: 600; }
+  .cite :global(i) { font-style: italic; }
+  .plinks { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 22px; font-weight: 500; font-size: 1rem; }
+  .citebox summary { cursor: pointer; color: var(--river); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; list-style: none; }
+  .citebox summary::-webkit-details-marker { display: none; }
+  .citebox[open] { flex-basis: 100%; }
+  .cb { margin-top: 12px; padding: 18px 20px; background: rgba(255,255,255,.55); border-radius: 8px; font-weight: 400; }
+  .cb-h { margin: 0 0 6px; font-weight: 600; font-size: .9375rem; }
+  pre { white-space: pre-wrap; word-break: break-word; font: 400 .875rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0 0 8px; color: var(--ink); }
+  .copy { font: 500 .9375rem/1 var(--sans); color: var(--river); background: none; border: 1px solid rgba(34,89,106,.4); border-radius: 999px; padding: 9px 14px; margin: 0 0 16px; cursor: pointer; min-height: 40px; }
+  .copy:hover { border-color: var(--river); }
+  @media (max-width: 800px) { .pg { grid-template-columns: 1fr; } .pg h3 { border-top: 0; padding-top: 0; } }
+</style>

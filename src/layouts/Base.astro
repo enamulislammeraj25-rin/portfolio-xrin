@@ -1,0 +1,130 @@
+---
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { person, links } from '../data/site';
+
+interface Props { title?: string; description?: string; tone?: 'sky' | 'plain' }
+const { title, description = person.description, tone = 'plain' } = Astro.props;
+const fullTitle = title ? `${title} | ${person.short}` : `${person.name} | Geotechnical researcher, BUET`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'About', href: '/#about' },
+  { label: 'Research', href: '/research/' },
+  { label: 'Publications', href: '/publications/' },
+  { label: 'Education', href: '/#education' },
+  { label: 'Contact', href: '/#contact' },
+];
+const current = (h: string) => (h.startsWith('/#') ? false : path.startsWith(h));
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: person.name,
+  jobTitle: person.role, affiliation: { '@type': 'CollegeOrUniversity', name: 'Bangladesh University of Engineering and Technology' },
+  email: `mailto:${person.email}`, url: Astro.site?.toString(), sameAs: links.map((l) => l.href),
+};
+---
+<!doctype html>
+<html lang="en" data-tone={tone}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#edf1ef" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top" data-top>
+    <div class="top-in">
+      <a class="brand" href="/" aria-label={`${person.short}, home`}>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 18c4-2 8 1 13-1s8-2 13 0" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 23c4-1.5 7 .8 11-.7s7-1.3 11 0" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
+        <span>{person.short}</span>
+      </a>
+      <nav aria-label="Main">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+          <span class="sr-only">Menu</span><span class="i-open"><Icon name="menu" /></span><span class="i-close"><Icon name="close" /></span>
+        </button>
+        <ul id="menu" data-menu>
+          {nav.map((n) => <li><a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          <li class="cv"><a href={person.cv} class="cv-link">CV <span class="sr-only">(PDF)</span><Icon name="file" /></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="foot on-deep">
+    <div class="wrap foot-in">
+      <p>{person.name}<br /><span>{person.role}, {person.dept}</span></p>
+      <ul>
+        {links.map((l) => <li><a href={l.href} rel="me noopener" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        <li><a href={person.cv}>CV (PDF)</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Header: solid after scroll; mobile menu with Escape + outside close.
+    const top = document.querySelector<HTMLElement>('[data-top]')!;
+    const onScroll = () => top.classList.toggle('is-solid', scrollY > 24);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+    const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+    const set = (o: boolean) => { btn.setAttribute('aria-expanded', String(o)); top.classList.toggle('is-open', o); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('is-open')) { set(false); btn.focus(); } });
+  </script>
+</body>
+</html>
+
+<style>
+  .top { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color .35s var(--ease), box-shadow .35s var(--ease); }
+  .top.is-solid { background: rgba(237, 241, 239, .86); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 var(--rule); }
+  .top-in { width: min(100% - 2 * var(--gut), 1320px); margin-inline: auto; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font: 600 1.3rem/1 var(--serif); letter-spacing: .01em; }
+  .brand svg { width: 28px; height: 28px; color: var(--river); }
+  .brand:hover { color: var(--ink); text-decoration: none; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); text-decoration: none; font-size: 1rem; border-radius: 999px; position: relative; }
+  nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+  nav a:hover::after, nav a[aria-current='page']::after { transform: scaleX(1); }
+  nav a:hover { color: var(--river-h); text-decoration: none; }
+  .cv { margin-left: 10px; }
+  nav .cv-link { gap: 8px; box-shadow: inset 0 0 0 1px rgba(27,43,51,.3); padding: 0 18px; }
+  nav .cv-link::after { display: none; }
+  nav .cv-link:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  nav .cv-link :global(svg) { width: 16px; height: 16px; }
+  .menu-btn { display: none; }
+
+  @media (max-width: 860px) {
+    .menu-btn { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+    .menu-btn :global(svg) { width: 24px; height: 24px; }
+    .i-close, .is-open .i-open { display: none; }
+    .is-open .i-close { display: block; }
+    nav ul { position: fixed; inset: 72px 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--gut) 24px; background: var(--mist); box-shadow: 0 16px 30px -18px rgba(27,43,51,.35); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+    .is-open nav ul { visibility: visible; opacity: 1; transform: none; transition: opacity .25s var(--ease), transform .25s var(--ease); }
+    .is-open { background: var(--mist); }
+    nav a { font: 500 1.6rem/1.2 var(--serif); padding: 12px 0; min-height: 52px; border-radius: 0; }
+    nav a::after { left: 0; right: auto; width: 40px; bottom: 8px; }
+    .cv { margin: 12px 0 0; }
+    nav .cv-link { font: 500 1rem/1 var(--sans); padding: 0 20px; border-radius: 999px; align-self: flex-start; display: inline-flex; }
+  }
+
+  .foot { background: #182930; color: var(--on-deep-2); padding: 40px 0 48px; font-size: .9375rem; }
+  .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; align-items: flex-end; }
+  .foot p { margin: 0; color: var(--on-deep); }
+  .foot p span { color: var(--on-deep-2); }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .foot a { color: var(--on-deep); }
+  .foot a:hover { color: #fff; }
+</style>

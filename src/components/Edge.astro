@@ -1,0 +1,15 @@
+---
+// The top boundary of a section, drawn as a sediment interface in the section's own colour.
+import { band, smooth, wave } from '../data/geo';
+interface Props { seed: number; fill: string; line?: string }
+const { seed, fill, line } = Astro.props;
+const W = 1600, H = 100;
+const d = band(seed, W, H + 2, 52, 22);
+const l2 = line ? smooth(wave(seed + 101, W, 70, 14)) : '';
+---
+<div class="edge" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+    <path d={d} fill={fill} />
+    {line && <path d={l2} fill="none" stroke={line} stroke-width="1" vector-effect="non-scaling-stroke" />}
+  </svg>
+</div>

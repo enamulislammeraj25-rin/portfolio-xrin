@@ -1,0 +1,24 @@
+---
+import type { Fig } from '../data/projects';
+import Icon from './Icon.astro';
+interface Props { f: Fig }
+const { f } = Astro.props;
+---
+<figure class="fig">
+  <button type="button" class="zoom" data-zoom={f.src} data-alt={f.alt} data-cap={f.caption} aria-label={`Enlarge figure: ${f.caption}`}>
+    <img src={f.src} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" />
+  </button>
+  <figcaption>
+    <span>{f.caption}</span>
+    {f.pdf && <a href={f.pdf} target="_blank" class="pdf"><Icon name="file" />PDF{f.pdfKB ? `, ${f.pdfKB} KB` : ''}<span class="sr-only"> (opens in a new tab)</span></a>}
+  </figcaption>
+</figure>
+<style>
+  .fig { margin: 0; display: grid; gap: 12px; align-content: start; }
+  .zoom { display: block; padding: 0; border: 0; background: #f7f9f8; border-radius: 6px; overflow: hidden; cursor: zoom-in; box-shadow: 0 20px 40px -30px rgba(32,51,59,.55); }
+  .zoom img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; transition: transform .6s var(--ease); }
+  .zoom:hover img { transform: scale(1.02); }
+  figcaption { display: grid; justify-items: start; gap: 4px; font-size: .9375rem; color: var(--ink-2); }
+  .pdf { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; white-space: nowrap; }
+  .pdf :global(svg) { width: 15px; height: 15px; }
+</style>

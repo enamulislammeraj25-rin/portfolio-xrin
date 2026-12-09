@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Figure from '../../components/Figure.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, type Project } from '../../data/projects';
+import { statusKey } from '../../data/b';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, i } }));
+}
+const { p, i } = Astro.props as { p: Project; i: number };
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+const paper = p.outputs.find((o) => o.href?.endsWith('.pdf'))?.href;
+const toc = [
+  { id: 'context', l: 'Context' },
+  { id: 'methods', l: 'Methods' },
+  ...(p.evidence?.length || p.evidenceNote ? [{ id: 'evidence', l: 'Evidence' }] : []),
+  ...(p.blocks ?? []).map((b, k) => ({ id: `b${k}`, l: b.heading })),
+  ...(paper ? [{ id: 'paper', l: 'Read the paper' }] : []),
+  { id: 'publication', l: 'Publication and outputs' },
+];
+const slugIdx = projects.indexOf(p) + 1;
+---
+<Base title={p.title} description={p.summary}>
+  <PageHead title={p.title} seed={slugIdx + 10} crumb={{ label: 'All research', href: '/research/' }}>
+    <p class="intro">{p.summary}</p>
+  </PageHead>
+
+  <div class="body">
+    <div class="wrap">
+      <dl class="meta">
+        <div><dt>Status</dt><dd><span class="status" data-s={statusKey(p.status)}>{p.status}</span></dd></div>
+        <div><dt>Type</dt><dd>{p.kind}</dd></div>
+        {p.period && <div><dt>Period</dt><dd>{p.period}</dd></div>}
+        <div class="wide"><dt>Role</dt><dd>{p.role}</dd></div>
+      </dl>
+
+      <div class="cols">
+        <nav class="toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.l}</a></li>)}</ol>
+        </nav>
+
+        <article class="doc">
+          <section id="context"><h2>Context</h2>{p.context.map((c) => <p>{c}</p>)}</section>
+          <section id="methods"><h2>Methods</h2><ul class="dots">{p.methods.map((m) => <li>{m}</li>)}</ul></section>
+
+          {(p.evidence?.length || p.evidenceNote) && (
+            <section id="evidence">
+              <h2>Evidence</h2>
+              {p.evidence?.length ? <div class="figs">{p.evidence.map((f) => <Figure f={f} />)}</div> : null}
+              {p.evidenceNote && <p class="note">{p.evidenceNote}</p>}
+            </section>
+          )}
+
+          {(p.blocks ?? []).map((b, k) => (
+            <section id={`b${k}`}>
+              <h2>{b.heading}</h2>
+              {b.tag && <p class="tag">{b.tag.replace(/ · /g, ', ')}</p>}
+              {b.points && <ul class="dots">{b.points.map((x) => <li>{x}</li>)}</ul>}
+              {b.body?.map((x) => <p>{x}</p>)}
+              {b.figs && <div class="figs">{b.figs.map((f) => <Figure f={f} />)}</div>}
+            </section>
+          ))}
+
+          {paper && (
+            <section id="paper">
+              <h2>Read the paper</h2>
+              <p>The full conference paper is below. If it does not display on your device, <a href={paper} target="_blank">open the PDF in a new tab</a>.</p>
+              <div class="pdfview">
+                <iframe src={`${paper}#view=FitH`} title={`Full paper (PDF): ${p.title}`} loading="lazy"></iframe>
+              </div>
+              <p class="pdfacts"><a class="btn btn-quiet" href={paper} download><Icon name="down" />Download PDF</a></p>
+            </section>
+          )}
+
+          <section id="publication">
+            <h2>Publication and outputs</h2>
+            <p class="pubtext">{p.publication}</p>
+            <ul class="outs">
+              {p.outputs.map((o) => <li>{o.href ? <a href={o.href} target={o.href.startsWith('http') || o.href.endsWith('.pdf') ? '_blank' : undefined} rel={o.href.startsWith('http') ? 'noopener' : undefined}>{o.label}</a> : o.label}</li>)}
+            </ul>
+          </section>
+        </article>
+      </div>
+
+      <nav class="pn" aria-label="More research">
+        <a href={`/research/${prev.slug}/`} class="pn-a"><span>Previous project</span>{prev.title}</a>
+        <a href={`/research/${next.slug}/`} class="pn-a pn-next"><span>Next project</span>{next.title}</a>
+      </nav>
+    </div>
+  </div>
+
+  <dialog class="lb" data-lb aria-label="Enlarged figure">
+    <form method="dialog"><button class="lb-x" aria-label="Close"><Icon name="close" /></button></form>
+    <img alt="" data-lb-img />
+    <p data-lb-cap></p>
+  </dialog>
+</Base>
+
+<script>
+  const lb = document.querySelector<HTMLDialogElement>('[data-lb]');
+  const img = document.querySelector<HTMLImageElement>('[data-lb-img]');
+  const cap = document.querySelector<HTMLElement>('[data-lb-cap]');
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!lb || !img || !cap) return;
+      img.src = b.dataset.zoom!; img.alt = b.dataset.alt || ''; cap.textContent = b.dataset.cap || '';
+      lb.showModal();
+    }));
+  lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+  // Table of contents: mark the section in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  links.forEach((a) => { const s = document.querySelector(a.hash); if (s) io.observe(s); });
+</script>
+
+<style>
+  .body { background: var(--l1); padding: 8px 0 clamp(90px, 10vw, 140px); }
+  .meta { margin: 0 0 clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 0 40px; border-top: 1px solid var(--rule); }
+  .meta div { padding: 18px 0 0; flex: 0 0 auto; min-width: 9rem; }
+  .meta .wide { flex: 1 1 22rem; max-width: 40rem; }
+  .meta dt { font: 600 1.15rem/1.3 var(--serif); color: var(--river); margin-bottom: 4px; }
+  .meta dd { margin: 0; font-size: 1rem; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: 14rem 1fr; gap: clamp(32px, 6vw, 96px); }
+  .toc { position: sticky; top: 110px; align-self: start; font-size: .9688rem; }
+  .toc p { margin: 0 0 10px; color: var(--ink-2); }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+  .toc a { display: block; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 1px solid transparent; color: var(--ink-2); text-decoration: none; line-height: 1.35; }
+  .toc a:hover { color: var(--river-h); }
+  .toc a[aria-current] { color: var(--ink); border-left-color: var(--river); }
+  .doc { min-width: 0; max-width: 50rem; }
+  .doc section { padding-bottom: clamp(40px, 5vw, 64px); scroll-margin-top: 100px; }
+  .doc h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 18px; }
+  .tag { color: var(--ink-2); font-size: .9688rem; margin-top: -8px; }
+  .dots { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .dots li { position: relative; padding-left: 26px; }
+  .dots li::before { content: ''; position: absolute; left: 4px; top: .72em; width: 9px; height: 1px; background: var(--river); }
+  .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; margin: 24px 0; }
+  .note { color: var(--ink-2); font-style: italic; font-family: var(--serif); font-size: 1.25rem; }
+  .pdfview { margin: 20px 0 14px; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px -34px rgba(32,51,59,.5); }
+  .pdfview iframe { display: block; width: 100%; height: min(80vh, 900px); border: 0; }
+  .pdfacts .btn :global(svg) { width: 16px; height: 16px; }
+  .pubtext { font: 400 1.3rem/1.45 var(--serif); }
+  .outs { padding-left: 1.1em; color: var(--ink-2); }
+  .outs li { margin: 4px 0; }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--rule); padding-top: 28px; }
+  .pn-a { display: grid; gap: 6px; text-decoration: none; color: var(--ink); font: 500 1.45rem/1.2 var(--serif); }
+  .pn-a span { font: 400 .9375rem/1 var(--sans); color: var(--ink-2); }
+  .pn-a:hover { color: var(--river-h); text-decoration: none; }
+  .pn-next { text-align: right; }
+
+  .lb { border: 0; padding: 0; background: transparent; max-width: min(94vw, 1400px); max-height: 94vh; overflow: visible; }
+  .lb::backdrop { background: rgba(24, 41, 48, .78); backdrop-filter: blur(6px); }
+  .lb img { max-height: 84vh; width: auto; margin: 0 auto; background: #fff; border-radius: 6px; }
+  .lb p { color: var(--on-deep); text-align: center; margin: 12px 0 0; }
+  .lb-x { position: absolute; top: -52px; right: 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(232,239,236,.4); background: transparent; color: var(--on-deep); cursor: pointer; display: grid; place-items: center; }
+  .lb-x :global(svg) { width: 20px; height: 20px; }
+
+  @media (max-width: 900px) {
+    .cols { grid-template-columns: 1fr; }
+    .toc { position: static; }
+    .figs { grid-template-columns: 1fr; }
+    .pn { grid-template-columns: 1fr; }
+    .pn-next { text-align: left; }
+  }
+</style>

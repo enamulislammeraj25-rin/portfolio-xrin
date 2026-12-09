@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://enamul-islam-meraj.vercel.app/sitemap.xml

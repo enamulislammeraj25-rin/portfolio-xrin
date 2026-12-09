@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Contact from '../../components/Contact.astro';
+import { projects, groups } from '../../data/projects';
+import { statusKey } from '../../data/b';
+const blurbs: Record<string, string> = {
+  'Research and manuscripts': 'Thesis research, a systematic review and studies being written up for journals.',
+  'Field and laboratory': 'Model tests, post-earthquake reconnaissance and a geophysical survey.',
+  'Numerical practice': 'Published cases rebuilt in PLAXIS and checked against reported results.',
+};
+---
+<Base title="Research" description="Research projects of M. E. I. B. Meraj: liquefaction assessment, soft-soil improvement, field reconnaissance, laboratory testing and PLAXIS modelling.">
+  <PageHead title="Research" seed={3}>
+    <p class="intro">Eight projects across thesis research, field and laboratory work, and numerical modelling. Each page sets out the role, methods, evidence and publication status.</p>
+  </PageHead>
+  <div class="body">
+    <div class="wrap">
+      {groups.map((g) => (
+        <section class="grp" aria-labelledby={`g-${g.replace(/\W+/g, '-')}`}>
+          <div class="grp-h">
+            <h2 id={`g-${g.replace(/\W+/g, '-')}`}>{g}</h2>
+            <p>{blurbs[g]}</p>
+          </div>
+          <ul>
+            {projects.filter((p) => p.group === g).map((p) => (
+              <li>
+                <a class="row" href={`/research/${p.slug}/`}>
+                  <span class="meta"><span class="status" data-s={statusKey(p.status)}>{p.status}</span><span>{p.kind}{p.period ? `, ${p.period}` : ''}</span></span>
+                  <span class="t">{p.title}</span>
+                  <span class="s">{p.summary}</span>
+                  <span class="m">Methods: {p.tags.join(', ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <Contact />
+</Base>
+<style>
+  .body { background: var(--l1); padding: clamp(24px, 4vw, 56px) 0 clamp(110px, 12vw, 170px); }
+  .grp { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 16px clamp(28px, 6vw, 96px); padding: clamp(36px, 5vw, 64px) 0; }
+  .grp + .grp { border-top: 1px solid var(--rule); }
+  .grp-h { align-self: start; position: sticky; top: 110px; }
+  .grp-h h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); }
+  .grp-h p { color: var(--ink-2); margin-top: 12px; font-size: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .row { display: grid; gap: 8px; padding: 24px 0 26px; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; position: relative; }
+  li:first-child .row { border-top: 0; padding-top: 4px; }
+  .row::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--river); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .row:hover::after, .row:focus-visible::after { transform: scaleX(1); }
+  .row:hover { color: var(--ink); text-decoration: none; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .9375rem; color: var(--ink-2); align-items: center; }
+  .t { font: 500 clamp(1.55rem, 2.3vw, 2rem)/1.15 var(--serif); transition: color .3s var(--ease); }
+  .row:hover .t { color: var(--river-h); }
+  .s { color: var(--ink-2); max-width: 44rem; }
+  .m { color: var(--ink-2); font-size: .9375rem; }
+  @media (max-width: 860px) { .grp { grid-template-columns: 1fr; } .grp-h { position: static; } }
+</style>

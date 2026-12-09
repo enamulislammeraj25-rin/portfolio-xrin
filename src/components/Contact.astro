@@ -1,0 +1,84 @@
+---
+import Edge from './Edge.astro';
+import Icon from './Icon.astro';
+import { person, links } from '../data/site';
+import { canopy, band } from '../data/geo';
+// Evening at the river: the hero's morning, at the other end of the day.
+const W = 1600, H = 220, HZ = 120;
+const trees = canopy(21, 0, 1600, HZ + 2, 6, 26);
+const treesNear = canopy(34, 0, 620, HZ + 4, 10, 34);
+const bank = band(9, W, H + 4, HZ + 44, 4);
+const glints = Array.from({ length: 7 }, (_, i) => ({ y: HZ + 10 + i * 4.2, w: 120 - i * 12 + ((i * 29) % 19) }));
+---
+<section id="contact" class="layer contact on-deep" aria-labelledby="contact-h">
+  <Edge seed={505} fill="#20333b" />
+  <div class="wrap sec c-in">
+    <div>
+      <h2 id="contact-h">Open to PhD opportunities</h2>
+      <p class="c-lede">In geotechnical and earthquake engineering, and in civil engineering more widely. Email is the quickest way to reach me.</p>
+    </div>
+    <div class="c-ways">
+      <div class="mail">
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        <button type="button" class="copy" data-copy={person.email}><Icon name="copy" /><span>Copy email</span></button>
+      </div>
+      <div class="mail mail-2">
+        <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a>
+        <button type="button" class="copy" data-copy={person.emailInstitutional}><Icon name="copy" /><span>Copy BUET email</span></button>
+      </div>
+      <ul class="c-links">
+        {links.map((l) => <li><a href={l.href} target="_blank" rel="me noopener">{l.label}<Icon name="out" /><span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        <li><a href={person.cv}>CV (PDF)<Icon name="file" /></a></li>
+      </ul>
+      <p class="c-place">{person.dept}, {person.location}</p>
+    </div>
+  </div>
+  <svg class="eve" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="eveGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9b68c" stop-opacity=".35"/><stop offset="1" stop-color="#e9b68c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="eveWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d434c"/><stop offset="1" stop-color="#1c2d34"/></linearGradient>
+    </defs>
+    <circle cx="1240" cy={HZ} r="300" fill="url(#eveGlow)" />
+    <circle cx="1240" cy={HZ - 14} r="16" fill="#e8c09c" opacity=".85" />
+    <path d={trees} fill="#1a2a31" opacity=".9" />
+    <path d={treesNear} fill="#16242a" />
+    <rect y={HZ + 2} width={W} height="60" fill="url(#eveWater)" />
+    {glints.map((g, i) => <rect class="eg" x={1240 - g.w / 2} y={g.y} width={g.w} height="1.2" rx=".6" fill="#f0c9a3" style={`animation-delay:-${i * .8}s`} />)}
+    <path d={bank} fill="#182930" />
+  </svg>
+  <p class="sr-only" aria-live="polite" data-copy-msg></p>
+</section>
+<script>
+  const msg = document.querySelector<HTMLElement>('[data-copy-msg]');
+  document.querySelectorAll<HTMLButtonElement>('.contact [data-copy]').forEach((b) => {
+    const span = b.querySelector('span')!; const label = span.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); span.textContent = 'Copied'; if (msg) msg.textContent = 'Email address copied'; }
+      catch { span.textContent = 'Copy failed'; }
+      setTimeout(() => (span.textContent = label), 1800);
+    });
+  });
+</script>
+<style>
+  .contact { background: var(--deep); color: var(--on-deep); }
+  .contact { background: linear-gradient(180deg, #20333b 0%, #23373f 55%, #2c3f46 100%); }
+  .eve { position: relative; display: block; width: 100%; height: clamp(150px, 16vw, 230px); margin-top: calc(-1 * clamp(40px, 5vw, 80px)); }
+  .eg { opacity: .3; animation: eg 7s ease-in-out infinite alternate; }
+  @keyframes eg { 50% { opacity: .9; } }
+  .c-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: end; padding-bottom: clamp(80px, 10vw, 140px); }
+  h2 { color: var(--on-deep); font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1; max-width: 11ch; }
+  .c-lede { margin: 26px 0 0; color: var(--on-deep-2); max-width: 30rem; }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 0; border-top: 1px solid rgba(232,239,236,.18); }
+  .mail a { color: var(--on-deep); font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1.2 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+  .mail a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; }
+  .mail-2 a { font-size: clamp(1.15rem, 1.7vw, 1.4rem); color: var(--on-deep-2); }
+  .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(232,239,236,.3); background: transparent; color: var(--on-deep); font: 500 .9375rem/1 var(--sans); cursor: pointer; }
+  .copy:hover { border-color: var(--on-deep); }
+  .copy :global(svg) { width: 16px; height: 16px; }
+  .c-links { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(232,239,236,.18); display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .c-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--on-deep); font-weight: 500; }
+  .c-links a:hover { color: #fff; }
+  .c-links :global(svg) { width: 15px; height: 15px; opacity: .7; }
+  .c-place { margin: 18px 0 0; color: var(--on-deep-2); font-size: .9375rem; }
+  @media (max-width: 900px) { .c-in { grid-template-columns: 1fr; align-items: start; } }
+</style>

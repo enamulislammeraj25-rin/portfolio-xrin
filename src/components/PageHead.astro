@@ -1,0 +1,33 @@
+---
+// Inner-page header: the same morning sky, with a thin strip of ground at its foot.
+import { band } from '../data/geo';
+interface Props { title: string; seed?: number; crumb?: { label: string; href: string } }
+const { title, seed = 7, crumb } = Astro.props;
+const W = 1600, H = 120;
+const layers = [
+  { y: 18, a: 4, c: '#9fb5aa' }, { y: 42, a: 6, c: '#b4c5bc' }, { y: 66, a: 7, c: '#c3d1ca' }, { y: 88, a: 6, c: '#d2ddd7' }, { y: 106, a: 4, c: '#e4eae6' },
+];
+---
+<header class="ph">
+  <div class="wrap ph-in">
+    {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+  <svg class="ph-ground" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    {layers.map((l, i) => <path d={band(seed * 13 + i * 7, W, H + 4, l.y, l.a)} fill={l.c} />)}
+  </svg>
+</header>
+<style>
+  .ph { position: relative; background:
+      radial-gradient(40% 70% at 84% 100%, rgba(244, 214, 186, .5), transparent 70%),
+      linear-gradient(180deg, #e7eeee, #edf1ef 60%, #f0ede8); }
+  .ph-in { padding: clamp(130px, 17vh, 180px) 0 clamp(64px, 8vw, 104px); }
+  .crumb { margin: 0 0 18px; font-size: 1rem; }
+  .crumb a { text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+  .crumb a::before { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
+  .crumb a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); max-width: 20ch; line-height: 1.02; }
+  .ph-in :global(.intro) { margin: 24px 0 0; font: italic 400 clamp(1.2rem, 1.7vw, 1.45rem)/1.45 var(--serif); max-width: 42rem; color: var(--ink); }
+  .ph-ground { display: block; width: 100%; height: clamp(60px, 8vw, 120px); }
+</style>
