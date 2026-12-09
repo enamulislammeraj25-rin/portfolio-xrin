@@ -4,7 +4,7 @@
 // and the text in one dark panel on the right so it never mixes with the background.
 // Only the opening line types; the rest fades in. It types once per visit.
 import '@fontsource-variable/newsreader/opsz.css';
-import { aboutMe, person } from '../data/site';
+import { interests, aboutMe, person } from '../data/site';
 import outline from '../data/about-outline.json';
 ---
 <img class="am-bg" src="/img/about-bg-1600.webp"
@@ -24,6 +24,7 @@ import outline from '../data/about-outline.json';
       <div class="am-body">
         {aboutMe.body.map((t) => <p>{t}</p>)}
       </div>
+      <p class="am-int"><span class="m">Research interests</span>{interests.join('; ')}; ground improvement; life cycle assessment of geotechnical works.</p>
     </div>
     <div class="am-cta">
       <a class="btn" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>

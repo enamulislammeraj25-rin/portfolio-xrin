@@ -224,7 +224,7 @@ const all: Project[] = [
     summary: 'Comparative LCA and LCCA of a geotextile-reinforced wrapped-face embankment and a conventional 1:1 earthen slope, in openLCA.',
     role: 'Developing the analysis; first author of the manuscript in preparation (with Prof. Dr. Mehedi Ahmed Ansary).',
     context: [
-      'A comparative life cycle assessment (LCA) and life cycle cost assessment (LCCA) of a geotextile-reinforced wrapped-face road embankment and a conventional 1:1 earthen slope.',
+      'A comparative life cycle assessment (LCA) and life cycle cost assessment (LCCA) of a geotextile-reinforced wrapped-face road embankment and a conventional 1:1 earthen slope, for a rural road in Jamalpur–Gaibandha, Bangladesh.',
     ],
     methods: [
       'openLCA with ecoinvent v3.12 and the EF 3.1 impact method.',

@@ -571,3 +571,56 @@ body{font-weight:400}
 /* footer: no dark band, just a hairline */
 .foot{background:none;border-top:1px solid var(--line);color:var(--mute)}
 a.acc,.nav .acc{color:var(--label)}
+
+/* round 26: interests line, cite, copy email, school education, theme switch */
+.am-int{margin:26px 0 0;font:400 15.5px/1.6 var(--sans);color:var(--mute);text-align:left!important}
+.am-int .m{display:block;color:var(--label);margin-bottom:6px}
+.copy{background:none;border:1px solid var(--line);color:var(--soft);padding:7px 11px;cursor:pointer;font-family:var(--mono)}
+.copy:hover,.copy:focus-visible{color:var(--amber);border-color:var(--amber)}
+.cite-d{margin-top:10px}
+.cite-d summary{cursor:pointer;color:var(--soft);display:inline-block;list-style:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.cite-d summary::-webkit-details-marker{display:none}
+.cite-d summary::after{content:" +"}.cite-d[open] summary::after{content:" −"}
+.cite-d summary:hover{color:var(--amber)}
+.cite-box{margin-top:14px;padding:16px 0 4px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:start}
+.cite-box .m{color:var(--mute);margin:8px 0 0}
+.cite-t{margin:0;color:var(--soft);font-size:15px;line-height:1.5;user-select:all;max-width:46em}
+pre.cite-t{font:400 12.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.mailrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 22px}
+.mailrow .copy{margin-bottom:10px}
+.school{margin-top:8px;border-top:1px solid var(--line);padding-top:22px}
+.school summary{cursor:pointer;list-style:none;display:inline-block;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:3px}
+.school summary::-webkit-details-marker{display:none}
+.school summary:hover{color:var(--amber);border-color:var(--amber)}
+.school .s-less,.school[open] .s-more{display:none}.school[open] .s-less{display:inline}
+.school-l{list-style:none;margin:18px 0 0;padding:0}
+.school-l li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 32px;padding:16px 0;border-top:1px solid var(--line)}
+.school-l li:first-child{border-top:0}
+.school-l b{display:block;font-weight:500;color:var(--ink)}
+.school-l span{display:block;color:var(--soft)}
+.school-l div .m{color:var(--label);margin-top:4px}
+.school-l li>.m{text-align:right;color:var(--mute)}
+.theme{background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.theme:hover{color:var(--amber)}
+[data-theme="dark"] .t-d,[data-theme="light"] .t-l{display:none}
+
+/* light theme: same layout; dark images are inverted so contours become ink on paper */
+[data-theme="light"]{--bg-rgb:232,231,228;--deep:240,239,236;--ink:#131417;--soft:#24262a;--mute:#45474c;--label:#8a400a;--amber:#a14d0b;
+  --line:rgba(19,20,23,.16);color-scheme:light}
+[data-theme="light"] .bgimg,[data-theme="light"] .bgcv,[data-theme="light"] .am-bg,[data-theme="light"] .bgsec-img,[data-theme="light"] .am-grain{filter:invert(1) hue-rotate(180deg)}
+[data-theme="light"] .mid h1 .acc{color:#b35a12}
+[data-theme="light"] .bx,[data-theme="light"] .aw li,[data-theme="light"] .grew a,[data-theme="light"] .bxl li{border-color:rgba(19,20,23,.18)}
+[data-theme="light"] .tools li,[data-theme="light"] .tags i{border-color:rgba(19,20,23,.25);background:none}
+[data-theme="light"] .bx p a,[data-theme="light"] .bxl a,[data-theme="light"] .bx-role .rl a{text-decoration-color:rgba(19,20,23,.35)}
+[data-theme="light"] .rail{background:rgba(var(--bg-rgb),.8)}
+[data-theme="light"] .path-glow{opacity:.15}
+[data-theme="light"] p a,[data-theme="light"] .prose a{border-bottom-color:rgba(161,77,11,.6)}
+.am-copy .am-int{margin:30px 0 0;font:400 15.5px/1.6 var(--sans);color:var(--mute);text-align:left}
+[data-theme="light"]{--label:#7a3608;--mute:#3d3f44}
+/* light theme: an inverted grain portrait reads as a photo negative, so the portrait keeps its
+   original tones on a soft dark ground that fades into the page */
+[data-theme="light"] .am-grain{filter:none}
+[data-theme="light"] .am-fig{isolation:isolate}
+[data-theme="light"] .am-fig::before{content:"";position:absolute;inset:-6% -10% -4% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,#17181b 0%,#17181b 62%,rgba(23,24,27,.75) 78%,rgba(23,24,27,0) 100%)}
+[data-theme="light"] .path-draw svg{filter:invert(1) hue-rotate(180deg)}

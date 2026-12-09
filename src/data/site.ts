@@ -64,10 +64,31 @@ export const education = [
   },
 ];
 
+// School-level education: shown only behind "Show school education" on the home page (user-confirmed 9 Dec 2026).
+export const schooling = [
+  { level: 'Higher Secondary Certificate (HSC), Science', school: 'Dhaka College', period: '2016 – 2018' },
+  { level: 'Secondary School Certificate (SSC), Science', school: "Motijheel Government Boys' High School", period: '2014 – 2016', note: 'General Board Scholarship' },
+  { level: 'Junior School Certificate (JSC)', school: "Motijheel Government Boys' High School", period: '2011 – 2013' },
+  { level: 'Primary School Certificate (PSC)', school: 'Sehachar Government Primary School', period: '2010', note: 'General Board Scholarship' },
+];
+
+export const icaceCite = {
+  apa: 'Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. In Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh (Paper ID 194).',
+  bibtex: `@inproceedings{meraj2024pile,
+  author    = {Meraj, M. E. I. B. and Hridoy, K. H. and Alim, M. A.},
+  title     = {Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading},
+  booktitle = {Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024)},
+  address   = {Chattogram, Bangladesh},
+  organization = {Chittagong University of Engineering and Technology (CUET)},
+  year      = {2024},
+  note      = {Paper ID 194}
+}`,
+};
+
 const ICACE_PDF = '/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf';
 const ICACE_RG = 'https://www.researchgate.net/publication/389965030_Behavior_of_single_pile_in_cohesionless_soil_on_horizontal_and_sloping_ground_surface_under_lateral_loading';
 
-export type Pub = { text: string; status: string; links: { label: string; href: string }[] };
+export type Pub = { text: string; status: string; links: { label: string; href: string }[]; cite?: { apa: string; bibtex: string } };
 export const publications: { group: string; home?: boolean; items: Pub[] }[] = [
   {
     group: 'Journal articles',
@@ -87,6 +108,7 @@ export const publications: { group: string; home?: boolean; items: Pub[] }[] = [
       {
         text: '<b>Meraj, M. E. I. B.</b>, Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. <i>Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024)</i>, CUET, Chattogram, Bangladesh.',
         status: 'Published 2024 · presented online',
+        cite: icaceCite,
         links: [
           { label: 'PDF', href: ICACE_PDF },
           { label: 'ResearchGate', href: ICACE_RG },

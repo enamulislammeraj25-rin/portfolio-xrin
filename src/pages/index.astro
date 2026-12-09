@@ -5,7 +5,7 @@ import HeroField from '../components/HeroField.astro';
 import Background from '../components/Background.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
-import { person, links, education, publications, directions } from '../data/site';
+import { person, links, education, publications, directions, schooling } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const jsonld = {
@@ -92,7 +92,18 @@ const jsonld = {
             <h3 class="m">{g.group}</h3>
             <ol>
               {g.items.map((it) => (
-                <li><div><span set:html={it.text} /><p class="pst m">{it.status}</p></div>
+                <li><div><span set:html={it.text} /><p class="pst m">{it.status}</p>
+                  {it.cite && (
+                    <details class="cite-d">
+                      <summary class="m">Cite</summary>
+                      <div class="cite-box">
+                        <p class="m">APA</p><p class="cite-t" id="cite-apa">{it.cite.apa}</p>
+                        <button class="copy m" type="button" aria-live="polite" data-copy="cite-apa">Copy APA</button>
+                        <p class="m">BibTeX</p><pre class="cite-t" id="cite-bib">{it.cite.bibtex}</pre>
+                        <button class="copy m" type="button" aria-live="polite" data-copy="cite-bib">Copy BibTeX</button>
+                      </div>
+                    </details>
+                  )}</div>
                   <span class="plinks m">{it.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}{l.href.startsWith('/research') ? ' →' : ' ↗'}{l.href.endsWith('.pdf') && <span class="sr"> (PDF)</span>}</a>)}</span>
                 </li>
               ))}
@@ -118,6 +129,14 @@ const jsonld = {
             <div class="meta m">{e.period}<br>{e.grade}<br>{e.place}</div>
           </article>
         ))}
+        <details class="school">
+          <summary class="m"><span class="s-more">Show school education</span><span class="s-less">Hide school education</span></summary>
+          <ol class="school-l">
+            {schooling.map((x) => (
+              <li><div><b>{x.level}</b><span>{x.school}</span>{x.note && <span class="m">{x.note}</span>}</div><span class="m">{x.period}</span></li>
+            ))}
+          </ol>
+        </details>
       </div>
     </section>
 
@@ -128,7 +147,8 @@ const jsonld = {
       <div class="gin">
         <h2 class="m" id="h-contact">Contact</h2>
         <div class="c">
-          <a class="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
+          <div class="mailrow"><a class="mail" id="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
+          <button class="copy m" type="button" aria-live="polite" data-copy="mail" data-text={person.email}>Copy email</button></div>
           <p class="gnote">{person.dept}, Dhaka 1000. Institutional: <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a></p>
           <div class="gl m">
             {links.map((l) => <a href={l.href} rel="me noopener">{l.label} ↗</a>)}
