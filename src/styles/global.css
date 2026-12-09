@@ -601,3 +601,41 @@ pre.cite-t{font:400 12.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:a
 .school-l div .m{color:var(--label);margin-top:4px}
 .school-l li>.m{text-align:right;color:var(--mute)}
 .am-copy .am-int{margin:30px 0 0;font:400 15.5px/1.6 var(--sans);color:var(--mute);text-align:left}
+
+/* round 27 (laptop review): centred hero heading, justified descriptions, normal laptop type sizes */
+.mid{grid-column:1/5;justify-self:center;text-align:center;padding:28px var(--pad)}
+.mid h1{font-size:clamp(44px,6vw,92px);line-height:.9}
+.mid .role{margin-top:18px}
+.hero .scrim{background:
+  radial-gradient(ellipse 52% 30% at 50% 50%,rgba(var(--bg-rgb),.92) 0%,rgba(var(--bg-rgb),.78) 55%,rgba(var(--bg-rgb),0) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.85) 0%,rgba(var(--bg-rgb),0) 16%,rgba(var(--bg-rgb),0) 74%,var(--bg) 100%),
+  radial-gradient(ellipse at 50% 50%,rgba(var(--bg-rgb),.1),rgba(var(--bg-rgb),.6) 80%)}
+
+/* headings scaled back */
+h3,.list b{font-size:clamp(19px,1.6vw,23px)}
+.gn b{font-size:clamp(20px,1.6vw,23px)}
+.bx-grew .gh{font-size:clamp(21px,1.6vw,24px)}
+.bx-role .rl{font-size:22px}
+.am-copy .am-lead{font-size:clamp(20px,1.6vw,23px);line-height:1.3}
+.mail{font-size:clamp(26px,3.2vw,46px)}
+.statement{font-size:clamp(22px,2.2vw,32px)}
+
+/* body text scaled back */
+.am-copy p{font-size:17px;line-height:1.65}
+.bx p,.bxl li,.gt,.aw li{font-size:16px;line-height:1.6}
+.bx-role .sup{font-size:15.5px}
+.list small{font-size:15.5px}
+.gnote{font-size:16px}
+.am-copy .am-int{font-size:14.5px}
+.cite-t{font-size:14.5px}
+
+/* justified descriptions (hyphenation keeps the spacing even) */
+.am-copy p:not(.am-lead),.list small,.gt,.bx p,.bxl li,.aw li span:first-child,.edu p,.pubs li>div>span,.cite-t:not(pre),.prose p,.bin .lead,.fit-dd,.note,.cite{
+  text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+@media (max-width:860px){
+  .mid{text-align:left;justify-self:start}
+  .am-copy p:not(.am-lead),.list small,.gt,.bx p,.bxl li,.aw li span:first-child,.edu p,.pubs li>div>span,.cite-t:not(pre),.prose p,.bin .lead,.fit-dd,.note,.cite{text-align:left;hyphens:manual}
+}
+.bxl li,.aw li span:first-child{text-align:left;hyphens:manual}
+.am-copy .am-int{text-align:justify!important;text-align-last:left;hyphens:auto}
+@media (max-width:860px){.am-copy .am-int{text-align:left!important}}
