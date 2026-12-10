@@ -10,7 +10,7 @@ const W = 1600, H = 200, B = 120;
 const far = canopy(5, 0, 1600, B + 6, 4, 13);
 const mid = canopy(8, 0, 1600, B + 16, 8, 26);
 const near = canopy(13, 0, 1600, B + 28, 12, 40);
-const glints = Array.from({ length: 16 }, (_, i) => ({ y: 3 + i * 5.4 + ((i * 7) % 5), w: 70 - i * 3 + ((i * 37) % 41), x: ((i * 53) % 60) - 30, d: (i * 0.9) % 5 }));
+const glints = Array.from({ length: 16 }, (_, i) => ({ y: 3 + i * 5.4 + ((i * 7) % 5), w: 70 - i * 3 + ((i * 37) % 41), x: Math.round(Math.sin(i * 12.9898) * 22), d: (i * 0.9) % 5 }));
 ---
 <section class="hero" aria-labelledby="hero-name">
   <div class="sky" aria-hidden="true"></div>

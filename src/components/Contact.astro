@@ -8,7 +8,7 @@ import { canopy } from '../data/geo';
 const W = 1600, H = 160, B = 110;
 const far = canopy(21, 0, 1600, B + 6, 4, 14);
 const near = canopy(34, 0, 1600, B + 22, 10, 36);
-const glints = Array.from({ length: 12 }, (_, i) => ({ y: 4 + i * 6.5, w: 60 - i * 3 + ((i * 37) % 35), x: ((i * 53) % 50) - 25 }));
+const glints = Array.from({ length: 12 }, (_, i) => ({ y: 4 + i * 6.5, w: 60 - i * 3 + ((i * 37) % 35), x: Math.round(Math.sin(i * 12.9898) * 18) }));
 ---
 <section id="contact" class="contact on-deep" aria-labelledby="contact-h">
   <div class="c-sky" aria-hidden="true"></div>
@@ -85,7 +85,9 @@ const glints = Array.from({ length: 12 }, (_, i) => ({ y: 4 + i * 6.5, w: 60 - i
   .c-land { position: relative; height: clamp(150px, 15vw, 210px); }
   .c-sun { position: absolute; left: var(--sx); top: 4px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%;
     background: radial-gradient(circle, #fff2df 0%, #ffd2a8 60%, rgba(255,210,168,0) 72%);
-    box-shadow: 0 0 50px 24px rgba(255, 200, 160, .5), 0 0 180px 90px rgba(255, 170, 130, .25); }
+ }
+  .c-sun::before { content: ''; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 205, 165, .55), rgba(255, 170, 130, .22) 40%, rgba(255, 170, 130, 0) 100%); }
   .c-land > svg { position: absolute; left: 0; top: 0; width: 100%; height: 50%; }
   .c-water { position: absolute; left: 0; right: 0; top: 42%; bottom: 0; background:
       radial-gradient(30% 80% at var(--sx) 0%, rgba(255, 196, 160, .45), transparent 70%),
