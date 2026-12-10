@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Figure from '../../components/Figure.astro';
 import Icon from '../../components/Icon.astro';
+import Contact from '../../components/Contact.astro';
 import { projects, type Project } from '../../data/projects';
 import { statusKey } from '../../data/b';
 
@@ -23,12 +24,12 @@ const toc = [
 ];
 const slugIdx = projects.indexOf(p) + 1;
 ---
-<Base title={p.title} description={p.summary}>
+<Base dark title={p.title} description={p.summary}>
   <PageHead title={p.title} seed={slugIdx + 10} crumb={{ label: 'All research', href: '/research/' }}>
     <p class="intro">{p.summary}</p>
   </PageHead>
 
-  <div class="body">
+  <div class="body atmos"><div class="pools" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
       <dl class="meta">
         <div><dt>Status</dt><dd><span class="status" data-s={statusKey(p.status)}>{p.status}</span></dd></div>
@@ -50,7 +51,7 @@ const slugIdx = projects.indexOf(p) + 1;
           {(p.evidence?.length || p.evidenceNote) && (
             <section id="evidence">
               <h2>Evidence</h2>
-              {p.evidence?.length ? <div class="figs">{p.evidence.map((f) => <Figure f={f} />)}</div> : null}
+              {p.evidence?.length ? <div class="figs">{p.evidence.map((f) => <Figure f={f} cover />)}</div> : null}
               {p.evidenceNote && <p class="note">{p.evidenceNote}</p>}
             </section>
           )}
@@ -93,6 +94,8 @@ const slugIdx = projects.indexOf(p) + 1;
     </div>
   </div>
 
+  <Contact />
+
   <dialog class="lb" data-lb aria-label="Enlarged figure">
     <form method="dialog"><button class="lb-x" aria-label="Close"><Icon name="close" /></button></form>
     <img alt="" data-lb-img />
@@ -121,7 +124,7 @@ const slugIdx = projects.indexOf(p) + 1;
 </script>
 
 <style>
-  .body { background: var(--l1); padding: 8px 0 clamp(90px, 10vw, 140px); }
+  .body { padding: 8px 0 clamp(90px, 10vw, 140px); }
   .meta { margin: 0 0 clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 0 40px; border-top: 1px solid var(--rule); }
   .meta div { padding: 18px 0 0; flex: 0 0 auto; min-width: 9rem; }
   .meta .wide { flex: 1 1 22rem; max-width: 40rem; }

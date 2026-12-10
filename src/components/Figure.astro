@@ -1,10 +1,10 @@
 ---
 import type { Fig } from '../data/projects';
 import Icon from './Icon.astro';
-interface Props { f: Fig }
-const { f } = Astro.props;
+interface Props { f: Fig; cover?: boolean }
+const { f, cover = false } = Astro.props;
 ---
-<figure class="fig">
+<figure class:list={["fig", { cover }]}>
   <button type="button" class="zoom" data-zoom={f.src} data-alt={f.alt} data-cap={f.caption} aria-label={`Enlarge figure: ${f.caption}`}>
     <img src={f.src} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" />
   </button>
@@ -15,8 +15,9 @@ const { f } = Astro.props;
 </figure>
 <style>
   .fig { margin: 0; display: grid; gap: 12px; align-content: start; }
-  .zoom { display: block; padding: 0; border: 0; background: #f7f9f8; border-radius: 6px; overflow: hidden; cursor: zoom-in; box-shadow: 0 20px 40px -30px rgba(32,51,59,.55); }
-  .zoom img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; transition: transform .6s var(--ease); }
+  .zoom { display: block; padding: 10px; border: 1px solid rgba(255,255,255,.75); background: linear-gradient(140deg, rgba(255,255,255,.7), rgba(255,255,255,.4)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 30px 50px -36px rgba(20,40,60,.55); }
+  .zoom img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 10px; background: #fff; transition: transform .6s var(--ease); }
+  .cover .zoom img { object-fit: cover; }
   .zoom:hover img { transform: scale(1.02); }
   figcaption { display: grid; justify-items: start; gap: 4px; font-size: .9375rem; color: var(--ink-2); }
   .pdf { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; white-space: nowrap; }

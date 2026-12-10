@@ -1,137 +1,140 @@
 ---
-// Hero: a calm delta morning. Sky and text above, the ground cut open below.
-// The last stratum is the exact colour of the next section, so the page simply continues downward.
-import { band, canopy, smooth, wave } from '../data/geo';
+// Hero: blue hour over a Bengal river. Layered sky, a low sun, three tree-lines in aerial
+// perspective, a river with the sun's reflection, rising mist, and the portrait standing in the
+// light, rim-lit from behind and dissolving into the fog at the foot of the frame.
+import { canopy } from '../data/geo';
 import Icon from './Icon.astro';
 import { person } from '../data/site';
 
-const W = 1600, H = 440, HZ = 96; // horizon at y = 96
-const strata = [
-  { y: HZ + 62, a: 6, c: '#9fb5aa', s: 11 },
-  { y: HZ + 112, a: 9, c: '#b4c5bc', s: 23 },
-  { y: HZ + 178, a: 12, c: '#c3d1ca', s: 37 },
-  { y: HZ + 248, a: 12, c: '#d2ddd7', s: 41 },
-  { y: HZ + 318, a: 10, c: '#e4eae6', s: 53 },
-];
-const far = canopy(5, 0, 1600, HZ + 2, 5, 15);
-const midR = canopy(8, 930, 1600, HZ + 6, 10, 34);
-const midL = canopy(13, 0, 360, HZ + 6, 8, 24);
-const ground = band(3, W, H, HZ + 34, 3);
-const wt = smooth(wave(71, W, HZ + 140, 5));
-const glints = Array.from({ length: 9 }, (_, i) => ({
-  y: HZ + 12 + i * 2.6,
-  w: 150 - i * 13 + ((i * 37) % 23),
-  d: (i * 0.7) % 3.1,
-}));
+const W = 1600, H = 200, B = 120;
+const far = canopy(5, 0, 1600, B + 6, 4, 13);
+const mid = canopy(8, 0, 1600, B + 16, 8, 26);
+const near = canopy(13, 0, 1600, B + 28, 12, 40);
+const glints = Array.from({ length: 16 }, (_, i) => ({ y: 3 + i * 5.4 + ((i * 7) % 5), w: 70 - i * 3 + ((i * 37) % 41), x: ((i * 53) % 60) - 30, d: (i * 0.9) % 5 }));
 ---
 <section class="hero" aria-labelledby="hero-name">
   <div class="sky" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+
+  <svg class="trees" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="tFar" x1="0" x2="1"><stop offset="0" stop-color="#5f6c8c"/><stop offset=".72" stop-color="#a7889a"/><stop offset="1" stop-color="#8a7e98"/></linearGradient>
+      <linearGradient id="tMid" x1="0" x2="1"><stop offset="0" stop-color="#36485f"/><stop offset=".75" stop-color="#5d5a72"/><stop offset="1" stop-color="#4d5269"/></linearGradient>
+      <linearGradient id="tNear" x1="0" x2="1"><stop offset="0" stop-color="#1c2c3b"/><stop offset=".75" stop-color="#2f3446"/><stop offset="1" stop-color="#262f40"/></linearGradient>
+    </defs>
+    <path d={far} fill="url(#tFar)" opacity=".75" />
+    <path d={mid} fill="url(#tMid)" opacity=".9" />
+    <path d={near} fill="url(#tNear)" />
+  </svg>
+
+  <div class="river" aria-hidden="true">
+    <div class="reflect"></div>
+    <svg viewBox="0 0 400 100" preserveAspectRatio="none" class="glints">
+      {glints.map((g) => <rect x={200 + g.x - g.w / 2} y={g.y} width={g.w} height="1" rx=".5" fill="#ffe3c4" style={`animation-delay:-${g.d}s`} />)}
+    </svg>
+  </div>
+
+  <picture class="me">
+    <source type="image/webp" srcset="/img/portrait-b-560.webp 560w, /img/portrait-b-900.webp 900w, /img/portrait-b-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 46vw" />
+    <img src="/img/portrait-b-900.webp" width="900" height="958" alt="Portrait of M. E. I. B. Meraj in a dark three-piece suit." fetchpriority="high" decoding="async" />
+  </picture>
+
+  <div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fog" aria-hidden="true"></div>
+
   <div class="wrap hero-text">
     <h1 id="hero-name"><span>Md Enamul Islam</span> <span>Bhuiyan Meraj</span></h1>
     <p class="lede">Research on soft, earthquake-prone ground: how it fails, how it can be improved, and how to model it.</p>
-    <p class="role">{person.role}, {person.dept}, Dhaka. <span class="open">Open to PhD opportunities</span></p>
+    <p class="role">{person.role}, {person.dept}, Dhaka</p>
     <div class="acts">
-      <a class="btn btn-solid" href="/research/">See research</a>
-      <a class="btn btn-quiet" href={person.cv}><Icon name="file" />Download CV <span class="sr-only">(PDF)</span></a>
+      <a class="btn btn-light" href="/research/">See research</a>
+      <a class="btn btn-ghost" href={person.cv}><Icon name="file" />Download CV <span class="sr-only">(PDF)</span></a>
     </div>
-  </div>
-
-  <div class="land" aria-hidden="true">
-    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMin slice" overflow="visible">
-      <defs>
-        <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stop-color="#f6d9bd" stop-opacity=".95" />
-          <stop offset=".35" stop-color="#f1d2b4" stop-opacity=".45" />
-          <stop offset="1" stop-color="#f1d2b4" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#dfe8e7" />
-          <stop offset="1" stop-color="#c9d8d7" />
-        </linearGradient>
-        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#edf1ef" stop-opacity="0" />
-          <stop offset="1" stop-color="#f1ede6" stop-opacity=".9" />
-        </linearGradient>
-      </defs>
-      <g class="sun">
-        <circle cx="1210" cy={HZ - 30} r="250" fill="url(#sunGlow)" />
-        <circle cx="1210" cy={HZ - 30} r="54" fill="#f4d4b4" />
-      </g>
-      <rect x="0" y={HZ - 70} width={W} height="74" fill="url(#haze)" />
-      <path d={far} fill="#a7bab4" opacity=".55" />
-      <path d={midL} fill="#8ea49e" opacity=".6" />
-      <path d={midR} fill="#869d97" opacity=".62" />
-      <rect x="0" y={HZ + 4} width={W} height="34" fill="url(#water)" />
-      <g class="glints">
-        {glints.map((g) => <rect x={1210 - g.w / 2} y={g.y} width={g.w} height="1.1" rx=".5" fill="#fbe7d3" style={`animation-delay:-${g.d}s`} />)}
-      </g>
-      <g class="strata">
-        <path d={ground} fill="#8aa396" />
-        {strata.map((s) => <path d={band(s.s, W, H + 200, s.y, s.a)} fill={s.c} />)}
-        <path d={wt} fill="none" stroke="#4f6e74" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="10 8" vector-effect="non-scaling-stroke" />
-        <g transform={`translate(1436 ${HZ + 124})`} fill="none" stroke="#4f6e74" stroke-opacity=".7" stroke-width="1.3">
-          <path d="M-8 0h16l-8 11z" />
-          <path d="M-5 15h10M-3 19h6" />
-        </g>
-      </g>
-    </svg>
+    <p class="open">Open to PhD opportunities</p>
   </div>
 </section>
 
 <script>
-  // One gentle parallax on the ground; off for reduced motion and when the hero is off screen.
+  // Slow depth on scroll: sky, trees and portrait move at different rates. Off for reduced motion.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const st = document.querySelector<SVGGElement>('.hero .strata');
-    const sun = document.querySelector<SVGGElement>('.hero .sun');
+    const hero = document.querySelector<HTMLElement>('.hero');
     let raf = 0;
-    const go = () => {
-      raf = 0;
-      const y = Math.min(scrollY, innerHeight);
-      if (st) st.style.transform = `translateY(${(-y * 0.06).toFixed(2)}px)`;
-      if (sun) sun.style.transform = `translateY(${(y * 0.12).toFixed(2)}px)`;
-    };
+    const go = () => { raf = 0; const y = Math.min(scrollY, innerHeight * 1.2); hero?.style.setProperty('--p', String(y)); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(go); }, { passive: true });
   }
 </script>
 
 <style>
-  .hero { position: relative; min-height: max(100svh, 700px); display: flex; flex-direction: column; overflow: hidden; background: var(--l1); }
-  .sky { position: absolute; inset: 0 0 auto; height: 100%; background:
-      radial-gradient(60% 50% at 76% 82%, rgba(244, 214, 186, .55), transparent 70%),
-      linear-gradient(180deg, #e7eeee 0%, #edf1ef 48%, #f1ede7 100%); }
-  .hero-text { position: relative; padding-top: clamp(116px, 15vh, 160px); padding-bottom: 28px; }
-  h1 { font-size: clamp(3rem, 6.4vw, 6.2rem); line-height: .98; font-weight: 500; letter-spacing: -0.015em; }
+  .hero { --p: 0; --hz: 75%; --sx: 46%; position: relative; min-height: max(100svh, 720px); overflow: hidden; isolation: isolate; color: #f3efe8; background: #0f2130; }
+
+  /* Sky: gradient layers from night blue overhead to a peach glow at the horizon. */
+  .sky { position: absolute; inset: 0 0 calc(100% - var(--hz)); z-index: -6; transform: translateY(calc(var(--p) * .12px)); background:
+      radial-gradient(60% 90% at var(--sx) 100%, rgba(255, 196, 150, .85) 0%, rgba(240, 160, 130, .45) 22%, rgba(170, 130, 160, .18) 48%, transparent 70%),
+      radial-gradient(50% 60% at 15% 0%, rgba(44, 76, 110, .7), transparent 70%),
+      radial-gradient(90% 50% at 50% 100%, rgba(150, 140, 175, .55), transparent 75%),
+      linear-gradient(180deg, #0c1b28 0%, #15304a 34%, #345a7c 62%, #8f8fae 84%, #e1b39a 100%); }
+  .sun { position: absolute; left: var(--sx); top: var(--hz); width: 70px; height: 70px; margin: -52px 0 0 -35px; border-radius: 50%; z-index: -5;
+    background: radial-gradient(circle, #fff6e8 0%, #ffe2c0 45%, #ffcf9f 70%, rgba(255, 207, 159, 0) 72%);
+    box-shadow: 0 0 60px 30px rgba(255, 214, 170, .55), 0 0 200px 120px rgba(255, 180, 130, .28), 0 0 420px 260px rgba(240, 150, 130, .14);
+    transform: translateY(calc(var(--p) * .2px)); }
+
+  .trees { position: absolute; left: 0; width: 100%; height: 13%; top: calc(var(--hz) - 8.5%); z-index: -4; transform: translateY(calc(var(--p) * .05px)); }
+  .river { position: absolute; left: 0; right: 0; top: calc(var(--hz) + .6%); bottom: 0; z-index: -5; background:
+      radial-gradient(40% 60% at var(--sx) 0%, rgba(240, 180, 150, .55), transparent 70%), linear-gradient(180deg, #a596ad 0%, #77809e 12%, #4b6180 34%, #2d4760 62%, #213a50 100%); }
+  .river::before { content: ''; position: absolute; inset: -6px 0 auto; height: 14px; background: linear-gradient(180deg, transparent, rgba(220, 190, 195, .45), transparent); filter: blur(4px); }
+  .reflect { position: absolute; left: var(--sx); top: 0; width: 260px; height: 70%; margin-left: -130px; filter: blur(14px);
+    background: radial-gradient(50% 100% at 50% 0%, rgba(255, 214, 175, .75), rgba(255, 190, 150, .25) 45%, transparent 75%); }
+  .glints { position: absolute; left: var(--sx); top: 2%; width: 420px; height: 46%; margin-left: -210px; }
+  .glints rect { opacity: .25; animation: glint 5.5s ease-in-out infinite alternate; }
+  @keyframes glint { 50% { opacity: .7; } }
+
+  .me { position: absolute; z-index: -3; bottom: 0; right: max(3vw, calc((100vw - 1400px) / 2)); height: min(78%, 720px); aspect-ratio: 900 / 958;
+    transform: translateY(calc(var(--p) * -.06px));
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 99%);
+            mask-image: linear-gradient(180deg, #000 80%, transparent 99%); }
+  .me img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+
+  /* Mist: three soft banks drifting very slowly across the river. */
+  .mist { position: absolute; inset: auto 0 0; height: 34%; z-index: -2; pointer-events: none; }
+  .mist i { position: absolute; border-radius: 50%; filter: blur(38px); background: radial-gradient(closest-side, rgba(226, 232, 238, .55), rgba(226, 232, 238, 0)); }
+  .mist i:nth-child(1) { width: 70%; height: 46%; left: -10%; top: 10%; animation: drift 46s ease-in-out infinite alternate; }
+  .mist i:nth-child(2) { width: 60%; height: 40%; right: -8%; top: 28%; background: radial-gradient(closest-side, rgba(245, 215, 195, .45), rgba(245, 215, 195, 0)); animation: drift 58s ease-in-out infinite alternate-reverse; }
+  .mist i:nth-child(3) { width: 90%; height: 50%; left: 5%; bottom: -12%; animation: drift 70s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateX(8%); } }
+  /* The river dissolves into the morning mist of the page below. */
+  .fog { position: absolute; inset: auto 0 0; height: 22%; z-index: -1; background: linear-gradient(180deg, rgba(232, 237, 240, 0) 0%, rgba(232, 237, 240, .55) 55%, #e8edf0 100%); }
+
+  .hero-text { position: relative; padding-top: clamp(120px, 17vh, 170px); padding-bottom: 300px; }
+  h1 { color: #f6f1ea; font-size: clamp(3rem, 5.8vw, 5.8rem); line-height: .96; font-weight: 500; letter-spacing: -0.018em; text-shadow: 0 2px 30px rgba(8, 20, 30, .35); }
   h1 span { display: block; }
-  h1 span + span { color: var(--deep-2); }
-  .lede { margin: clamp(22px, 3vw, 34px) 0 0; font: 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.4 var(--serif); font-style: italic; color: var(--ink); max-width: 38ch; }
-  .role { margin: 18px 0 0; color: var(--ink-2); max-width: 44rem; font-size: 1rem; }
-  .open { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; color: var(--ink); font-weight: 500; white-space: nowrap; }
-  .open::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #c98a58; box-shadow: 0 0 0 4px rgba(233, 182, 140, .35); }
-  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3.4vw, 40px); }
+  h1 span + span { color: #f3d9c2; }
+  .lede { margin: clamp(22px, 3vw, 30px) 0 0; font: italic 400 clamp(1.3rem, 1.8vw, 1.6rem)/1.38 var(--serif); color: #ecebe8; max-width: 36ch; }
+  .role { margin: 16px 0 0; color: #dfe3ea; font-size: 1rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3.2vw, 38px); }
+  .btn-light { background: #f6f1ea; color: #12263a; }
+  .btn-light:hover { background: #fff; color: #0c1b28; text-decoration: none; }
+  .btn-ghost { color: #f3efe8; box-shadow: inset 0 0 0 1px rgba(243, 239, 232, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(255,255,255,.04); }
+  .btn-ghost:hover { color: #fff; box-shadow: inset 0 0 0 1.5px #f3efe8; background: rgba(255,255,255,.1); text-decoration: none; }
+  .open { display: inline-flex; align-items: center; gap: 10px; margin: 26px 0 0; font-size: 1rem; color: #f3efe8; }
+  .open::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ffc89a; box-shadow: 0 0 0 5px rgba(255, 200, 154, .18), 0 0 14px 2px rgba(255, 200, 154, .6); }
 
-  .land { position: relative; margin-top: auto; height: clamp(220px, 33vh, 400px); }
-  .land svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .strata, .sun { will-change: transform; }
-  .glints rect { animation: glint 6s ease-in-out infinite alternate; opacity: .25; }
-  @keyframes glint { 0% { opacity: .15; } 50% { opacity: .85; } 100% { opacity: .3; } }
-
-  /* The one orchestrated moment: the ground settles in, then the words. */
   @media (prefers-reduced-motion: no-preference) {
-    .strata > path { animation: settle 1.4s var(--ease) both; }
-    .strata > path:nth-child(2) { animation-delay: .08s; } .strata > path:nth-child(3) { animation-delay: .16s; }
-    .strata > path:nth-child(4) { animation-delay: .24s; } .strata > path:nth-child(5) { animation-delay: .32s; }
-    .strata > path:nth-child(6) { animation-delay: .4s; }
-    .sun { animation: rise 2.2s var(--ease) both; }
-    .hero-text > * { animation: fade 1.1s var(--ease) both; }
-    .hero-text > :nth-child(2) { animation-delay: .25s; } .hero-text > :nth-child(3) { animation-delay: .4s; } .hero-text > :nth-child(4) { animation-delay: .55s; }
+    .hero-text > * { animation: rise 1.2s var(--ease) both; }
+    .hero-text > :nth-child(2) { animation-delay: .15s; } .hero-text > :nth-child(3) { animation-delay: .25s; }
+    .hero-text > :nth-child(4) { animation-delay: .35s; } .hero-text > :nth-child(5) { animation-delay: .45s; }
+    .me { animation: emerge 1.8s var(--ease) both .1s; }
+    .sun { animation: dawn 2.4s var(--ease) both; }
   }
-  @keyframes settle { from { transform: translateY(26px); opacity: 0; } }
-  @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
-  @keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes emerge { from { opacity: 0; } }
+  @keyframes dawn { from { opacity: 0; margin-top: -10px; } }
 
-  @media (max-width: 640px) {
-    .role { font-size: .9688rem; }
-    .open { margin: 10px 0 0; display: flex; }
-    .land { height: 210px; }
+  @media (max-width: 900px) {
+    .hero { --hz: 70%; min-height: 0; }
+    .hero-text { padding-bottom: min(108vw, 560px); }
+    .me { right: 50%; transform: translateX(50%); height: auto; width: min(96vw, 520px); }
+    .sun { left: 70%; }
+    .reflect, .glints { left: 70%; }
+    h1 { font-size: clamp(2.7rem, 11vw, 4rem); }
   }
 </style>

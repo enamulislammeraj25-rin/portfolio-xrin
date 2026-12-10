@@ -1,23 +1,23 @@
 ---
-import Edge from './Edge.astro';
+// Contact: dusk over the same river. The mist above deepens into evening sky, the sun sets
+// behind the tree-line, and the footer is the dark water.
 import Icon from './Icon.astro';
 import { person, links } from '../data/site';
-import { canopy, band } from '../data/geo';
-// Evening at the river: the hero's morning, at the other end of the day.
-const W = 1600, H = 220, HZ = 120;
-const trees = canopy(21, 0, 1600, HZ + 2, 6, 26);
-const treesNear = canopy(34, 0, 620, HZ + 4, 10, 34);
-const bank = band(9, W, H + 4, HZ + 44, 4);
-const glints = Array.from({ length: 7 }, (_, i) => ({ y: HZ + 10 + i * 4.2, w: 120 - i * 12 + ((i * 29) % 19) }));
+import { canopy } from '../data/geo';
+
+const W = 1600, H = 160, B = 110;
+const far = canopy(21, 0, 1600, B + 6, 4, 14);
+const near = canopy(34, 0, 1600, B + 22, 10, 36);
+const glints = Array.from({ length: 12 }, (_, i) => ({ y: 4 + i * 6.5, w: 60 - i * 3 + ((i * 37) % 35), x: ((i * 53) % 50) - 25 }));
 ---
-<section id="contact" class="layer contact on-deep" aria-labelledby="contact-h">
-  <Edge seed={505} fill="#20333b" />
-  <div class="wrap sec c-in">
+<section id="contact" class="contact on-deep" aria-labelledby="contact-h">
+  <div class="c-sky" aria-hidden="true"></div>
+  <div class="wrap c-in">
     <div>
       <h2 id="contact-h">Open to PhD opportunities</h2>
       <p class="c-lede">In geotechnical and earthquake engineering, and in civil engineering more widely. Email is the quickest way to reach me.</p>
     </div>
-    <div class="c-ways">
+    <div class="c-ways glass-dark">
       <div class="mail">
         <a href={`mailto:${person.email}`}>{person.email}</a>
         <button type="button" class="copy" data-copy={person.email}><Icon name="copy" /><span>Copy email</span></button>
@@ -33,19 +33,19 @@ const glints = Array.from({ length: 7 }, (_, i) => ({ y: HZ + 10 + i * 4.2, w: 1
       <p class="c-place">{person.dept}, {person.location}</p>
     </div>
   </div>
-  <svg class="eve" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="eveGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9b68c" stop-opacity=".35"/><stop offset="1" stop-color="#e9b68c" stop-opacity="0"/></radialGradient>
-      <linearGradient id="eveWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d434c"/><stop offset="1" stop-color="#1c2d34"/></linearGradient>
-    </defs>
-    <circle cx="1240" cy={HZ} r="300" fill="url(#eveGlow)" />
-    <circle cx="1240" cy={HZ - 14} r="16" fill="#e8c09c" opacity=".85" />
-    <path d={trees} fill="#1a2a31" opacity=".9" />
-    <path d={treesNear} fill="#16242a" />
-    <rect y={HZ + 2} width={W} height="60" fill="url(#eveWater)" />
-    {glints.map((g, i) => <rect class="eg" x={1240 - g.w / 2} y={g.y} width={g.w} height="1.2" rx=".6" fill="#f0c9a3" style={`animation-delay:-${i * .8}s`} />)}
-    <path d={bank} fill="#182930" />
-  </svg>
+
+  <div class="c-land" aria-hidden="true">
+    <div class="c-sun"></div>
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+      <path d={far} fill="#59577a" opacity=".85" />
+      <path d={near} fill="#1d2838" />
+    </svg>
+    <div class="c-water">
+      <svg viewBox="0 0 200 100" preserveAspectRatio="none" class="c-glints">
+        {glints.map((g, i) => <rect x={100 + g.x - g.w / 2} y={g.y} width={g.w} height="1" rx=".5" fill="#ffd9b8" style={`animation-delay:-${i * .7}s`} />)}
+      </svg>
+    </div>
+  </div>
   <p class="sr-only" aria-live="polite" data-copy-msg></p>
 </section>
 <script>
@@ -60,25 +60,38 @@ const glints = Array.from({ length: 7 }, (_, i) => ({ y: HZ + 10 + i * 4.2, w: 1
   });
 </script>
 <style>
-  .contact { background: var(--deep); color: var(--on-deep); }
-  .contact { background: linear-gradient(180deg, #20333b 0%, #23373f 55%, #2c3f46 100%); }
-  .eve { position: relative; display: block; width: 100%; height: clamp(150px, 16vw, 230px); margin-top: calc(-1 * clamp(40px, 5vw, 80px)); }
-  .eg { opacity: .3; animation: eg 7s ease-in-out infinite alternate; }
-  @keyframes eg { 50% { opacity: .9; } }
-  .c-in { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: end; padding-bottom: clamp(80px, 10vw, 140px); }
-  h2 { color: var(--on-deep); font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1; max-width: 11ch; }
-  .c-lede { margin: 26px 0 0; color: var(--on-deep-2); max-width: 30rem; }
-  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 18px 0; border-top: 1px solid rgba(232,239,236,.18); }
-  .mail a { color: var(--on-deep); font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1.2 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
+  .contact { --sx: 30%; position: relative; isolation: isolate; color: #eef0f2; padding-top: clamp(160px, 18vw, 260px); overflow: hidden; }
+  .c-sky { position: absolute; inset: 0; z-index: -2; background:
+      radial-gradient(60% 46% at var(--sx) 100%, rgba(255, 186, 140, .9) 0%, rgba(232, 140, 130, .45) 30%, rgba(150, 110, 160, .2) 55%, transparent 75%),
+      linear-gradient(180deg, rgba(20, 40, 60, 0) 0, rgba(28, 52, 74, .75) 120px, #142a40 260px, #1b3552 48%, #3f5577 70%, #8d7f9f 86%, #dba08a 100%); }
+  .c-in { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; padding-bottom: clamp(120px, 14vw, 200px); }
+  h2 { color: #f6f1ea; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1; max-width: 11ch; text-shadow: 0 2px 30px rgba(8,20,30,.35); }
+  .c-lede { margin: 26px 0 0; color: #d3d9e0; max-width: 30rem; }
+  .glass-dark { padding: clamp(20px, 3vw, 34px); border-radius: 22px; background: linear-gradient(140deg, rgba(255,255,255,.12), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.15); }
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 0 0 18px; }
+  .mail-2 { padding-top: 18px; border-top: 1px solid rgba(238,240,242,.16); }
+  .mail a { color: #f6f1ea; font: 500 clamp(1.4rem, 2.1vw, 1.85rem)/1.2 var(--serif); text-decoration: none; overflow-wrap: anywhere; }
   .mail a:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; }
-  .mail-2 a { font-size: clamp(1.15rem, 1.7vw, 1.4rem); color: var(--on-deep-2); }
-  .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(232,239,236,.3); background: transparent; color: var(--on-deep); font: 500 .9375rem/1 var(--sans); cursor: pointer; }
-  .copy:hover { border-color: var(--on-deep); }
+  .mail-2 a { font-size: clamp(1.15rem, 1.6vw, 1.35rem); color: #d3d9e0; }
+  .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(238,240,242,.32); background: rgba(255,255,255,.04); color: #eef0f2; font: 500 .9375rem/1 var(--sans); cursor: pointer; }
+  .copy:hover { border-color: #eef0f2; background: rgba(255,255,255,.1); }
   .copy :global(svg) { width: 16px; height: 16px; }
-  .c-links { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(232,239,236,.18); display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .c-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--on-deep); font-weight: 500; }
-  .c-links a:hover { color: #fff; }
+  .c-links { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(238,240,242,.16); display: flex; flex-wrap: wrap; gap: 0 22px; }
+  .c-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #f6f1ea; font-weight: 500; }
+  .c-links a:hover { color: #ffdcbf; }
   .c-links :global(svg) { width: 15px; height: 15px; opacity: .7; }
-  .c-place { margin: 18px 0 0; color: var(--on-deep-2); font-size: .9375rem; }
+  .c-place { margin: 10px 0 0; color: #c4ccd5; font-size: .9375rem; }
+
+  .c-land { position: relative; height: clamp(150px, 15vw, 210px); }
+  .c-sun { position: absolute; left: var(--sx); top: 4px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%;
+    background: radial-gradient(circle, #fff2df 0%, #ffd2a8 60%, rgba(255,210,168,0) 72%);
+    box-shadow: 0 0 50px 24px rgba(255, 200, 160, .5), 0 0 180px 90px rgba(255, 170, 130, .25); }
+  .c-land > svg { position: absolute; left: 0; top: 0; width: 100%; height: 50%; }
+  .c-water { position: absolute; left: 0; right: 0; top: 42%; bottom: 0; background:
+      radial-gradient(30% 80% at var(--sx) 0%, rgba(255, 196, 160, .45), transparent 70%),
+      linear-gradient(180deg, #4b5677 0%, #263a52 40%, #182930 100%); }
+  .c-glints { position: absolute; left: var(--sx); top: 4%; width: 300px; height: 70%; margin-left: -150px; }
+  .c-glints rect { opacity: .3; animation: cg 6s ease-in-out infinite alternate; }
+  @keyframes cg { 50% { opacity: .8; } }
   @media (max-width: 900px) { .c-in { grid-template-columns: 1fr; align-items: start; } }
 </style>
