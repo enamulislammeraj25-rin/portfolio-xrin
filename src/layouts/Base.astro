@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
   <title>{fullTitle}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
-  <meta name="theme-color" content="#17181b">
+  <meta name="theme-color" content="#0b1416">
   <meta property="og:type" content="website">
   <meta property="og:title" content={fullTitle}>
   <meta property="og:description" content={description}>
@@ -77,6 +77,11 @@ const year = new Date().getFullYear();
           if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}
       });
       matchMedia('(min-width:861px)').addEventListener('change',function(m){if(m.matches)set(false);});
+    })();
+    (function(){
+      var t=document.querySelector('.top');if(!t)return;
+      function f(){t.classList.toggle('stuck',window.scrollY>60);}
+      f();window.addEventListener('scroll',f,{passive:true});
     })();
   </script>
 </body>

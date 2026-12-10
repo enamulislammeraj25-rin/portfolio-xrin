@@ -733,3 +733,56 @@ p a:hover,p a:focus-visible,.prose a:hover,.bxl a:hover,.bxl a:focus-visible,.bx
 .plinks{flex-direction:row;align-items:center;justify-content:flex-start}
 .school-l li{grid-template-columns:minmax(0,1fr);gap:4px}.school-l li>.m{order:-1;text-align:left;color:var(--sea)}.school-l li>div{display:flex;flex-direction:column}
 .edu p:has(.th){text-align:left;hyphens:manual}
+
+/* ===== Design A v2: deep teal-black ground, teal glow, glass chrome ===== */
+:root{--bg-rgb:11,20,22;--deep:7,14,16;--ink:#f1f4f1;--soft:#e4ebe8;--mute:#c4cfcc;--line:rgba(214,238,232,.13);--sea:#7fdcc6;
+  --glass:rgba(20,38,40,.42);--glass-line:rgba(170,230,215,.16);--glow:46,120,110}
+html{background:var(--bg)}
+/* page-wide teal light falling from the top, as one soft field */
+body{background:
+  radial-gradient(120% 70% at 18% -8%,rgba(var(--glow),.34) 0%,rgba(var(--glow),.12) 38%,rgba(var(--glow),0) 70%) no-repeat,
+  var(--bg)}
+.hero .scrim{background:
+  radial-gradient(70% 55% at 20% 0%,rgba(var(--glow),.38) 0%,rgba(var(--glow),0) 70%),
+  radial-gradient(ellipse 52% 30% at 50% 50%,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),.74) 55%,rgba(var(--bg-rgb),0) 100%),
+  linear-gradient(180deg,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),0) 16%,rgba(var(--bg-rgb),0) 74%,var(--bg) 100%),
+  radial-gradient(ellipse at 50% 50%,rgba(var(--bg-rgb),.05),rgba(var(--bg-rgb),.55) 80%)}
+/* contact: teal light rising from the ground */
+.ground::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 80% at 50% 110%,rgba(var(--glow),.32),rgba(var(--glow),0) 70%)}
+
+/* glass recipe (chrome only: header, rail, buttons, chips, disclosure panels) */
+.glass-ui,.rail,.btn,.copy,.cite-box,.school[open] .school-l{
+  background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px -18px rgba(0,0,0,.7)}
+.btn{border-radius:2px}
+.btn:hover,.btn:focus-visible{background:rgba(255,184,107,.1);border-color:rgba(255,184,107,.45)}
+.rail{border-radius:3px}
+.cite-box{padding:18px 20px;border-radius:3px;margin-top:14px}
+.school[open] .school-l{padding:6px 22px;border-radius:3px}
+.tags i,.tools li{background:rgba(20,38,40,.35);border-color:var(--glass-line)}
+
+/* header: transparent over the hero, a glass bar once you scroll */
+.top{position:fixed;transition:padding .3s ease}
+.top::before{content:"";position:absolute;inset:0 calc(var(--gut) * -1);z-index:-1;opacity:0;transition:opacity .3s ease;
+  background:rgba(11,22,24,.55);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+  border-bottom:1px solid var(--glass-line)}
+.top.stuck{padding-top:14px;padding-bottom:14px}
+.top.stuck::before{opacity:1}
+.top .halo,.top.stuck .halo{text-shadow:none}
+@media (max-width:860px){.top.stuck{padding-top:12px;padding-bottom:12px}}
+
+/* labels and accents tuned to the teal ground */
+.pill[data-s="under-peer-review"]{color:var(--sea)}
+::selection{background:rgba(127,220,198,.3)}
+/* soft teal light pools further down, so the lower page keeps the same atmosphere */
+#publications,#education,#research{position:relative;isolation:isolate}
+#publications::before,#education::before,#research::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-10%;bottom:-10%;left:calc(var(--gut) * -1);right:calc(var(--gut) * -1)}
+#research::before{background:radial-gradient(45% 55% at 92% 30%,rgba(var(--glow),.16),rgba(var(--glow),0) 70%)}
+#publications::before{background:radial-gradient(50% 60% at 6% 40%,rgba(var(--glow),.18),rgba(var(--glow),0) 70%)}
+#education::before{background:radial-gradient(45% 60% at 95% 55%,rgba(var(--glow),.15),rgba(var(--glow),0) 70%)}
+/* v2: brand and menu share one row so the glass bar reads as one strip */
+.top .brand,.top .nav{grid-row:1}
+/* v2: glow lives inside the hero/band so it never leaves a seam below them */
+body{background:var(--bg)}
+.band .scrim{background:radial-gradient(70% 80% at 20% 0%,rgba(var(--glow),.36) 0%,rgba(var(--glow),0) 70%),linear-gradient(180deg,rgba(var(--bg-rgb),.86) 0%,rgba(var(--bg-rgb),.55) 30%,rgba(var(--bg-rgb),.82) 70%,var(--bg) 100%)}
