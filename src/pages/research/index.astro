@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Band from '../../components/Band.astro';
 import { projects, groups, pad, indexOf } from '../../data/projects';
+import ProjectGrid from '../../components/ProjectGrid.astro';
 import FitMap from '../../components/FitMap.astro';
 ---
 <Base title="Research" current="Research" description="Research of Md Enamul Islam Bhuiyan Meraj: Vs-based liquefaction assessment, soft-soil improvement, life cycle assessment, field reconnaissance, laboratory testing and PLAXIS modelling.">
@@ -14,20 +15,11 @@ import FitMap from '../../components/FitMap.astro';
         <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
       </div>
     </section>
-    {groups.map((g, gi) => (
-      <section class="sec" aria-labelledby={`h-g${gi}`}>
-        <h2 class="m" id={`h-g${gi}`}>{g}</h2>
-        <div class="body">
-          <ol class="list">
-            {projects.filter((p) => p.group === g).map((p) => (
-              <li><a href={`/research/${p.slug}/`}>
-                <span class="m n">{pad(indexOf(p.slug))}</span>
-                <span><span class="meta m"><span class="pill" data-s={p.status.toLowerCase().replace(/[^a-z]+/g,'-')}>{p.status}</span><span>{p.kind}</span>{p.period && <span>{p.period}</span>}</span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
-              </a></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-    ))}
+    <section class="sec wide" aria-labelledby="h-all">
+      <h2 class="m" id="h-all">All projects</h2>
+      <div class="body">
+        <ProjectGrid id="all" />
+      </div>
+    </section>
   </main>
 </Base>

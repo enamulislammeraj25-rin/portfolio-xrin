@@ -1,4 +1,5 @@
 ---
+import ProjectGrid from '../components/ProjectGrid.astro';
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
@@ -68,18 +69,11 @@ const jsonld = {
       </section>
     </div>
 
-    <section class="sec" id="research" aria-labelledby="h-research">
-      <h2 class="m" id="h-research">Selected research</h2>
+    <section class="sec wide" id="research" aria-labelledby="h-research">
+      <h2 class="m" id="h-research">Research</h2>
       <div class="body">
-        <ol class="list">
-          {featured.map((p) => (
-            <li><a href={`/research/${p.slug}/`}>
-              <span class="m n">{pad(indexOf(p.slug))}</span>
-              <span><span class="meta m"><span class="pill" data-s={p.status.toLowerCase().replace(/[^a-z]+/g,'-')}>{p.status}</span><span>{p.kind}</span>{p.period && <span>{p.period}</span>}</span><b>{p.title}</b><small>{p.summary}</small><span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span></span>
-            </a></li>
-          ))}
-        </ol>
-        <a class="more m btn ghost" href="/research/">All {projects.length} projects →</a>
+        <ProjectGrid id="home" />
+        <a class="more m btn ghost" href="/research/">Research directions →</a>
       </div>
     </section>
 

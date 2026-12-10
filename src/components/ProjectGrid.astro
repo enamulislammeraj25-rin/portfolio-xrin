@@ -1,0 +1,39 @@
+---
+import { projects, cats } from '../data/projects';
+interface Props { id: string }
+const { id } = Astro.props;
+const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const count = (c: string) => projects.filter((p) => p.cat === c).length;
+---
+<div class="pg">
+  <fieldset class="pf m">
+    <legend class="sr">Show projects by type</legend>
+    <input class="sr" type="radio" name={`${id}-f`} id={`${id}-all`} value="all" checked>
+    <label for={`${id}-all`}>All <span>{projects.length}</span></label>
+    {cats.map((c) => (
+      <>
+        <input class="sr" type="radio" name={`${id}-f`} id={`${id}-${c.id}`} value={c.id}>
+        <label for={`${id}-${c.id}`}>{c.label} <span>{count(c.id)}</span></label>
+      </>
+    ))}
+  </fieldset>
+  <ul class="pjcards" role="list">
+    {projects.map((p) => (
+      <li class:list={["pj", { big: p.slug === "dmdp-liquefaction" }]} data-cat={p.cat}>
+        <a href={`/research/${p.slug}/`}>
+          <span class="pj-img">
+            <img src={p.cover.src} sizes={p.slug === "dmdp-liquefaction" ? "(min-width:1101px) 50vw, 100vw" : "(min-width:1101px) 33vw, 100vw"} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading="lazy" decoding="async">
+            <span class="pill m" data-s={slugStatus(p.status)}>{p.status}</span>
+          </span>
+          <span class="pj-b">
+            <span class="meta m"><span>{p.kind}</span>{p.period && <span>{p.period}</span>}</span>
+            <h3>{p.title}</h3>
+            <span class="pj-d">{p.summary}</span>
+            {p.slug === "dmdp-liquefaction" && <span class="tags m">{p.tags.map((t) => <i>{t}</i>)}</span>}
+            <span class="pj-go m">View project <i aria-hidden="true">→</i></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

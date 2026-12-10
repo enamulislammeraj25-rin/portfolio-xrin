@@ -79,6 +79,10 @@ const year = new Date().getFullYear();
       matchMedia('(min-width:861px)').addEventListener('change',function(m){if(m.matches)set(false);});
     })();
     (function(){
+      if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      document.addEventListener('pointermove',function(e){var a=e.target.closest&&e.target.closest('.pj a');if(!a)return;var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+    })();
+    (function(){
       var t=document.querySelector('.top');if(!t)return;
       function f(){t.classList.toggle('stuck',window.scrollY>60);}
       f();window.addEventListener('scroll',f,{passive:true});

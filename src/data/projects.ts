@@ -19,8 +19,12 @@ export type Block = {
   figs?: Fig[];
 };
 
+export type Cover = { src: string; w: number; h: number; alt: string; drawn?: boolean };
+
 export type Project = {
   slug: string;
+  cat: 'field' | 'lab' | 'numerical' | 'review';
+  cover: Cover;
   title: string;
   kind: string;
   group: string;
@@ -42,6 +46,8 @@ export type Project = {
 const all: Project[] = [
   {
     slug: 'dmdp-liquefaction',
+    cat: 'numerical',
+    cover: { src: '/img/covers/dmdp-liquefaction.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of layered ground with boreholes, a water table and a stepped shear-wave velocity line.' },
     group: 'Research and manuscripts',
     tags: ['Vs profiles', 'Monte Carlo', 'Bayesian', 'GIS'],
     title: 'Vs-based liquefaction assessment of the DMDP area',
@@ -73,6 +79,8 @@ const all: Project[] = [
   },
   {
     slug: 'hvdm-review',
+    cat: 'review',
+    cover: { src: '/img/covers/hvdm-review.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
     group: 'Research and manuscripts',
     tags: ['PRISMA', 'Soft soil', 'Vacuum methods'],
     title: 'Vacuum-based soft soil improvement, systematic review',
@@ -99,6 +107,8 @@ const all: Project[] = [
   },
   {
     slug: 'madhabdi-reconnaissance',
+    cat: 'field',
+    cover: { src: '/img/work/madhabdi-team-masonry.webp', w: 800, h: 800, alt: 'Survey team beside a collapsed masonry wall after the Madhabdi earthquake.' },
     group: 'Field and laboratory',
     tags: ['ATC-20', 'Damage survey', 'Earthquake'],
     title: 'Madhabdi earthquake reconnaissance',
@@ -144,6 +154,8 @@ const all: Project[] = [
   },
   {
     slug: 'plaxis-modelling',
+    cat: 'numerical',
+    cover: { src: '/img/covers/plaxis-deformed.webp', w: 970, h: 522, alt: 'PLAXIS 2D deformed mesh of a strutted diaphragm-wall excavation.' },
     group: 'Numerical practice',
     tags: ['PLAXIS 2D/3D', 'Mohr–Coulomb', 'Consolidation'],
     title: 'Numerical modelling in PLAXIS 2D and 3D',
@@ -215,6 +227,8 @@ const all: Project[] = [
   },
   {
     slug: 'lca-embankment',
+    cat: 'numerical',
+    cover: { src: '/img/covers/lca-embankment.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of a geotextile-reinforced wrapped-face embankment beside a 1:1 earthen slope.' },
     group: 'Research and manuscripts',
     tags: ['openLCA', 'LCA', 'LCCA', 'Geotextile'],
     title: 'Life cycle and cost of reinforced vs conventional road embankments',
@@ -238,6 +252,8 @@ const all: Project[] = [
   },
   {
     slug: 'sand-tda',
+    cat: 'lab',
+    cover: { src: '/img/covers/sand-tda.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of sand grains and tire-derived aggregate chips in a direct shear box.' },
     group: 'Research and manuscripts',
     tags: ['Direct shear', 'Consolidation', 'TDA'],
     title: 'Sand gradation and TDA content in sand–TDA mixtures',
@@ -256,6 +272,8 @@ const all: Project[] = [
   },
   {
     slug: 'ert-survey',
+    cat: 'field',
+    cover: { src: '/img/work/ert-electrode-line.webp', w: 1280, h: 718, alt: 'Line of electrode stakes with orange cables across the BUET campus lawn.' },
     group: 'Field and laboratory',
     tags: ['ERT', 'PASI system', 'Site characterisation'],
     title: 'Electrical resistivity tomography survey, BUET campus',
@@ -286,6 +304,8 @@ const all: Project[] = [
   },
   {
     slug: 'pile-sloping-ground',
+    cat: 'lab',
+    cover: { src: '/img/covers/pile-test-setup.webp', w: 590, h: 338, alt: 'Model pile test tank filled with sand and the lateral loading frame, from the ICACE 2024 paper.' },
     group: 'Field and laboratory',
     tags: ['Model tests', 'Lateral load', 'Sloping ground'],
     title: 'Lateral response of single piles on level and sloping ground',
@@ -322,6 +342,13 @@ const all: Project[] = [
     ],
   },
 ];
+
+export const cats = [
+  { id: 'field', label: 'Field' },
+  { id: 'lab', label: 'Laboratory' },
+  { id: 'numerical', label: 'Numerical and data' },
+  { id: 'review', label: 'Review' },
+] as const;
 
 export const groups = ['Research and manuscripts', 'Field and laboratory', 'Numerical practice'];
 export const projects: Project[] = groups.flatMap((g) => all.filter((p) => p.group === g));
