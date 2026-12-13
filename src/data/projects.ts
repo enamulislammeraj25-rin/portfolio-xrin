@@ -19,12 +19,12 @@ export type Block = {
   figs?: Fig[];
 };
 
-export type Cover = { src: string; w: number; h: number; alt: string; drawn?: boolean };
+export type Cover = { src: string; w: number; h: number; alt: string };
 
 export type Project = {
   slug: string;
   cat: 'field' | 'lab' | 'numerical' | 'review';
-  cover: Cover;
+  cover?: Cover;
   title: string;
   kind: string;
   group: string;
@@ -47,7 +47,6 @@ const all: Project[] = [
   {
     slug: 'dmdp-liquefaction',
     cat: 'numerical',
-    cover: { src: '/img/covers/dmdp-liquefaction.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of layered ground with boreholes, a water table and a stepped shear-wave velocity line.' },
     group: 'Research and manuscripts',
     tags: ['Vs profiles', 'Monte Carlo', 'Bayesian', 'GIS'],
     title: 'Vs-based liquefaction assessment of the DMDP area',
@@ -80,7 +79,6 @@ const all: Project[] = [
   {
     slug: 'hvdm-review',
     cat: 'review',
-    cover: { src: '/img/covers/hvdm-review.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
     group: 'Research and manuscripts',
     tags: ['PRISMA', 'Soft soil', 'Vacuum methods'],
     title: 'Vacuum-based soft soil improvement, systematic review',
@@ -228,7 +226,6 @@ const all: Project[] = [
   {
     slug: 'lca-embankment',
     cat: 'numerical',
-    cover: { src: '/img/covers/lca-embankment.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of a geotextile-reinforced wrapped-face embankment beside a 1:1 earthen slope.' },
     group: 'Research and manuscripts',
     tags: ['openLCA', 'LCA', 'LCCA', 'Geotextile'],
     title: 'Life cycle and cost of reinforced vs conventional road embankments',
@@ -253,7 +250,6 @@ const all: Project[] = [
   {
     slug: 'sand-tda',
     cat: 'lab',
-    cover: { src: '/img/covers/sand-tda.webp', w: 1200, h: 750, drawn: true, alt: 'Drawing of sand grains and tire-derived aggregate chips in a direct shear box.' },
     group: 'Research and manuscripts',
     tags: ['Direct shear', 'Consolidation', 'TDA'],
     title: 'Sand gradation and TDA content in sand–TDA mixtures',
