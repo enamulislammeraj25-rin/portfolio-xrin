@@ -1,51 +1,24 @@
 ---
+import '@fontsource-variable/newsreader/opsz.css';
 import { projects, cats } from '../data/projects';
 interface Props { id: string }
 const { id } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 const count = (c: string) => projects.filter((p) => p.cat === c).length;
-const catLabel = (c: string) => cats.find((x) => x.id === c)?.label ?? '';
 
-// Mosaic placement for the "All" view: column start / span, row start / span on a 12-column grid.
-const place: Record<string, [number, number, number, number]> = {
-  'dmdp-liquefaction': [1, 7, 1, 2],
-  'hvdm-review': [8, 5, 1, 1],
-  'madhabdi-reconnaissance': [8, 5, 2, 1],
-  'lca-embankment': [1, 4, 3, 1],
-  'sand-tda': [5, 4, 3, 1],
-  'pile-sloping-ground': [9, 4, 3, 1],
-  'plaxis-modelling': [1, 5, 4, 1],
-  'ert-survey': [6, 7, 4, 1],
-};
-// Short role lines, condensed from each project's role text.
-const role: Record<string, string> = {
-  'dmdp-liquefaction': 'M.Sc. thesis researcher, BUET',
-  'hvdm-review': 'Co-author: review and drafting',
-  'madhabdi-reconnaissance': 'Member of the BUET response team',
-  'plaxis-modelling': 'Self-directed modelling',
-  'lca-embankment': 'First author, manuscript in preparation',
-  'sand-tda': 'Direct shear and consolidation testing',
-  'ert-survey': 'Electrode layout, cabling, acquisition',
-  'pile-sloping-ground': 'B.Sc. thesis, RUET',
-};
 // Projects with no shareable photo lead with a number or pairing taken from their summary.
-const figure: Record<string, [string, string, string]> = {
-  'dmdp-liquefaction': ['1,530', 'km²', 'About 400 downhole Vs profiles'],
-  'hvdm-review': ['69', '/ 860', 'Eligible studies from records'],
-  'lca-embankment': ['LCA', '+ LCCA', 'Reinforced vs 1:1 earthen slope'],
-  'sand-tda': ['Sand', '+ TDA', 'Shear strength and compressibility'],
+// Display order alternates figure and photo thumbnails; thesis stays first.
+const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'hvdm-review', 'lca-embankment', 'ert-survey', 'plaxis-modelling', 'sand-tda'];
+const list = [...projects].sort((a, b) => (order.indexOf(a.slug) + 99 * +(order.indexOf(a.slug) < 0)) - (order.indexOf(b.slug) + 99 * +(order.indexOf(b.slug) < 0)));
+const figure: Record<string, [string, string]> = {
+  'dmdp-liquefaction': ['1,530', 'km² study area'],
+  'hvdm-review': ['69', 'of 860 records'],
+  'lca-embankment': ['LCA', 'and LCCA'],
+  'sand-tda': ['Sand', 'with TDA'],
 };
-const ground: Record<string, string> = {
-  'dmdp-liquefaction': '30% 40%',
-  'hvdm-review': '78% 20%',
-  'lca-embankment': '12% 70%',
-  'sand-tda': '62% 82%',
-  'plaxis-modelling': '90% 55%',
-};
-const inset = new Set(['plaxis-modelling']);
 ---
 <div class="pg">
-  <fieldset class="pf m">
+  <fieldset class="pf">
     <legend class="sr">Show projects by type</legend>
     <input class="sr" type="radio" name={`${id}-f`} id={`${id}-all`} value="all" checked>
     <label for={`${id}-all`}>All <span>{projects.length}</span></label>
@@ -57,33 +30,21 @@ const inset = new Set(['plaxis-modelling']);
     ))}
   </fieldset>
   <ul class="pjcards" role="list">
-    {projects.map((p) => {
-      const pl = place[p.slug] ?? [1, 6, 1, 1];
+    {list.map((p) => {
       const fig = figure[p.slug];
-      const kind = fig ? 'fig' : inset.has(p.slug) ? 'inset' : 'photo';
+      const st = slugStatus(p.status);
       return (
-        <li class:list={['pj', `pj-${kind}`, { big: pl[3] > 1 }]} data-cat={p.cat}
-            style={`--c:${pl[0]} / span ${pl[1]};--r:${pl[2]} / span ${pl[3]};--g:${ground[p.slug] ?? '50% 50%'}`}>
+        <li class="pj" data-cat={p.cat}>
           <a href={`/research/${p.slug}/`}>
-            <span class="pj-media" aria-hidden={fig ? 'true' : undefined}>
-              {kind === 'photo' && <img src={p.cover!.src} width={p.cover!.w} height={p.cover!.h} alt={p.cover!.alt} loading="lazy" decoding="async">}
-              {kind === 'inset' && <img class="pj-print" src={p.cover!.src} width={p.cover!.w} height={p.cover!.h} alt={p.cover!.alt} loading="lazy" decoding="async">}
-              {fig && <span class="pj-num"><b>{fig[0]}<small>{fig[1]}</small></b><em class="m">{fig[2]}</em></span>}
+            <span class:list={['pj-th', { 'pj-th-num': fig }]}>
+              {fig
+                ? <span class="pj-num" aria-hidden="true"><b>{fig[0]}</b><small>{fig[1]}</small></span>
+                : <img src={p.cover!.src} width={p.cover!.w} height={p.cover!.h} alt="" loading="lazy" decoding="async">}
             </span>
-            <span class="pj-top m">
-              <span class="pill" data-s={slugStatus(p.status)}>{p.status}</span>
-              <span class="pj-cat">{catLabel(p.cat)}</span>
-            </span>
-            <span class="pj-glass">
-              <span class="meta m"><span>{p.kind}</span>{p.period && <span>{p.period}</span>}</span>
+            <span class="pj-tx">
+              <span class="pj-meta"><span>{p.kind}{p.period && `, ${p.period}`}</span><span class="pj-st" data-s={st}>{p.status}</span></span>
               <h3>{p.title}</h3>
               <span class="pj-d">{p.summary}</span>
-              <span class="pj-more">
-                <span class="pj-in">
-                  <span class="pj-role"><span class="m">My role</span>{role[p.slug]}</span>
-                  <span class="pj-go m">Open project <i aria-hidden="true">→</i></span>
-                </span>
-              </span>
             </span>
           </a>
         </li>
