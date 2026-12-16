@@ -1017,3 +1017,17 @@ body{background:var(--bg)}
 .sc.feat .sc-vis{top:12%;bottom:6%}
 .sc-wrap:has(.sc-v input[value="list"]:checked) .sc.feat .sc-vis img{object-position:80% 22%;transform:scale(1.9);transform-origin:72% 30%}
 @media (min-width:1101px){.sc-hero{width:74%;right:-7%;top:14px}}
+/* ===== v2.9: DMDP arrow, justified text ===== */
+.sc-go-feat{display:grid}
+.sc.feat .sc-go{right:26px;bottom:26px;width:44px;height:44px}
+.sc.feat .sc-go svg{width:20px;height:20px}
+.sc.feat .sc-cap{flex-direction:column;align-items:flex-start;gap:7px;top:84%}
+.sc.feat .sc-bar{display:flex;align-items:center;gap:6px}
+.sc.feat .sc-bar b{font-weight:400}
+.sc.feat .sc-bar i{width:58px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1b5a1e,#3c8a26 22%,#93bf36 42%,#e6d33a 58%,#f3a12b 72%,#e85a1f 86%,#c4201a)}
+.sc-scale{top:76%}
+.sc.feat .sc-stats{margin-top:auto}
+.sc h3,.sc-d{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.sc h3{text-wrap:pretty}
+@media (min-width:1101px){.sc.feat h3{font-size:clamp(24px,1.85vw,31px)}}
+@media (min-width:1101px){.sc.feat h3{margin-right:-72px;text-wrap:wrap}}
