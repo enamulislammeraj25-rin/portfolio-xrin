@@ -996,3 +996,23 @@ body{background:var(--bg)}
 .sc.feat .sc-cap i{width:40px}
 .sc.feat .sc-cap{right:-6%}
 @media (min-width:1101px){.sc:not(.feat):not(.art) .sc-vis::after{background:linear-gradient(180deg,rgba(6,14,11,0) 0%,rgba(6,14,11,.35) 25%,rgba(6,14,11,.88) 52%,rgba(6,14,11,.97) 100%)}}
+/* ===== v2.7: soil-layer header, Bangladesh map with true-size DMDP and zoom ===== */
+.sc.feat .sc-vis{top:7%;bottom:7%;right:2.5%;aspect-ratio:690/800}
+.sc-n{top:3.5%;right:3.5%}
+.sc-scale{left:42%;top:79%;width:13.01%}
+.sc.feat .sc-cap{left:42%;right:auto;top:89%}
+.sc.feat .sc-tx{width:50%}
+.sc-stats{gap:18px}.sc-stats>span+span{padding-left:18px}
+@media (min-width:1101px){
+  .sc.feat .sc-tx{width:50%}
+  .sc.feat h3{font-size:clamp(25px,2vw,34px)}
+  .sc-hero{width:64%;right:-2%;top:6px}
+}
+.sc.feat .sc-vis{top:9%;bottom:7%;right:2.5%;aspect-ratio:635/800}
+.sc-scale{left:36%;top:79%;width:14.14%}
+.sc.feat .sc-cap{left:36%;top:89%;gap:6px}
+.sc.feat .sc-cap i{width:34px}
+@media (min-width:1101px){.sc.feat .sc-tx{width:52%}.sc.feat .sc-d{max-width:none}}
+.sc.feat .sc-stats{align-self:flex-start;padding-right:8px}
+.sc.feat .sc-vis{top:12%;bottom:6%}
+.sc-wrap:has(.sc-v input[value="list"]:checked) .sc.feat .sc-vis img{object-position:80% 22%;transform:scale(1.9);transform-origin:72% 30%}

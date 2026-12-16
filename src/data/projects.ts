@@ -47,7 +47,7 @@ const all: Project[] = [
   {
     slug: 'dmdp-liquefaction',
     cat: 'numerical',
-    cover: { src: '/img/research/dmdp-elevation.webp', w: 654, h: 948, alt: 'Map of the DMDP area around Dhaka, coloured by ground elevation from SRTM data, from low (green) to high (red), with the main rivers in blue.' },
+    cover: { src: '/img/research/dmdp-inset.webp', w: 635, h: 800, alt: 'Map of Bangladesh with the DMDP area around Dhaka marked at true size, and an enlarged view of the DMDP area coloured by ground elevation from SRTM data, from low (green) to high (red), with the main rivers in blue.' },
     group: 'Research and manuscripts',
     tags: ['Vs profiles', 'Monte Carlo', 'Bayesian', 'GIS'],
     title: 'Vs-based liquefaction assessment of the DMDP area',
