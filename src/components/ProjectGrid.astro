@@ -7,7 +7,12 @@ interface Props { id: string; intro?: boolean }
 const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 const count = (c: string) => projects.filter((p) => p.cat === c).length;
-const catLabel = (c: string) => (c === 'numerical' ? 'Numerical' : cats.find((x) => x.id === c)?.label ?? '');
+const labels: Record<string, string> = { field: 'Field Survey', lab: 'Laboratory', numerical: 'Numerical & Data', review: 'Review' };
+const filterLabels: Record<string, string> = { field: 'Field', lab: 'Laboratory', numerical: 'Numerical & Data', review: 'Review' };
+const catLabel = (c: string) => labels[c] ?? '';
+const small = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'with']);
+const titleCase = (t: string) => t.split(' ').map((w, i) => (i > 0 && small.has(w.toLowerCase()) ? w.toLowerCase() : w.split(/([-–])/).map((x) => (x.length > 1 && x === x.toLowerCase() ? x[0].toUpperCase() + x.slice(1) : x)).join(''))).join(' ');
+const titleHtml = (t: string) => titleCase(t).replace(/^Vs-/, 'V<sub>S</sub>-');
 // Thesis first as the feature, then projects with real photographs, then the drawn ones.
 const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'ert-survey', 'plaxis-modelling', 'hvdm-review', 'lca-embankment', 'sand-tda'];
 const rank = (s: string) => { const i = order.indexOf(s); return i < 0 ? 99 : i; };
@@ -17,22 +22,25 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
 <div class="sc-wrap">
   {intro && (
     <header class="sc-intro">
-      <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> research projects</h2>
+      <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> Research Projects</h2>
       <p class="sc-lede">Geotechnical research across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
       <a class="sc-out" href="/research/">Explore all projects <i aria-hidden="true">→</i></a>
+      <img class="sc-hero" src="/img/research/hero-bd.svg" width="1000" height="460" alt="" aria-hidden="true">
     </header>
   )}
   <div class="sc-bar">
     <fieldset class="sc-f">
       <legend class="sr">Show projects by type</legend>
       <input class="sr" type="radio" name={`${id}-f`} id={`${id}-all`} value="all" checked>
-      <label for={`${id}-all`}>All projects</label>
-      {cats.map((c) => (
-        <>
-          <input class="sr" type="radio" name={`${id}-f`} id={`${id}-${c.id}`} value={c.id}>
-          <label for={`${id}-${c.id}`}>{c.label} <span class="sr">({count(c.id)})</span></label>
-        </>
-      ))}
+      <label class="sc-all" for={`${id}-all`}>All Projects</label>
+      <span class="sc-cap2">
+        {cats.map((c) => (
+          <>
+            <input class="sr" type="radio" name={`${id}-f`} id={`${id}-${c.id}`} value={c.id}>
+            <label for={`${id}-${c.id}`}>{filterLabels[c.id]} <span class="sr">({count(c.id)})</span></label>
+          </>
+        ))}
+      </span>
     </fieldset>
     <fieldset class="sc-v">
       <legend class="sr">Layout</legend>
@@ -57,11 +65,11 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
               <span class="sc-tags">
                 <span class="sc-pill" data-s={st}>{p.status}</span>
                 <span class="sc-cat">{catLabel(p.cat)}</span>
+                {feat && p.period && <span class="sc-cat sc-per">{p.period}</span>}
               </span>
-              {feat && p.period && <span class="sc-per">{p.period}</span>}
-              <h3>{p.title}</h3>
+              <h3 set:html={titleHtml(p.title)} />
               <span class="sc-d">{p.summary}</span>
-              {feat && <span class="sc-btn">View project <i aria-hidden="true">→</i></span>}
+              {feat && <span class="sc-btn">View Project <i aria-hidden="true">→</i></span>}
               {feat && (
                 <span class="sc-stats">
                   <span><b>1,530 <small>km²</small></b><em>Study area</em></span>
