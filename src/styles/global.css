@@ -1016,3 +1016,4 @@ body{background:var(--bg)}
 .sc.feat .sc-stats{align-self:flex-start;padding-right:8px}
 .sc.feat .sc-vis{top:12%;bottom:6%}
 .sc-wrap:has(.sc-v input[value="list"]:checked) .sc.feat .sc-vis img{object-position:80% 22%;transform:scale(1.9);transform-origin:72% 30%}
+@media (min-width:1101px){.sc-hero{width:74%;right:-7%;top:14px}}
