@@ -59,7 +59,14 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
           <a href={`/research/${p.slug}/`}>
             <span class="sc-vis">
               <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>
-              {feat && <span class="sc-cap">Approximate DMDP extent, for location</span>}
+              {feat && (
+                <>
+                  <svg class="sc-n" viewBox="0 0 20 34" aria-hidden="true"><text x="10" y="9" text-anchor="middle">N</text><path d="M10 13 L16 32 L10 27 L4 32 Z"/></svg>
+                  <span class="sc-scale" aria-hidden="true"><i></i><b>0</b><b>5</b><b>10 km</b></span>
+                  <img class="sc-loc" src="/img/research/dmdp-locator.svg" width="120" height="169" alt="" loading="eager">
+                  <span class="sc-cap"><span>Ground elevation, SRTM</span><i aria-hidden="true"></i><span>4 – 18 m</span></span>
+                </>
+              )}
             </span>
             <span class="sc-tx">
               <span class="sc-tags">
