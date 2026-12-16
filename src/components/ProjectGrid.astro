@@ -1,51 +1,75 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
 import { projects, cats } from '../data/projects';
-interface Props { id: string }
-const { id } = Astro.props;
+interface Props { id: string; intro?: boolean }
+const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 const count = (c: string) => projects.filter((p) => p.cat === c).length;
-
-// Projects with no shareable photo lead with a number or pairing taken from their summary.
-// Display order alternates figure and photo thumbnails; thesis stays first.
-const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'hvdm-review', 'lca-embankment', 'ert-survey', 'plaxis-modelling', 'sand-tda'];
-const list = [...projects].sort((a, b) => (order.indexOf(a.slug) + 99 * +(order.indexOf(a.slug) < 0)) - (order.indexOf(b.slug) + 99 * +(order.indexOf(b.slug) < 0)));
-const figure: Record<string, [string, string]> = {
-  'dmdp-liquefaction': ['1,530', 'km² study area'],
-  'hvdm-review': ['69', 'of 860 records'],
-  'lca-embankment': ['LCA', 'and LCCA'],
-  'sand-tda': ['Sand', 'with TDA'],
-};
+const catLabel = (c: string) => (c === 'numerical' ? 'Numerical' : cats.find((x) => x.id === c)?.label ?? '');
+// Thesis first as the feature, then projects with real photographs, then the drawn ones.
+const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'ert-survey', 'plaxis-modelling', 'hvdm-review', 'lca-embankment', 'sand-tda'];
+const rank = (s: string) => { const i = order.indexOf(s); return i < 0 ? 99 : i; };
+const list = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
+const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pile-sloping-ground': '50% 40%', 'ert-survey': '50% 45%', 'plaxis-modelling': '20% 30%' };
 ---
-<div class="pg">
-  <fieldset class="pf">
-    <legend class="sr">Show projects by type</legend>
-    <input class="sr" type="radio" name={`${id}-f`} id={`${id}-all`} value="all" checked>
-    <label for={`${id}-all`}>All <span>{projects.length}</span></label>
-    {cats.map((c) => (
-      <>
-        <input class="sr" type="radio" name={`${id}-f`} id={`${id}-${c.id}`} value={c.id}>
-        <label for={`${id}-${c.id}`}>{c.label} <span>{count(c.id)}</span></label>
-      </>
-    ))}
-  </fieldset>
-  <ul class="pjcards" role="list">
-    {list.map((p) => {
-      const fig = figure[p.slug];
+<div class="sc-wrap">
+  {intro && (
+    <header class="sc-intro">
+      <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> research projects</h2>
+      <p class="sc-lede">Geotechnical research across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
+      <a class="sc-out" href="/research/">Explore all projects <i aria-hidden="true">→</i></a>
+    </header>
+  )}
+  <div class="sc-bar">
+    <fieldset class="sc-f">
+      <legend class="sr">Show projects by type</legend>
+      <input class="sr" type="radio" name={`${id}-f`} id={`${id}-all`} value="all" checked>
+      <label for={`${id}-all`}>All projects</label>
+      {cats.map((c) => (
+        <>
+          <input class="sr" type="radio" name={`${id}-f`} id={`${id}-${c.id}`} value={c.id}>
+          <label for={`${id}-${c.id}`}>{c.label} <span class="sr">({count(c.id)})</span></label>
+        </>
+      ))}
+    </fieldset>
+    <fieldset class="sc-v">
+      <legend class="sr">Layout</legend>
+      <input class="sr" type="radio" name={`${id}-v`} id={`${id}-grid`} value="grid" checked>
+      <label for={`${id}-grid`} title="Grid"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg><span class="sr">Grid view</span></label>
+      <input class="sr" type="radio" name={`${id}-v`} id={`${id}-list`} value="list">
+      <label for={`${id}-list`} title="List"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="3" height="3" rx="1"/><rect x="7" y="3.5" width="11" height="2" rx="1"/><rect x="2" y="8.5" width="3" height="3" rx="1"/><rect x="7" y="9" width="11" height="2" rx="1"/><rect x="2" y="14" width="3" height="3" rx="1"/><rect x="7" y="14.5" width="11" height="2" rx="1"/></svg><span class="sr">List view</span></label>
+    </fieldset>
+  </div>
+  <ul class="sc-grid" role="list">
+    {list.map((p, i) => {
+      const feat = i === 0;
       const st = slugStatus(p.status);
       return (
-        <li class="pj" data-cat={p.cat}>
+        <li class:list={['sc', { feat, art: p.cover.src.includes('/research/') && !feat }]} data-cat={p.cat}>
           <a href={`/research/${p.slug}/`}>
-            <span class:list={['pj-th', { 'pj-th-num': fig }]}>
-              {fig
-                ? <span class="pj-num" aria-hidden="true"><b>{fig[0]}</b><small>{fig[1]}</small></span>
-                : <img src={p.cover!.src} width={p.cover!.w} height={p.cover!.h} alt="" loading="lazy" decoding="async">}
+            <span class="sc-vis">
+              <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>
+              {feat && <span class="sc-cap">Approximate DMDP extent, for location</span>}
             </span>
-            <span class="pj-tx">
-              <span class="pj-meta"><span>{p.kind}{p.period && `, ${p.period}`}</span><span class="pj-st" data-s={st}>{p.status}</span></span>
+            <span class="sc-tx">
+              <span class="sc-tags">
+                <span class="sc-pill" data-s={st}>{p.status}</span>
+                <span class="sc-cat">{catLabel(p.cat)}</span>
+              </span>
+              {feat && p.period && <span class="sc-per">{p.period}</span>}
               <h3>{p.title}</h3>
-              <span class="pj-d">{p.summary}</span>
+              <span class="sc-d">{p.summary}</span>
+              {feat && <span class="sc-btn">View project <i aria-hidden="true">→</i></span>}
+              {feat && (
+                <span class="sc-stats">
+                  <span><b>1,530 <small>km²</small></b><em>Study area</em></span>
+                  <span><b>≈ 400</b><em>Downhole Vs profiles</em></span>
+                </span>
+              )}
             </span>
+            <span class:list={['sc-go', { 'sc-go-feat': feat }]} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
         </li>
       );
