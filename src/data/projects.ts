@@ -83,7 +83,7 @@ const all: Project[] = [
     cover: { src: '/img/research/hvdm-review.webp', w: 1200, h: 750, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
     group: 'Research and manuscripts',
     tags: ['PRISMA', 'Soft soil', 'Vacuum methods'],
-    title: 'Vacuum-based soft soil improvement, systematic review',
+    title: 'HVDM and vacuum-based soft soil improvement, systematic review',
     kind: 'Journal manuscript',
     status: 'Under peer review',
     period: 'Submitted Oct 2026',
