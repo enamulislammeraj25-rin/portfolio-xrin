@@ -1,0 +1,48 @@
+{
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/Md_Enamul_Islam_Bhuiyan_Meraj.pdf",
+      "destination": "/cv.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/papers/ICACE2024_paper_ID194.pdf",
+      "destination": "/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/research/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/:path*",
+      "destination": "/research/:path*",
+      "permanent": true
+    }
+  ]
+}

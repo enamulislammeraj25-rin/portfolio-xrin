@@ -1,0 +1,17 @@
+---
+interface Props { crumb: string; crumbHref?: string; title: string; lead?: string }
+const { crumb, crumbHref, title, lead } = Astro.props;
+---
+<div class="band">
+  <img class="bgimg" src="/img/bg/bg-contours-sm.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="cols" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="bin halo">
+    <p class="crumb m">{crumbHref ? <a href={crumbHref}>{crumb}</a> : crumb}</p>
+    <div class="t">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</div>
