@@ -59,6 +59,7 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
           <a href={`/research/${p.slug}/`}>
             <span class="sc-vis">
               <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>
+              {p.cover.src.includes('illustration') && <span class="sc-ill" aria-hidden="true">Illustration</span>}
               {feat && (
                 <>
                   <svg class="sc-n" viewBox="0 0 20 34" aria-hidden="true"><text x="10" y="9" text-anchor="middle">N</text><path d="M10 13 L16 32 L10 27 L4 32 Z"/></svg>

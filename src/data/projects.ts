@@ -228,7 +228,7 @@ const all: Project[] = [
   {
     slug: 'lca-embankment',
     cat: 'numerical',
-    cover: { src: '/img/research/lca-embankment.webp', w: 1200, h: 750, alt: 'Drawing of a geotextile-reinforced wrapped-face embankment beside a 1:1 earthen slope.' },
+    cover: { src: '/img/covers/lca-illustration.webp', w: 740, h: 244, alt: 'AI-generated illustration of a reinforced road embankment slope with geogrid facing.' },
     group: 'Research and manuscripts',
     tags: ['openLCA', 'LCA', 'LCCA', 'Geotextile'],
     title: 'Life cycle and cost of reinforced vs conventional road embankments',
@@ -253,7 +253,7 @@ const all: Project[] = [
   {
     slug: 'sand-tda',
     cat: 'lab',
-    cover: { src: '/img/research/sand-tda.webp', w: 1200, h: 750, alt: 'Drawing of sand grains and tire-derived aggregate chips in a direct shear box.' },
+    cover: { src: '/img/covers/tda-illustration.webp', w: 720, h: 242, alt: 'AI-generated illustration of sand mixed with black tire-derived aggregate chips.' },
     group: 'Research and manuscripts',
     tags: ['Direct shear', 'Consolidation', 'TDA'],
     title: 'Sand gradation and TDA content in sand–TDA mixtures',
