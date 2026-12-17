@@ -9,6 +9,12 @@ import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, directions, schooling } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
+// Picture for a publication or degree: the cover of the project it links to.
+const coverFor = (links: { href: string }[] = []) => {
+  const h = links.find((l) => l.href.startsWith('/research/'))?.href;
+  const slug = h?.split('/').filter(Boolean)[1];
+  return projects.find((p) => p.slug === slug)?.cover;
+};
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -83,7 +89,9 @@ const jsonld = {
             <h3 class="m">{g.group}</h3>
             <ol>
               {g.items.map((it) => (
-                <li><div><span set:html={it.text} /><p class="pst m">{it.status}</p>
+                <li class:list={[{ 'has-pic': coverFor(it.links) }]}>{(() => { const c = coverFor(it.links); return c && (
+                  <span class:list={['pthumb', { map: c.src.includes('dmdp'), zoom: c.src.includes('hvdm'), ill: c.src.includes('illustration') }]}><img src={c.src} width={c.w} height={c.h} alt="" loading="lazy" decoding="async">{c.src.includes('illustration') && <i>Illustration</i>}</span>
+                ); })()}<div><span set:html={it.text} /><p class="pst m">{it.status}</p>
                   {it.cite && (
                     <details class="cite-d">
                       <summary class="m">Cite</summary>
@@ -110,6 +118,9 @@ const jsonld = {
       <div class="body edu">
         {education.map((e) => (
           <article>
+            {(() => { const c = coverFor([{ href: e.href }]); return c && (
+              <span class:list={['ethumb', { map: c.src.includes('dmdp') }]}><img src={c.src} width={c.w} height={c.h} alt={c.alt} loading="lazy" decoding="async"></span>
+            ); })()}
             <div>
               <h3>{e.degree}</h3>
               <p>{e.school}</p>
@@ -137,7 +148,7 @@ const jsonld = {
       <div class="scrim" aria-hidden="true"></div>
       <div class="gin">
         <h2 class="m" id="h-contact">Contact</h2>
-        <div class="c">
+        <div class="c lg">
           <div class="mailrow"><a class="mail" id="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
           <button class="copy m" type="button" aria-live="polite" data-copy="mail" data-text={person.email}>Copy email</button></div>
           <p class="gnote">{person.dept}, Dhaka 1000. Institutional: <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a></p>

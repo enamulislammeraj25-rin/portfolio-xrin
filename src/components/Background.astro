@@ -1,30 +1,41 @@
 ---
-// Research background: one outlined block made of boxes of different sizes (not a stack of cards).
-// Big box = how the work grew in scale; the others = field, lab, numerical, current role, recognition.
+// Research background: separate glass boxes of different sizes. Each box carries a real picture
+// from the work it describes (site photos, lab set-up, PLAXIS output, the DMDP map).
 import { grew, grewTitle, practice, experience, awards } from '../data/site';
 const role = experience[0];
+// One picture per step of "how the work grew", in the same order as `grew`.
+const grewImg = [
+  { src: '/img/covers/pile-test-setup.webp', w: 590, h: 338, alt: 'Model pile test box with sand in the RUET geotechnical laboratory', pos: '50% 45%' },
+  { src: '/img/work/crack2.webp', w: 800, h: 448, alt: 'Cracked classroom wall in a building checked after the Madhabdi earthquake', pos: '50% 50%' },
+  { src: '/img/research/dmdp-inset.webp', w: 635, h: 800, alt: 'Map of Bangladesh with the DMDP area drawn at true size and enlarged', pos: '60% 40%', map: true },
+  { src: '/img/research/hvdm-review.webp', w: 1200, h: 750, alt: 'Drawing of 860 records narrowing to 69 included studies', pos: '50% 62%', zoom: true },
+];
 ---
 <div class="bg-grid">
   <div class="bx bx-grew">
     <h3 class="gh">{grewTitle}</h3>
     <ol class="grew">
-      {grew.map((g) => (
+      {grew.map((g, i) => (
         <li><a href={g.href}>
-          <span class="gn"><b>{g.n}</b><span class="m">{g.d}</span></span>
-          <span class="gt">{g.t}</span>
+          <span class:list={['gimg', { map: grewImg[i]?.map, zoom: grewImg[i]?.zoom }]}><img src={grewImg[i].src} width={grewImg[i].w} height={grewImg[i].h} alt={grewImg[i].alt} loading="lazy" decoding="async" style={`object-position:${grewImg[i].pos}`}></span>
+          <span class="gtx"><span class="gn"><b>{g.n}</b><span class="m">{g.d}</span></span>
+          <span class="gt">{g.t}</span></span>
         </a></li>
       ))}
     </ol>
   </div>
   <div class="bx bx-field">
+    <figure class="bimg"><img src="/img/work/ert-electrode-line.webp" width="1280" height="718" alt="Electrode line laid across the BUET campus lawn for the resistivity survey" loading="lazy" decoding="async"></figure>
     <h3 class="m">Field</h3>
     <ul class="bxl">{practice.field.map((f) => <li><a href={f.href}>{f.t}</a></li>)}</ul>
   </div>
   <div class="bx bx-lab">
+    <figure class="bimg"><img src="/img/research/sand-tda.webp" width="1200" height="750" alt="Drawing of a direct shear box filled with sand and tyre-derived aggregate" loading="lazy" decoding="async" style="object-position:70% 50%"></figure>
     <h3 class="m">Laboratory</h3>
     <ul class="bxl">{practice.lab.map((f) => <li>{f.href ? <a href={f.href}>{f.t}</a> : f.t}</li>)}</ul>
   </div>
   <div class="bx bx-num">
+    <figure class="bimg print"><img src="/img/covers/plaxis-deformed.webp" width="970" height="522" alt="PLAXIS 2D deformed mesh of a strutted diaphragm-wall excavation" loading="lazy" decoding="async"></figure>
     <h3 class="m">Numerical and computational</h3>
     <p><a href={practice.numerical.href}>{practice.numerical.t}</a></p>
     <ul class="tools m" aria-label="Software and programming">{practice.numerical.tools.map((t) => <li>{t}</li>)}</ul>
