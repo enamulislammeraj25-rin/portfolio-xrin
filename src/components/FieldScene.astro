@@ -10,13 +10,14 @@
   <div class="fs-l" aria-hidden="true">
     <span style="left:24.6%;top:4.6%">Vs profile</span>
     <span style="left:14%;top:35%">Seismic survey</span>
-    <span style="left:64.5%;top:12%">SPT borehole</span>
-    <span class="fs-n" style="left:64.5%;top:18.5%">N = <b>12</b></span>
+    <span style="left:60.8%;top:76%">SPT borehole</span>
+    <span class="fs-n" style="left:60.8%;top:82.5%">N = <b>12</b></span>
     <span class="fs-ws" style="left:11.5%;top:45.5%">Water table</span>
     <span class="fs-ls" style="left:11.5%;top:55%">Loose saturated sand</span>
     <span class="fs-dim" style="left:11.5%;top:73%">Soft clay</span>
     <span class="fs-dim" style="left:11.5%;top:86%">Dense sand</span>
-    <span class="fs-pp" style="left:76%;top:60%">Pore pressure rises</span>
+    <span class="fs-pp" style="left:75%;top:58.5%">Pore pressure rises</span>
+    <span class="fs-pp fs-lq" style="left:75%;top:65%">Sand liquefies, right side sinks</span>
   </div>
   <figcaption class="sr">Conceptual illustration, not measured data. A weight drop sends shear waves through layered soil to a line of geophones; a shear-wave velocity profile is drawn from them; an SPT hammer drives a sampler in a borehole; shaking raises pore water pressure in loose saturated sand under a three-storey building.</figcaption>
 </figure>
@@ -29,6 +30,7 @@
     const ctx = cv.getContext('2d')!;
     const nEl = fig.querySelector<HTMLElement>('.fs-n b');
     const ppEl = fig.querySelector<HTMLElement>('.fs-pp');
+    const liqEl = fig.querySelector<HTMLElement>('.fs-lq');
     const IV = (a: number) => `rgba(246,239,226,${a})`;
     const GOLD = (a: number) => `rgba(233,184,106,${a})`;
     const SEA = (a: number) => `rgba(127,220,198,${a})`;
@@ -62,7 +64,7 @@
     const PH = Array.from({ length: 12 }, (_, i) => 116 + i * 19); // geophones
     const REC = { x: 346, y: GY - 30, w: 52, h: 25 };  // seismograph
     const TRI = 482;                                  // SPT tripod
-    const BLD = { x: 640, w: 140, f: 3, fh: 32 };     // three-storey frame
+    const BLD = { x: 596, w: 140, f: 3, fh: 32 };     // three-storey frame
     const PAN = { x: 196, y: 4, w: 124, h: 100 };    // Vs profile panel
     const VS = [ // illustrative step profile: depth fraction, Vs fraction
       [0, 0.18], [0.16, 0.18], [0.16, 0.3], [0.36, 0.3], [0.36, 0.26], [0.58, 0.26],
@@ -137,18 +139,20 @@
       ctx.restore();
 
       // pore pressure rising in the loose sand under the building
-      const pp = clamp(seg(t, 7.4, 9.6)) * (1 - seg(t, 10.6, 11.8));
+      const pp = clamp(seg(t, 7.2, 9.0)) * (1 - seg(t, 10.9, 11.9));
+      // liquefaction under the right half: that side sinks, the building tilts, sand boils up beside it
+      const liq = ease(seg(t, 8.0, 9.5)) * (1 - ease(seg(t, 10.9, 11.9)));
       if (pp > 0) {
-        const cx = BLD.x + BLD.w / 2, cy = (b[2](cx) + b[3](cx)) / 2;
+        const cx = BLD.x + BLD.w * 0.8, cy = (b[2](cx) + b[3](cx)) / 2;
         const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 150);
-        rg.addColorStop(0, AMB(0.42 * pp)); rg.addColorStop(0.55, AMB(0.14 * pp)); rg.addColorStop(1, AMB(0));
+        rg.addColorStop(0, AMB(0.55 * pp)); rg.addColorStop(0.5, AMB(0.18 * pp)); rg.addColorStop(1, AMB(0));
         ctx.save();
         ctx.beginPath(); ctx.moveTo(0, b[2](0)); for (let x = 0; x <= W; x += 10) ctx.lineTo(x, b[2](x));
         for (let x = W; x >= 0; x -= 10) ctx.lineTo(x, b[3](x)); ctx.closePath(); ctx.clip();
         ctx.fillStyle = rg; ctx.fillRect(cx - 160, cy - 60, 320, 120);
         // water pressing up through the grains
         for (let i = 0; i < 18; i++) {
-          const x = cx - 70 + ((i * 37) % 140);
+          const x = cx - 60 + ((i * 37) % 120);
           const ph = (t * 0.9 + i * 0.37) % 1;
           const y = b[3](x) - 4 - ph * (b[3](x) - b[2](x) - 6);
           ctx.fillStyle = AMB(0.7 * pp * (1 - ph)); ctx.fillRect(x, y, 1.6, 1.6);
@@ -239,31 +243,57 @@
       if (nEl && nEl.textContent !== String(9 + blow)) nEl.textContent = String(9 + blow);
 
       // ---- 3. building on the loose sand ----
-      const settle = 3.5 * clamp(seg(t, 8, 9.8)) * (1 - ease(seg(t, 10.6, 11.9)));
-      const tilt = 0.008 * clamp(seg(t, 8, 9.8)) * (1 - ease(seg(t, 10.6, 11.9)));
-      ctx.save();
-      ctx.translate(BLD.x + BLD.w / 2, GY + settle);
-      ctx.rotate(tilt);
       const bw = BLD.w, fh = BLD.fh;
+      const x0 = BLD.x - 6, x1 = BLD.x + bw + 6;          // foundation ends
+      const ang = 0.09 * liq;                               // about 5 degrees at full tilt
+      const drop = (x: number) => Math.max(0, (x - x0)) * Math.tan(ang); // how far the ground under x has sunk
+      if (liq > 0.01) {
+        // the ground surface sinks under the right side: cut a shallow bowl out of the top soil
+        const bx0 = BLD.x + bw * 0.25, bx1 = x1 + 34;
+        const bowl = (x: number) => { const u = (x - bx0) / (bx1 - bx0); return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * Math.pow(u, 0.8)) * (drop(Math.min(x, x1)) + 2 * liq); };
+        ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.moveTo(bx0, GY - 1);
+        for (let x = bx0; x <= bx1; x += 2) ctx.lineTo(x, GY + bowl(x));
+        ctx.lineTo(bx1, GY - 1); ctx.closePath(); ctx.fill(); ctx.restore();
+        ctx.strokeStyle = IV(0.55); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx0, GY);
+        for (let x = bx0; x <= bx1; x += 2) ctx.lineTo(x, GY + bowl(x)); ctx.stroke();
+        // sand boils: small cones of ejected sand beside the sunken corner, with water spurting
+        for (const [bx, sc] of [[x1 + 16, 1], [x1 + 30, 0.7]] as const) {
+          const hgt = 6 * sc * liq, wid = 9 * sc, gy = GY + bowl(bx);
+          ctx.fillStyle = 'rgba(214,176,110,.85)'; ctx.beginPath(); ctx.moveTo(bx - wid, gy); ctx.quadraticCurveTo(bx, gy - hgt * 2, bx + wid, gy); ctx.closePath(); ctx.fill();
+          for (let k = 0; k < 4; k++) {
+            const ph = (t * 1.6 + k * 0.25 + sc) % 1;
+            ctx.fillStyle = AMB(0.8 * liq * (1 - ph)); ctx.fillRect(bx - 1 + (k - 1.5) * 2 * ph, gy - hgt - ph * 12 * sc, 1.6, 1.6);
+          }
+        }
+      }
+      ctx.save();
+      ctx.translate(x0, GY + 1.5 * liq);   // pivot on the left foundation corner
+      ctx.rotate(ang);
+      const L = 6;                          // building's left wall, measured from the pivot
       for (let f = 0; f < BLD.f; f++) {
         const off = sway * (f + 1) * 0.9;
         const y = -(f + 1) * fh;
-        ctx.fillStyle = 'rgba(3,12,13,.82)'; ctx.fillRect(-bw / 2 + off, y, bw, fh);
-        // windows
+        ctx.fillStyle = 'rgba(3,12,13,.85)'; ctx.fillRect(L + off, y, bw, fh);
         for (let w = 0; w < 4; w++) {
-          const wx = -bw / 2 + off + 10 + w * 31.5;
+          const wx = L + off + 10 + w * 31.5;
           ctx.fillStyle = (f + w) % 3 === 0 ? GOLD(0.32) : 'rgba(127,220,198,.10)';
           ctx.fillRect(wx, y + 9, 22, 14);
           ctx.strokeStyle = IV(0.25); ctx.lineWidth = 0.6; ctx.strokeRect(wx, y + 9, 22, 14);
         }
         ctx.strokeStyle = IV(0.75); ctx.lineWidth = 1;
         const offB = sway * f * 0.9;
-        for (const cx of [-bw / 2, -bw / 6, bw / 6, bw / 2]) line(cx + offB, y + fh, cx + off, y);
-        line(-bw / 2 - 3 + off, y, bw / 2 + 3 + off, y);
+        for (const cx of [0, bw / 3, (2 * bw) / 3, bw]) line(L + cx + offB, y + fh, L + cx + off, y);
+        line(L - 3 + off, y, L + bw + 3 + off, y);
       }
-      ctx.strokeStyle = IV(0.75); line(-bw / 2 - 6, 0, bw / 2 + 6, 0);
-      ctx.fillStyle = IV(0.55); ctx.fillRect(-bw / 2 - 6, 0, bw + 12, 4);
+      ctx.strokeStyle = IV(0.75); line(0, 0, bw + 12, 0);
+      ctx.fillStyle = IV(0.55); ctx.fillRect(0, 0, bw + 12, 4);
       ctx.restore();
+      // a plumb line shows the tilt plainly
+      if (liq > 0.05) {
+        const tx = x1 + 3, ty = GY - BLD.f * fh - 6;
+        ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = GOLD(0.7 * liq); ctx.lineWidth = 1; line(tx, ty, tx, GY - 2); ctx.restore();
+      }
+      liqEl && (liqEl.style.opacity = String(clamp((liq - 0.15) * 1.5)));
 
       ppEl && (ppEl.style.opacity = String(clamp((pp - 0.1) * 1.4)));
       // ---- 4. Vs profile panel (glass) ----
@@ -288,7 +318,7 @@
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0, start = 0, visible = false;
-    const STILL = 8.9; // waves done, profile drawn, pore pressure up
+    const STILL = 10.2; // waves done, profile drawn, pore pressure up
     function tick(now: number) {
       if (!start) start = now;
       draw(((now - start) / 1000) % LOOP);
