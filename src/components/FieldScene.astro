@@ -1,0 +1,324 @@
+---
+// Right side of "Selected Research Projects": a conceptual field section that runs, in one slow loop,
+// through the way the thesis works: a seismic source sends shear waves through the ground, geophones pick
+// them up, a Vs profile is built, an SPT borehole adds blow counts, and shaking raises pore pressure in the
+// loose saturated sand under a building. Drawn on a canvas in the site's palette. Paused off screen;
+// one still frame when the visitor prefers reduced motion. Illustration only, not measured data.
+---
+<figure class="sc-hero fs" aria-label="Illustration: a seismic survey, an SPT borehole and a building on liquefiable sand, with a shear-wave velocity profile.">
+  <canvas class="fs-cv" width="820" height="330" aria-hidden="true"></canvas>
+  <div class="fs-l" aria-hidden="true">
+    <span style="left:24.6%;top:4.6%">Vs profile</span>
+    <span style="left:14%;top:35%">Seismic survey</span>
+    <span style="left:64.5%;top:12%">SPT borehole</span>
+    <span class="fs-n" style="left:64.5%;top:18.5%">N = <b>12</b></span>
+    <span class="fs-ws" style="left:11.5%;top:45.5%">Water table</span>
+    <span class="fs-ls" style="left:11.5%;top:55%">Loose saturated sand</span>
+    <span class="fs-dim" style="left:11.5%;top:73%">Soft clay</span>
+    <span class="fs-dim" style="left:11.5%;top:86%">Dense sand</span>
+    <span class="fs-pp" style="left:76%;top:60%">Pore pressure rises</span>
+  </div>
+  <figcaption class="sr">Conceptual illustration, not measured data. A weight drop sends shear waves through layered soil to a line of geophones; a shear-wave velocity profile is drawn from them; an SPT hammer drives a sampler in a borehole; shaking raises pore water pressure in loose saturated sand under a three-storey building.</figcaption>
+</figure>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('.fs');
+  const cv = fig?.querySelector<HTMLCanvasElement>('canvas');
+  if (fig && cv) {
+    const W = 820, H = 330, GY = 138, LOOP = 12;
+    const ctx = cv.getContext('2d')!;
+    const nEl = fig.querySelector<HTMLElement>('.fs-n b');
+    const ppEl = fig.querySelector<HTMLElement>('.fs-pp');
+    const IV = (a: number) => `rgba(246,239,226,${a})`;
+    const GOLD = (a: number) => `rgba(233,184,106,${a})`;
+    const SEA = (a: number) => `rgba(127,220,198,${a})`;
+    const AMB = (a: number) => `rgba(255,184,107,${a})`;
+    const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+    // layer boundaries (gently wavy); the third one is the water table
+    const b = [
+      (x: number) => GY,
+      (x: number) => GY + 17 + Math.sin(x * 0.012 + 0.4) * 2,
+      (x: number) => GY + 36 + Math.sin(x * 0.006) * 1,
+      (x: number) => GY + 96 + Math.sin(x * 0.009 + 1.3) * 3.5,
+      (x: number) => GY + 136 + Math.cos(x * 0.007 + 0.3) * 3,
+      (x: number) => H,
+    ];
+    // grain per layer: dots per 1000 px², size, colour
+    const grain = [
+      { n: 1.6, r: [0.5, 1.2], c: ['rgba(201,170,120,.42)', 'rgba(246,239,226,.16)'] },
+      { n: 2.6, r: [0.4, 0.9], c: ['rgba(233,184,106,.40)', 'rgba(246,239,226,.22)'] },
+      { n: 2.2, r: [0.4, 0.85], c: ['rgba(127,220,198,.30)', 'rgba(233,184,106,.20)'] },
+      { n: 0.7, r: [0.35, 0.6], c: ['rgba(150,200,210,.22)', 'rgba(246,239,226,.10)'] },
+      { n: 1.2, r: [0.45, 1.0], c: ['rgba(246,239,226,.18)', 'rgba(233,184,106,.14)'] },
+    ];
+
+    // geometry of the props
+    const SRC = 70;                                   // weight-drop source
+    const PH = Array.from({ length: 12 }, (_, i) => 116 + i * 19); // geophones
+    const REC = { x: 346, y: GY - 30, w: 52, h: 25 };  // seismograph
+    const TRI = 482;                                  // SPT tripod
+    const BLD = { x: 640, w: 140, f: 3, fh: 32 };     // three-storey frame
+    const PAN = { x: 196, y: 4, w: 124, h: 100 };    // Vs profile panel
+    const VS = [ // illustrative step profile: depth fraction, Vs fraction
+      [0, 0.18], [0.16, 0.18], [0.16, 0.3], [0.36, 0.3], [0.36, 0.26], [0.58, 0.26],
+      [0.58, 0.5], [0.78, 0.5], [0.78, 0.74], [1, 0.74],
+    ];
+
+    let dpr = 1, ground: HTMLCanvasElement;
+    function build() {
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cssW = cv!.clientWidth || W;
+      const s = (cssW / W) * dpr;
+      cv!.width = Math.round(W * s); cv!.height = Math.round(H * s);
+      ctx.setTransform(s, 0, 0, s, 0, 0);
+      // the ground is drawn once, off screen
+      ground = document.createElement('canvas');
+      ground.width = cv!.width; ground.height = cv!.height;
+      const g = ground.getContext('2d')!;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      seed = 7;
+      for (let L = 0; L < 5; L++) {
+        // faint tint per layer
+        g.beginPath(); g.moveTo(0, b[L](0));
+        for (let x = 0; x <= W; x += 10) g.lineTo(x, b[L](x));
+        for (let x = W; x >= 0; x -= 10) g.lineTo(x, b[L + 1](x));
+        g.closePath();
+        g.fillStyle = ['rgba(74,62,40,.42)', 'rgba(104,82,48,.30)', 'rgba(18,84,72,.34)', 'rgba(16,44,52,.40)', 'rgba(12,26,28,.40)'][L];
+        g.fill();
+        // grain
+        const G = grain[L];
+        const area = W * ((b[L + 1](500) - b[L](500)) || 1);
+        const count = Math.round((area / 1000) * G.n * 22);
+        for (let i = 0; i < count; i++) {
+          const x = rnd() * W;
+          const y0 = b[L](x), y1 = b[L + 1](x);
+          const y = y0 + rnd() * (y1 - y0);
+          const r = G.r[0] + rnd() * (G.r[1] - G.r[0]);
+          g.fillStyle = G.c[rnd() < 0.6 ? 0 : 1];
+          g.fillRect(x, y, r * 1.3, r);
+        }
+      }
+      // boundaries: thin lines, the water table dashed in sea green
+      for (let L = 1; L < 5; L++) {
+        g.beginPath();
+        for (let x = 0; x <= W; x += 6) (x ? g.lineTo(x, b[L](x)) : g.moveTo(x, b[L](x)));
+        if (L === 2) { g.setLineDash([5, 5]); g.strokeStyle = SEA(0.55); g.lineWidth = 1; }
+        else { g.setLineDash([]); g.strokeStyle = IV(0.13); g.lineWidth = 0.8; }
+        g.stroke();
+      }
+      g.setLineDash([]);
+      // soft light falling on the ground from above
+      const lg = g.createRadialGradient(W * 0.5, GY - 40, 10, W * 0.5, GY - 40, W * 0.55);
+      lg.addColorStop(0, 'rgba(0,160,113,.16)'); lg.addColorStop(1, 'rgba(0,160,113,0)');
+      g.fillStyle = lg; g.fillRect(0, 0, W, H);
+      // surface line
+      g.beginPath(); g.moveTo(0, GY); g.lineTo(W, GY); g.strokeStyle = IV(0.55); g.lineWidth = 1; g.stroke();
+      // labels in the ground
+      // borehole under the tripod
+      g.fillStyle = 'rgba(2,8,9,.85)'; g.fillRect(TRI - 4, GY, 8, 176);
+      g.strokeStyle = IV(0.35); g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(TRI - 4, GY); g.lineTo(TRI - 4, GY + 176); g.moveTo(TRI + 4, GY); g.lineTo(TRI + 4, GY + 176); g.stroke();
+    }
+
+    function line(x1: number, y1: number, x2: number, y2: number) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+
+    function draw(t: number) {
+      ctx.clearRect(0, 0, W, H);
+      // shaking: a short envelope late in the loop
+      const shk = Math.sin(Math.PI * seg(t, 7.2, 10.2));
+      const sway = shk * Math.sin(t * 22) * 1.6;
+      ctx.save(); ctx.translate(sway * 0.5, 0);
+      ctx.drawImage(ground, 0, 0, W, H);
+      ctx.restore();
+
+      // pore pressure rising in the loose sand under the building
+      const pp = clamp(seg(t, 7.4, 9.6)) * (1 - seg(t, 10.6, 11.8));
+      if (pp > 0) {
+        const cx = BLD.x + BLD.w / 2, cy = (b[2](cx) + b[3](cx)) / 2;
+        const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 150);
+        rg.addColorStop(0, AMB(0.42 * pp)); rg.addColorStop(0.55, AMB(0.14 * pp)); rg.addColorStop(1, AMB(0));
+        ctx.save();
+        ctx.beginPath(); ctx.moveTo(0, b[2](0)); for (let x = 0; x <= W; x += 10) ctx.lineTo(x, b[2](x));
+        for (let x = W; x >= 0; x -= 10) ctx.lineTo(x, b[3](x)); ctx.closePath(); ctx.clip();
+        ctx.fillStyle = rg; ctx.fillRect(cx - 160, cy - 60, 320, 120);
+        // water pressing up through the grains
+        for (let i = 0; i < 18; i++) {
+          const x = cx - 70 + ((i * 37) % 140);
+          const ph = (t * 0.9 + i * 0.37) % 1;
+          const y = b[3](x) - 4 - ph * (b[3](x) - b[2](x) - 6);
+          ctx.fillStyle = AMB(0.7 * pp * (1 - ph)); ctx.fillRect(x, y, 1.6, 1.6);
+        }
+        ctx.restore();
+      }
+
+      // ---- 1. weight-drop source and geophone line ----
+      ctx.lineWidth = 1; ctx.strokeStyle = IV(0.7);
+      line(SRC - 11, GY, SRC - 11, GY - 74); line(SRC + 11, GY, SRC + 11, GY - 74); line(SRC - 15, GY - 74, SRC + 15, GY - 74);
+      ctx.fillStyle = IV(0.75); ctx.fillRect(SRC - 15, GY - 3, 30, 3);
+      const lift = ease(seg(t, 0, 0.9)) * (1 - seg(t, 0.9, 1.05));
+      const wy = GY - 12 - lift * 52;
+      ctx.fillStyle = GOLD(0.95); ctx.fillRect(SRC - 9, wy - 10, 18, 10);
+      const hit = 1 - seg(t, 1.05, 1.5);
+      if (t > 1.05 && hit > 0) { ctx.strokeStyle = GOLD(0.6 * hit); ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(SRC, GY, 18 + (1 - hit) * 16, 3 + (1 - hit) * 3, 0, Math.PI, 2 * Math.PI); ctx.stroke(); }
+
+      // wavefronts in the ground
+      const t0 = 1.05;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, GY + 1, W, H - GY); ctx.clip();
+      for (let k = 0; k < 3; k++) {
+        const r = (t - t0 - k * 0.22) * 180;
+        if (r <= 0 || r > 430) continue;
+        const a = 0.75 * (1 - r / 430);
+        ctx.strokeStyle = GOLD(a); ctx.lineWidth = k === 0 ? 1.3 : 0.8;
+        ctx.beginPath(); ctx.ellipse(SRC, GY, r, r * 0.72, 0, 0, Math.PI); ctx.stroke();
+      }
+      ctx.restore();
+
+      // geophones: each one jumps as the first front passes
+      ctx.lineWidth = 1;
+      PH.forEach((x) => {
+        const arr = t0 + (x - SRC) / 180;
+        const dt = t - arr;
+        const j = dt > 0 && dt < 0.9 ? Math.sin(dt * 40) * Math.exp(-dt * 6) * 2.4 : 0;
+        ctx.strokeStyle = IV(0.6); line(x, GY + 7, x, GY - 2);
+        ctx.fillStyle = dt > 0 && dt < 0.5 ? GOLD(0.95) : IV(0.75);
+        ctx.fillRect(x - 2, GY - 7 + j, 4, 5);
+      });
+      // cable
+      ctx.strokeStyle = IV(0.28); ctx.beginPath(); ctx.moveTo(PH[0], GY - 5);
+      PH.forEach((x, i) => i && ctx.quadraticCurveTo(x - 10, GY - 1, x, GY - 5));
+      ctx.quadraticCurveTo(REC.x - 20, GY, REC.x, REC.y + REC.h - 4); ctx.stroke();
+      // seismograph with a growing record (first arrivals line up in a slope)
+      ctx.strokeStyle = IV(0.7); ctx.strokeRect(REC.x, REC.y, REC.w, REC.h);
+      line(REC.x + 8, REC.y + REC.h, REC.x + 4, GY); line(REC.x + REC.w - 8, REC.y + REC.h, REC.x + REC.w - 4, GY);
+      ctx.fillStyle = 'rgba(2,10,11,.9)'; ctx.fillRect(REC.x + 3, REC.y + 3, REC.w - 6, REC.h - 6);
+      const rec = seg(t, t0, t0 + 2.6) * (1 - seg(t, 11.2, 11.9));
+      ctx.strokeStyle = SEA(0.9); ctx.lineWidth = 0.6;
+      for (let i = 0; i < 6; i++) {
+        const y = REC.y + 6 + i * 2.6, x0 = REC.x + 5, len = (REC.w - 10) * rec, ar = 4 + i * 4.5;
+        ctx.beginPath(); ctx.moveTo(x0, y);
+        for (let x = 0; x <= len; x += 1) ctx.lineTo(x0 + x, y + (x > ar ? Math.sin((x - ar) * 1.6) * Math.exp(-(x - ar) * 0.25) * 1.3 : 0));
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+
+      // the record feeds the profile: a dotted lead up to the panel
+      ctx.save(); ctx.setLineDash([2, 4]); ctx.strokeStyle = SEA(0.45 + 0.4 * rec); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(REC.x + REC.w / 2, REC.y); ctx.quadraticCurveTo(REC.x + REC.w / 2, PAN.y + PAN.h / 2, PAN.x + PAN.w, PAN.y + PAN.h / 2); ctx.stroke(); ctx.restore();
+
+      // ---- 2. SPT tripod and borehole ----
+      const apex = { x: TRI, y: 24 };
+      ctx.strokeStyle = IV(0.72); ctx.lineWidth = 1.1;
+      line(apex.x, apex.y, TRI - 46, GY); line(apex.x, apex.y, TRI + 46, GY);
+      ctx.strokeStyle = IV(0.35); line(apex.x, apex.y, TRI + 14, GY - 2);
+      ctx.strokeStyle = IV(0.5); ctx.lineWidth = 0.8; line(TRI - 30, GY - 44, TRI + 30, GY - 44);
+      ctx.fillStyle = IV(0.8); ctx.beginPath(); ctx.arc(apex.x, apex.y + 2, 3, 0, Math.PI * 2); ctx.fill();
+      // blows: three, while the profile is finishing
+      let blow = 0, hy = 0;
+      for (let k = 0; k < 3; k++) {
+        const s = 4.6 + k * 0.75;
+        if (t >= s) blow = k + (t >= s + 0.62 ? 1 : 0);
+        const up = ease(seg(t, s, s + 0.48)) * (1 - seg(t, s + 0.48, s + 0.62));
+        if (t >= s && t < s + 0.62) hy = up;
+      }
+      const drive = (t < 11.2 ? blow : blow * (1 - seg(t, 11.2, 11.9))) * 2.2;
+      const anvil = GY - 18 + drive;
+      const hTop = anvil - 22 - hy * 40;
+      ctx.strokeStyle = IV(0.45); ctx.lineWidth = 0.7; line(apex.x, apex.y + 4, apex.x, hTop);
+      ctx.fillStyle = 'rgba(2,10,11,.9)'; ctx.fillRect(TRI - 8, hTop, 16, 20);
+      ctx.strokeStyle = GOLD(0.95); ctx.lineWidth = 1.1; ctx.strokeRect(TRI - 8, hTop, 16, 20);
+      ctx.fillStyle = IV(0.8); ctx.fillRect(TRI - 5, anvil - 2, 10, 3);
+      ctx.strokeStyle = IV(0.8); ctx.lineWidth = 1.4; line(TRI, anvil, TRI, GY + 140 + drive);
+      ctx.fillStyle = GOLD(0.9); ctx.beginPath(); ctx.moveTo(TRI - 3, GY + 140 + drive); ctx.lineTo(TRI + 3, GY + 140 + drive); ctx.lineTo(TRI, GY + 150 + drive); ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 1;
+      if (nEl && nEl.textContent !== String(9 + blow)) nEl.textContent = String(9 + blow);
+
+      // ---- 3. building on the loose sand ----
+      const settle = 3.5 * clamp(seg(t, 8, 9.8)) * (1 - ease(seg(t, 10.6, 11.9)));
+      const tilt = 0.008 * clamp(seg(t, 8, 9.8)) * (1 - ease(seg(t, 10.6, 11.9)));
+      ctx.save();
+      ctx.translate(BLD.x + BLD.w / 2, GY + settle);
+      ctx.rotate(tilt);
+      const bw = BLD.w, fh = BLD.fh;
+      for (let f = 0; f < BLD.f; f++) {
+        const off = sway * (f + 1) * 0.9;
+        const y = -(f + 1) * fh;
+        ctx.fillStyle = 'rgba(3,12,13,.82)'; ctx.fillRect(-bw / 2 + off, y, bw, fh);
+        // windows
+        for (let w = 0; w < 4; w++) {
+          const wx = -bw / 2 + off + 10 + w * 31.5;
+          ctx.fillStyle = (f + w) % 3 === 0 ? GOLD(0.32) : 'rgba(127,220,198,.10)';
+          ctx.fillRect(wx, y + 9, 22, 14);
+          ctx.strokeStyle = IV(0.25); ctx.lineWidth = 0.6; ctx.strokeRect(wx, y + 9, 22, 14);
+        }
+        ctx.strokeStyle = IV(0.75); ctx.lineWidth = 1;
+        const offB = sway * f * 0.9;
+        for (const cx of [-bw / 2, -bw / 6, bw / 6, bw / 2]) line(cx + offB, y + fh, cx + off, y);
+        line(-bw / 2 - 3 + off, y, bw / 2 + 3 + off, y);
+      }
+      ctx.strokeStyle = IV(0.75); line(-bw / 2 - 6, 0, bw / 2 + 6, 0);
+      ctx.fillStyle = IV(0.55); ctx.fillRect(-bw / 2 - 6, 0, bw + 12, 4);
+      ctx.restore();
+
+      ppEl && (ppEl.style.opacity = String(clamp((pp - 0.1) * 1.4)));
+      // ---- 4. Vs profile panel (glass) ----
+      const p = ease(seg(t, 2.2, 4.6)) * (1 - seg(t, 11.2, 11.9));
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1;
+      ctx.beginPath(); (ctx as any).roundRect ? (ctx as any).roundRect(PAN.x, PAN.y, PAN.w, PAN.h, 10) : ctx.rect(PAN.x, PAN.y, PAN.w, PAN.h); ctx.fill(); ctx.stroke();
+      const gx = PAN.x + 14, gy = PAN.y + 30, gw = PAN.w - 26, gh = PAN.h - 40;
+      ctx.strokeStyle = IV(0.3); ctx.lineWidth = 0.8; line(gx, gy, gx + gw, gy); line(gx, gy, gx, gy + gh);
+      if (p > 0) {
+        ctx.save(); ctx.beginPath(); ctx.rect(gx - 2, gy - 2, gw + 4, gh * p + 3); ctx.clip();
+        ctx.strokeStyle = SEA(0.95); ctx.lineWidth = 1.6; ctx.beginPath();
+        VS.forEach(([d, v], i) => { const x = gx + v * gw, y = gy + d * gh; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.stroke();
+        // the soft layer reads slow: mark it
+        ctx.fillStyle = AMB(0.18); ctx.fillRect(gx, gy + 0.36 * gh, 0.26 * gw, 0.22 * gh);
+        ctx.restore();
+        const dy = gy + gh * p; ctx.fillStyle = SEA(1); ctx.beginPath();
+        const vx = (() => { let v = VS[0][1]; for (const [d, vv] of VS) if (d <= p) v = vv; return v; })();
+        ctx.arc(gx + vx * gw, Math.min(dy, gy + gh), 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let raf = 0, start = 0, visible = false;
+    const STILL = 8.9; // waves done, profile drawn, pore pressure up
+    function tick(now: number) {
+      if (!start) start = now;
+      draw(((now - start) / 1000) % LOOP);
+      raf = requestAnimationFrame(tick);
+    }
+    function run() {
+      cancelAnimationFrame(raf); raf = 0;
+      if (reduce.matches || !visible || document.hidden) { draw(STILL); return; }
+      start = 0; raf = requestAnimationFrame(tick);
+    }
+    build(); draw(STILL);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }, { rootMargin: '80px' }).observe(fig);
+    document.addEventListener('visibilitychange', run);
+    reduce.addEventListener?.('change', run);
+    let rt = 0;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { build(); if (!raf) draw(STILL); }, 150); });
+  }
+</script>
+
+<style>
+  .fs{margin:0}
+  .fs-cv{display:block;width:100%;height:auto;aspect-ratio:820/330;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 94%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 94%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+  .fs-l span{position:absolute;white-space:nowrap;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:rgba(246,239,226,.8);text-shadow:0 0 8px rgba(3,12,13,.9)}
+  .fs-l .fs-n{font-family:"JetBrains Mono",ui-monospace,monospace;color:#e9b86a}
+  .fs-l .fs-n b{font-weight:500}
+  .fs-l .fs-ws{color:#7fdcc6}
+  .fs-l .fs-ls{color:#ffb86b}
+  .fs-l .fs-dim{color:rgba(246,239,226,.62)}
+  .fs-l .fs-pp{color:#ffb86b;opacity:0;transition:opacity .3s}
+  @media (max-width:700px){.fs-l{display:none}}
+</style>

@@ -1194,3 +1194,7 @@ body{background:var(--bg)}
 }
 /* keep card text clear of bright photos (sand, sky): darker glass under the text band */
 .sc:not(.feat):not(.art) a::after{background:linear-gradient(0deg,rgba(3,12,13,.8) 0%,rgba(3,12,13,.55) 38%,rgba(3,12,13,0) 66%)}
+/* v3.2: animated field section replaces the static soil header (pointer events on so it is not inert, but no controls) */
+@media (min-width:1101px){.sc-hero.fs{width:60%;right:0;top:-6px}}
+.sc-intro{min-height:300px}
+@media (max-width:1100px){.sc-hero.fs{margin-top:22px}}

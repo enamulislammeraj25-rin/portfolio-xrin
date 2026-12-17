@@ -26,7 +26,6 @@ export const nav = [
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Education', href: '/#education' },
-  { label: 'Background', href: '/#background' },
   { label: 'Contact', href: '/#contact' },
 ];
 
@@ -173,7 +172,7 @@ export const now = { label: 'Now', text: 'M.Sc. thesis on Vs-based liquefaction 
 
 export const recent = [
   { d: 'Oct 2026', t: 'Systematic review on vacuum-based soft soil improvement submitted to Innovative Infrastructure Solutions.', href: '/research/hvdm-review/' },
-  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship.', href: '/#background' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship.', href: '/#education' },
   { d: 'Nov 2025', t: 'Joined the BUET reconnaissance team after the Madhabdi earthquake.', href: '/research/madhabdi-reconnaissance/' },
   { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024.', href: '/publications/' },
 ];
@@ -256,7 +255,7 @@ export const path = [
   { d: 'Dec 2024', t: 'Presented the lateral pile paper online at ICACE 2024', href: '/publications/' },
   { d: 'May 2025', t: 'Began M.Sc. Engg. at BUET', href: '/research/dmdp-liquefaction/' },
   { d: 'Nov 2025', t: 'Madhabdi earthquake reconnaissance', href: '/research/madhabdi-reconnaissance/' },
-  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship', href: '/#background' },
+  { d: 'Dec 2025', t: 'Started the BUET Postgraduate Fellowship', href: '/#education' },
   { d: 'Oct 2026', t: 'Systematic review submitted for peer review', href: '/research/hvdm-review/' },
   { d: 'Feb 2027', t: 'M.Sc. thesis expected', href: '/research/dmdp-liquefaction/', future: true },
   { d: 'Next', t: 'A PhD position', href: '/#contact', future: true },

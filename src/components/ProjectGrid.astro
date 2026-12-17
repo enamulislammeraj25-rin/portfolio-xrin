@@ -3,6 +3,7 @@ import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource/cormorant-garamond/600.css';
 import { projects, cats } from '../data/projects';
+import FieldScene from './FieldScene.astro';
 interface Props { id: string; intro?: boolean }
 const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -25,7 +26,7 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
       <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> Research Projects</h2>
       <p class="sc-lede">Geotechnical research across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
       <a class="sc-out" href="/research/">Explore all projects <i aria-hidden="true">→</i></a>
-      <img class="sc-hero" src="/img/research/hero-soil.webp" width="2000" height="640" alt="" aria-hidden="true">
+      <FieldScene />
     </header>
   )}
   <div class="sc-bar">
