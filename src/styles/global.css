@@ -1373,3 +1373,90 @@ body{background:var(--bg)}
 .pd .blk h3{text-transform:none;letter-spacing:0}
 @media (max-width:860px){.rt-t::before,.rh-t::before,.ph-t::before{inset:-30px 0}}
 .rh .sc-hero.fs::before{inset:-20px -24px;background:radial-gradient(ellipse 64% 70% at 50% 50%,rgba(var(--bg-rgb),.95) 0%,rgba(var(--bg-rgb),.86) 62%,rgba(var(--bg-rgb),0) 100%)}
+
+/* ===== v4.1 (18 Dec evening) ===== */
+/* thin, sharp gold contours drawn as vectors from the landing terrain (no zoomed bitmap, no thickening) */
+.sc-home::after{background:url(/img/bg/contours-gold.svg) 50% 0/max(1700px,118%) auto no-repeat;opacity:1;mix-blend-mode:normal;filter:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 72%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+@media (max-width:1100px){.sc-home::after{background-image:url(/img/bg/contours-gold.svg);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 80px,#000 70%,transparent 100%)}}
+#education::after{background:url(/img/bg/contours-gold.svg) 50% 60%/max(1700px,118%) auto no-repeat;opacity:.75}
+
+/* home: Selected Research Projects intro in a see-through glass strip (no animation on home) */
+.sc-intro.sc-glass{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 48px;align-items:center;
+  margin-bottom:26px;padding:30px 36px;border-radius:22px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(145deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),rgba(var(--bg-rgb),.35);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.sc-intro.sc-glass::before{display:none}
+.sc-glass .sc-h{margin:0;font-size:clamp(40px,3.6vw,58px)}
+.sc-glass .sc-side{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.sc-glass .sc-lede{margin:0;max-width:34em}
+.sc-glass .sc-out{margin:0}
+@media (max-width:860px){.sc-intro.sc-glass{grid-template-columns:minmax(0,1fr);padding:22px 20px}}
+
+/* publications: open rows, serif group headings, light that follows the pointer */
+.pl{display:grid;gap:30px}
+.pl-h{margin:0 0 6px;font:italic 500 clamp(24px,2vw,30px)/1.1 var(--disp);color:#f6efe2;letter-spacing:0;text-transform:none;display:flex;align-items:baseline;gap:12px}
+.pl-h .m{font-style:normal;font-size:11.5px;color:var(--gold);letter-spacing:.1em}
+.pl-l{list-style:none;margin:0;padding:0}
+.pl-i{position:relative;isolation:isolate;padding:18px 22px 18px 26px;border-bottom:1px solid var(--line)}
+.pl-i:first-child{border-top:1px solid var(--line)}
+.pl-i::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(340px circle at var(--mx,30%) var(--my,50%),rgba(233,184,106,.13),rgba(233,184,106,.04) 45%,rgba(233,184,106,0) 72%)}
+.pl-i::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:linear-gradient(180deg,rgba(233,184,106,0),var(--gold),rgba(233,184,106,0));box-shadow:0 0 14px rgba(233,184,106,.55);transform:scaleY(0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pl-i:hover::before,.pl-i:focus-within::before{opacity:1}
+.pl-i:hover::after,.pl-i:focus-within::after{transform:scaleY(1)}
+.pl-s{margin:0 0 8px;color:var(--sea);font-size:11.5px;transition:color .3s ease}
+.pl-i:hover .pl-s,.pl-i:focus-within .pl-s{color:var(--gold)}
+.pl-t{margin:0;color:var(--soft);font-size:16px;line-height:1.6;max-width:68em;transition:color .3s ease}
+.pl-t b{color:var(--ink);font-weight:500;transition:color .3s ease}
+.pl-i:hover .pl-t,.pl-i:focus-within .pl-t{color:var(--ink)}
+.pl-i:hover .pl-t b,.pl-i:focus-within .pl-t b{color:var(--gold)}
+.pl-a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:10px 0 0}
+.pl-a a{color:var(--soft);font-size:11.5px;border-bottom:1px solid rgba(242,241,236,.25);padding-bottom:2px;transition:color .2s ease,border-color .2s ease}
+.pl-a a:hover,.pl-a a:focus-visible{color:var(--gold);border-color:var(--gold)}
+.pl-a .cite-d{flex-basis:100%;margin:0}
+.pl-a .cite-d summary{display:inline-block;cursor:pointer;color:var(--soft);font-size:11.5px;border-bottom:1px solid rgba(242,241,236,.25);padding-bottom:2px;list-style:none}
+.pl-a .cite-d summary::-webkit-details-marker{display:none}
+.pl-a .cite-d summary:hover{color:var(--gold);border-color:var(--gold)}
+.pl-more{display:inline-block;margin-top:20px;color:var(--soft);border-bottom:1px solid rgba(242,241,236,.25);padding-bottom:3px}
+.pl-more:hover,.pl-more:focus-visible{color:var(--gold);border-color:var(--gold)}
+@media (max-width:860px){.pl-i{padding:16px 6px 16px 14px}}
+/* /publications: compact header, then the list on the gold contour field */
+.pubh .rh-in{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding:104px 0 28px}
+.pubh-l{display:flex;gap:22px;margin:0}
+.pubh-l a{color:var(--soft);border-bottom:1px solid rgba(242,241,236,.25);padding-bottom:3px}
+.pubh-l a:hover,.pubh-l a:focus-visible{color:var(--gold);border-color:var(--gold)}
+.pubm{position:relative;isolation:isolate;margin:0 var(--gut);padding:26px 0 56px}
+.pubm::before{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) * -1);pointer-events:none;
+  background:url(/img/bg/contours-gold.svg) 50% 30%/max(1700px,118%) auto no-repeat;opacity:.7;transform:scaleX(-1);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 80%,transparent 100%)}
+.pubm .pl-i{background:rgba(var(--bg-rgb),.55)}
+#publications .pl-i{background:rgba(var(--bg-rgb),.4)}
+@media (max-width:860px){.pubh .rh-in{grid-template-columns:minmax(0,1fr)}.pubm{margin:0 16px}}
+
+/* education hover: a lens onto the gold contour map follows the pointer; the line under the title draws in */
+.ed-i{transform:none!important;background:none!important;isolation:isolate;overflow:hidden}
+.ed-i::before{top:auto;bottom:-1px;left:18px;right:auto;width:0;height:1px;transform:none;background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.ed-i::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:url(/img/bg/contours-gold.svg) 50% 50%/1700px auto fixed;
+  -webkit-mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
+  mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
+.ed-i:hover::after,.ed-i:focus-within::after{opacity:1}
+.ed-i:hover::before,.ed-i:focus-within::before{width:calc(100% - 36px)}
+.ed-i h3{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:color .3s ease,background-size .5s cubic-bezier(.2,.7,.2,1);display:inline}
+.ed-i:hover h3,.ed-i:focus-within h3{background-size:100% 1px}
+.ed-i h3+.ed-s{margin-top:6px}
+.ed-i:hover .ed-p,.ed-i:focus-within .ed-p{color:var(--gold)}
+.ed-p{transition:color .3s ease}
+.ed-i h3{display:block;background:none!important}
+.sc-home .sc-wrap{margin:0}
+.sc-home::after{opacity:.85}
+#education::after{opacity:.28}
+#publications{position:relative;isolation:isolate}
+#publications::after{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) * -1);pointer-events:none;
+  background:url(/img/bg/contours-gold.svg) 30% 20%/max(1700px,118%) auto no-repeat;opacity:.3;transform:scaleY(-1);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.pl-a .cite-d summary{font:400 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ed-i::before{bottom:0}
+.ed-i::after{background:url(/img/bg/contours-gold.svg) 50% 50%/1500px auto no-repeat}
+.ed-i::after{background:url(/img/bg/contours-gold.svg) 50% 50%/1500px auto no-repeat,radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(233,184,106,.09),rgba(233,184,106,0) 75%);filter:brightness(1.7) saturate(1.15)}

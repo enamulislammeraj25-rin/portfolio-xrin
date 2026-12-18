@@ -5,6 +5,8 @@ import '@fontsource/cormorant-garamond/600.css';
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import PubList from '../components/PubList.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, directions, schooling } from '../data/site';
@@ -74,55 +76,17 @@ const jsonld = {
     </section>
 
 
-    <section class="sec rt" id="research" aria-labelledby="h-rt">
-      <h2 class="m" id="h-rt">Research</h2>
-      <div class="body rt-g">
-        <div class="rt-t">
-          <p class="sc-h rt-h"><span>Selected</span> Research Projects</p>
-          <p class="sc-lede">{projects.length} projects across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
-          <a class="sc-out" href="/research/">Open the research portfolio <i aria-hidden="true">→</i></a>
-        </div>
-        <ul class="rt-l" role="list">
-          {lead.map((p) => (
-            <li><a href={`/research/${p.slug}/`}>
-              <span class="rt-m"><span class="sc-pill" data-s={p.status.toLowerCase().replace(/[^a-z]+/g, '-')}>{p.status}</span><span class="sc-cat">{p.area}</span></span>
-              <b set:html={p.title.replace(/^Vs-/, 'V<sub>S</sub>-')} />
-              <span class="rt-d">{p.summary}</span>
-            </a></li>
-          ))}
-        </ul>
+    <section class="sec wide sc-home" id="research" aria-labelledby="home-h">
+      <div class="body">
+        <ProjectGrid id="home" intro scene={false} />
       </div>
     </section>
 
     <section class="sec" id="publications" aria-labelledby="h-pubs">
       <h2 class="m" id="h-pubs">Publications</h2>
-      <div class="body pubs">
-        {publications.filter((g) => g.home).map((g) => (
-          <div>
-            <h3 class="m">{g.group}</h3>
-            <ol>
-              {g.items.map((it) => (
-                <li class:list={[{ 'has-pic': coverFor(it.links) }]}>{(() => { const c = coverFor(it.links); return c && (
-                  <span class:list={['pthumb', { map: c.src.includes('dmdp'), zoom: c.src.includes('hvdm'), ill: c.src.includes('illustration') }]}><img src={c.src} width={c.w} height={c.h} alt="" loading="lazy" decoding="async">{c.src.includes('illustration') && <i>Illustration</i>}</span>
-                ); })()}<div><span set:html={it.text} /><p class="pst m">{it.status}</p>
-                  {it.cite && (
-                    <details class="cite-d">
-                      <summary class="m">Cite</summary>
-                      <div class="cite-box">
-                        <p class="m">APA</p><p class="cite-t" id="cite-apa">{it.cite.apa}</p>
-                        <button class="copy m" type="button" aria-live="polite" data-copy="cite-apa">Copy APA</button>
-                        <p class="m">BibTeX</p><pre class="cite-t" id="cite-bib">{it.cite.bibtex}</pre>
-                        <button class="copy m" type="button" aria-live="polite" data-copy="cite-bib">Copy BibTeX</button>
-                      </div>
-                    </details>
-                  )}</div>
-                  <span class="plinks m">{it.links.map((l) => <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>{l.label}{l.href.startsWith('/research') ? ' →' : ' ↗'}{l.href.endsWith('.pdf') && <span class="sr"> (PDF)</span>}</a>)}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-        <a class="more m btn ghost" href="/publications/">Theses and presentations →</a>
+      <div class="body">
+        <PubList home />
+        <a class="pl-more m" href="/publications/">All publications, theses and presentations <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -131,7 +95,7 @@ const jsonld = {
       <div class="body">
         <ol class="ed" role="list">
           {eduAll.map((e) => (
-            <li class="ed-i">
+            <li class="ed-i" data-glow>
               <p class="ed-p m">{e.period}</p>
               <h3>{e.title}</h3>
               <p class="ed-s">{e.school}</p>

@@ -79,6 +79,14 @@ const year = new Date().getFullYear();
       matchMedia('(min-width:861px)').addEventListener('change',function(m){if(m.matches)set(false);});
     })();
     (function(){
+      // pointer position inside hover surfaces ([data-glow]) as --mx / --my, for the light and lens hovers
+      if(!matchMedia('(hover: hover)').matches)return;
+      document.addEventListener('pointermove',function(e){
+        var el=e.target.closest&&e.target.closest('[data-glow]');if(!el)return;
+        var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px');
+      },{passive:true});
+    })();
+    (function(){
       var t=document.querySelector('.top');if(!t)return;
       function f(){t.classList.toggle('stuck',window.scrollY>60);}
       f();window.addEventListener('scroll',f,{passive:true});
