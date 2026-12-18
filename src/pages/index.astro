@@ -1,5 +1,7 @@
 ---
-import ProjectGrid from '../components/ProjectGrid.astro';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
@@ -8,6 +10,12 @@ import PathProfile from '../components/PathProfile.astro';
 import { person, links, education, publications, directions, schooling } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
+const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
+// One list for every level of education, from the M.Sc. down to the PSC, rendered with one design.
+const eduAll = [
+  ...education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, recog: undefined as string | undefined, thesis: e.thesis, href: e.href, supervisor: e.supervisor, note: e.note })),
+  ...schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: undefined as string | undefined, recog: x.note, thesis: undefined as string | undefined, href: undefined as string | undefined, supervisor: undefined as string | undefined, note: undefined as string | undefined })),
+];
 // Picture for a publication or degree: the cover of the project it links to.
 const coverFor = (links: { href: string }[] = []) => {
   const h = links.find((l) => l.href.startsWith('/research/'))?.href;
@@ -66,9 +74,23 @@ const jsonld = {
     </section>
 
 
-    <section class="sec wide sc-home" id="research" aria-labelledby="home-h">
-      <div class="body">
-        <ProjectGrid id="home" intro />
+    <section class="sec rt" id="research" aria-labelledby="h-rt">
+      <h2 class="m" id="h-rt">Research</h2>
+      <div class="body rt-g">
+        <div class="rt-t">
+          <p class="sc-h rt-h"><span>Selected</span> Research Projects</p>
+          <p class="sc-lede">{projects.length} projects across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
+          <a class="sc-out" href="/research/">Open the research portfolio <i aria-hidden="true">→</i></a>
+        </div>
+        <ul class="rt-l" role="list">
+          {lead.map((p) => (
+            <li><a href={`/research/${p.slug}/`}>
+              <span class="rt-m"><span class="sc-pill" data-s={p.status.toLowerCase().replace(/[^a-z]+/g, '-')}>{p.status}</span><span class="sc-cat">{p.area}</span></span>
+              <b set:html={p.title.replace(/^Vs-/, 'V<sub>S</sub>-')} />
+              <span class="rt-d">{p.summary}</span>
+            </a></li>
+          ))}
+        </ul>
       </div>
     </section>
 
@@ -106,30 +128,19 @@ const jsonld = {
 
     <section class="sec" id="education" aria-labelledby="h-edu">
       <h2 class="m" id="h-edu">Education</h2>
-      <div class="body edu">
-        {education.map((e) => (
-          <article>
-            {(() => { const c = coverFor([{ href: e.href }]); return c && (
-              <span class:list={['ethumb', { map: c.src.includes('dmdp') }]}><img src={c.src} width={c.w} height={c.h} alt={c.alt} loading="lazy" decoding="async"></span>
-            ); })()}
-            <div>
-              <h3>{e.degree}</h3>
-              <p>{e.school}</p>
-              <p><span class="m">Thesis</span><br><a class="th" href={e.href}>{e.thesis}</a></p>
-              <p>Supervisor: {e.supervisor}</p>
-              {e.note && <p>{e.note}</p>}
-            </div>
-            <p class="meta m"><span>{e.period}</span><span>{e.grade}</span><span>{e.place}</span></p>
-          </article>
-        ))}
-        <details class="school">
-          <summary class="m"><span class="s-more">Show school education</span><span class="s-less">Hide school education</span></summary>
-          <ol class="school-l">
-            {schooling.map((x) => (
-              <li><div><b>{x.level}</b><span>{x.school}</span>{x.note && <span class="m">{x.note}</span>}</div><span class="m">{x.period}</span></li>
-            ))}
-          </ol>
-        </details>
+      <div class="body">
+        <ol class="ed" role="list">
+          {eduAll.map((e) => (
+            <li class="ed-i">
+              <p class="ed-p m">{e.period}</p>
+              <h3>{e.title}</h3>
+              <p class="ed-s">{e.school}</p>
+              {(e.result || e.recog) && <p class="ed-r">{e.result && <span>{e.result}</span>}{e.recog && <span class="ed-a">{e.recog}</span>}</p>}
+              {e.thesis && <p class="ed-n"><span class="m">Thesis</span> <a href={e.href}>{e.thesis}</a>. Supervisor: {e.supervisor}.</p>}
+              {e.note && <p class="ed-n ed-c">{e.note}</p>}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 

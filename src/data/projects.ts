@@ -28,6 +28,10 @@ export type Project = {
   title: string;
   kind: string;
   group: string;
+  area: string;
+  supervisor?: string;
+  keyOutput: string;
+  scope: string;
   tags: string[];
   status: string;
   period: string;
@@ -49,6 +53,10 @@ const all: Project[] = [
     cat: 'numerical',
     cover: { src: '/img/research/dmdp-inset.webp', w: 635, h: 800, alt: 'Map of Bangladesh with the DMDP area around Dhaka marked at true size, and an enlarged view of the DMDP area coloured by ground elevation from SRTM data, from low (green) to high (red), with the main rivers in blue.' },
     group: 'Research and manuscripts',
+    area: 'Earthquake-induced ground failure',
+    supervisor: 'Prof. Dr. Mehedi Ahmed Ansary',
+    keyOutput: 'M.Sc. thesis (expected February 2027) and a journal manuscript in preparation.',
+    scope: 'Regional study of the 1,530 km² DMDP area around Dhaka, in Pleistocene and Holocene deposits, using about 400 downhole Vs profiles with SPT and borehole data.',
     tags: ['Vs profiles', 'Monte Carlo', 'Bayesian', 'GIS'],
     title: 'Vs-based liquefaction assessment of the DMDP area',
     kind: 'M.Sc. thesis',
@@ -57,7 +65,7 @@ const all: Project[] = [
     featured: true,
     summary:
       'Deterministic, probabilistic and manifestation-based assessment using about 400 downhole Vs profiles across 1,530 km².',
-    role: 'M.Sc. thesis researcher, BUET. Supervisor: Prof. Dr. Mehedi Ahmed Ansary.',
+    role: 'M.Sc. thesis researcher, BUET.',
     context: [
       'The thesis applies shear-wave-velocity-based liquefaction procedures to a regional dataset of approximately 400 downhole Vs profiles, with associated SPT and geotechnical borehole data.',
       'The profiles span Pleistocene and Holocene deposits across the 1,530 km² DMDP area around Dhaka.',
@@ -66,7 +74,7 @@ const all: Project[] = [
       'Liquefaction susceptibility screening.',
       'Deterministic triggering with the Andrus–Stokoe and Kayen et al. (2013) procedures.',
       'A Monte Carlo framework (Python) for uncertainty analysis, compared with the Kayen probabilistic model and Juang Bayesian mapping.',
-      'Manifestation indices: LPI, LPIISH and LSN.',
+      'Manifestation indices: LPI, LPIish and LSN.',
       'GIS-based regional mapping of liquefaction potential and manifestation severity (ArcGIS Pro).',
     ],
     evidenceNote:
@@ -82,6 +90,9 @@ const all: Project[] = [
     cat: 'review',
     cover: { src: '/img/research/hvdm-review.webp', w: 1200, h: 750, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
     group: 'Research and manuscripts',
+    area: 'Soft-soil improvement',
+    keyOutput: 'Journal manuscript, Innovative Infrastructure Solutions (Springer), under peer review.',
+    scope: 'Limited to the 69 eligible studies screened from 860 records on vacuum-based improvement of soft soils.',
     tags: ['PRISMA', 'Soft soil', 'Vacuum methods'],
     title: 'HVDM and vacuum-based soft soil improvement, systematic review',
     kind: 'Journal manuscript',
@@ -110,6 +121,9 @@ const all: Project[] = [
     cat: 'field',
     cover: { src: '/img/work/madhabdi-team-masonry.webp', w: 800, h: 800, alt: 'Survey team beside a collapsed masonry wall after the Madhabdi earthquake.' },
     group: 'Field and laboratory',
+    area: 'Post-earthquake reconnaissance',
+    keyOutput: 'ATC-20 rapid safety evaluations of more than 50 structures.',
+    scope: 'Rapid ATC-20 safety evaluations in Narsingdi and Narayanganj after the 21 November 2025 earthquake.',
     tags: ['ATC-20', 'Damage survey', 'Earthquake'],
     title: 'Madhabdi earthquake reconnaissance',
     kind: 'Field survey',
@@ -157,6 +171,9 @@ const all: Project[] = [
     cat: 'numerical',
     cover: { src: '/img/covers/plaxis-deformed.webp', w: 970, h: 522, alt: 'PLAXIS 2D deformed mesh of a strutted diaphragm-wall excavation.' },
     group: 'Numerical practice',
+    area: 'Computational geotechnics',
+    keyOutput: 'Two sets of six model figures, each with a PDF.',
+    scope: 'Replications of published cases and a software tutorial, done for learning and verification. Not original research.',
     tags: ['PLAXIS 2D/3D', 'Mohr–Coulomb', 'Consolidation'],
     title: 'Numerical modelling in PLAXIS 2D and 3D',
     kind: 'Numerical',
@@ -230,6 +247,9 @@ const all: Project[] = [
     cat: 'numerical',
     cover: { src: '/img/covers/lca-illustration.webp', w: 740, h: 244, alt: 'AI-generated illustration of a reinforced road embankment slope with geogrid facing.' },
     group: 'Research and manuscripts',
+    area: 'Sustainable ground engineering',
+    keyOutput: 'Journal manuscript in preparation (Meraj & Ansary).',
+    scope: 'One rural road section in Jamalpur–Gaibandha, Bangladesh, covering construction, transportation, erosion and reconstruction, and maintenance.',
     tags: ['openLCA', 'LCA', 'LCCA', 'Geotextile'],
     title: 'Life cycle and cost of reinforced vs conventional road embankments',
     kind: 'Research',
@@ -255,6 +275,9 @@ const all: Project[] = [
     cat: 'lab',
     cover: { src: '/img/covers/tda-illustration.webp', w: 720, h: 242, alt: 'AI-generated illustration of sand mixed with black tire-derived aggregate chips.' },
     group: 'Research and manuscripts',
+    area: 'Recycled materials in soil',
+    keyOutput: 'Laboratory dataset in progress, intended for journal publication.',
+    scope: 'Direct shear and consolidation tests on sand–TDA mixtures. Consolidation testing is still running.',
     tags: ['Direct shear', 'Consolidation', 'TDA'],
     title: 'Sand gradation and TDA content in sand–TDA mixtures',
     kind: 'Laboratory',
@@ -275,6 +298,9 @@ const all: Project[] = [
     cat: 'field',
     cover: { src: '/img/work/ert-electrode-line.webp', w: 1280, h: 718, alt: 'Line of electrode stakes with orange cables across the BUET campus lawn.' },
     group: 'Field and laboratory',
+    area: 'Geophysical site characterisation',
+    keyOutput: 'Hands-on ERT field acquisition (assisted).',
+    scope: 'Assisted with field acquisition only. Survey results are not part of this page.',
     tags: ['ERT', 'PASI system', 'Site characterisation'],
     title: 'Electrical resistivity tomography survey, BUET campus',
     kind: 'Field survey',
@@ -307,13 +333,17 @@ const all: Project[] = [
     cat: 'lab',
     cover: { src: '/img/covers/pile-test-setup.webp', w: 590, h: 338, alt: 'Model pile test tank filled with sand and the lateral loading frame, from the ICACE 2024 paper.' },
     group: 'Field and laboratory',
+    area: 'Laterally loaded piles',
+    supervisor: 'Prof. Dr. Md. Abdul Alim',
+    keyOutput: 'Conference paper at ICACE 2024 (presented online) and the B.Sc. thesis.',
+    scope: 'Model-scale tests with 25 mm stainless-steel piles in cohesionless soil, L/D of 23 and 26, on level, 1V:6H and 1V:3H ground.',
     tags: ['Model tests', 'Lateral load', 'Sloping ground'],
     title: 'Lateral response of single piles on level and sloping ground',
     kind: 'B.Sc. thesis',
     status: 'ICACE 2024',
     period: '2023 – 2024',
     summary: 'Model-scale lateral load tests on 25 mm stainless-steel piles in cohesionless soil on level and sloping ground.',
-    role: 'B.Sc. thesis, Geotechnical Engineering Laboratory, RUET. Supervisor: Prof. Dr. Md. Abdul Alim.',
+    role: 'B.Sc. thesis, Geotechnical Engineering Laboratory, RUET.',
     context: [
       'Model-scale lateral load tests on 25 mm stainless-steel piles in cohesionless soil, under level, 1V:6H and 1V:3H ground conditions, with loading along and against the slope.',
     ],

@@ -1,22 +1,35 @@
 ---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
 import Base from '../../layouts/Base.astro';
-import Band from '../../components/Band.astro';
-import { projects, groups, pad, indexOf } from '../../data/projects';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import FitMap from '../../components/FitMap.astro';
+import FieldScene from '../../components/FieldScene.astro';
+import { projects } from '../../data/projects';
 ---
 <Base title="Research" current="Research" description="Research of Md Enamul Islam Bhuiyan Meraj: Vs-based liquefaction assessment, soft-soil improvement, life cycle assessment, field reconnaissance, laboratory testing and PLAXIS modelling.">
-  <Band crumb="Research" title="Research" lead="Projects in geotechnical earthquake engineering and ground engineering. Each page sets out the context, role, methods, evidence that can be shared, and publication status." />
+  <header class="rh">
+    <img class="bgimg" src="/img/bg/bg-contours-sm.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="rh-in">
+      <div class="rh-t">
+        <h1 class="sc-h"><span>Research</span> Portfolio</h1>
+        <p class="sc-lede">{projects.length} projects in geotechnical earthquake engineering and ground engineering, from field surveys and laboratory tests to numerical models and a systematic review.</p>
+      </div>
+      <FieldScene />
+    </div>
+  </header>
   <main id="main">
-    <section class="sec" aria-labelledby="h-dir">
+    <section class="sec rsec" aria-labelledby="h-dir">
       <h2 class="m" id="h-dir">Research directions</h2>
       <div class="body">
         <FitMap />
         <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
       </div>
     </section>
-    <section class="sec wide" aria-labelledby="h-all">
-      <h2 class="sr" id="h-all">All projects</h2>
+    <section class="sec wide rsec" aria-labelledby="h-all">
+      <h2 class="m" id="h-all">All projects</h2>
       <div class="body">
         <ProjectGrid id="all" />
       </div>
