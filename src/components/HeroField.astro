@@ -9,7 +9,7 @@
   var cv=document.querySelector('.bgcv'), hero=cv&&cv.closest('.hero'); if(!hero) return;
   var mq=window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 861px)');
   if(!mq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var img=hero.querySelector('.bgimg'), ctx=cv.getContext('2d'), glow=document.createElement('canvas');
+  var img=hero.querySelector('.bgimg'), ctx=cv.getContext('2d');
   var GW=240, GH=135, U=2, W=(GW-1)*U+1, H=(GH-1)*U+1;   // upsampled working grid
   var IMW=1920, IMH=1080, LV=45, AMBER=27;
   var base, cur, vign, dpr=1, sc=1, ox=0, oy=0, vw=0, vh=0;
@@ -25,7 +25,7 @@
   }
   function size(){
     var r=hero.getBoundingClientRect(); vw=r.width; vh=r.height; dpr=Math.min(2,window.devicePixelRatio||1);
-    cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr); glow.width=cv.width; glow.height=cv.height;
+    cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr);
     sc=Math.max(vw/IMW,vh/IMH); ox=(vw-IMW*sc)/2; oy=(vh-IMH*sc)/2;   // same as object-fit: cover
     // vignette mask, matching the still image (lines fade towards the edges)
     vign=document.createElement('canvas'); vign.width=192; vign.height=108; var v=vign.getContext('2d'), d=v.createImageData(192,108);
@@ -93,17 +93,6 @@
     ctx.strokeStyle='rgba(237,158,77,.95)'; ctx.lineWidth=1.7*lw; ctx.stroke(amb);
     ctx.globalCompositeOperation='destination-in'; ctx.drawImage(vign,ox,oy,IMW*sc,IMH*sc);
     ctx.globalCompositeOperation='source-over';
-    if(depth>0.02){ // a soft light under the cursor: nearby lines brighten, warm at the centre
-      var g=glow.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.save(); g.beginPath(); g.rect(rx,ry,rw,rh); g.clip(); g.clearRect(rx,ry,rw,rh);
-      g.lineJoin='round'; g.lineCap='round';
-      g.strokeStyle='rgba(242,241,236,.9)'; g.lineWidth=1.2*lw; g.stroke(minor); g.lineWidth=1.3*lw; g.stroke(major);
-      g.strokeStyle='rgba(242,166,90,1)'; g.lineWidth=1.8*lw; g.stroke(amb);
-      g.globalCompositeOperation='destination-in'; var al=Math.min(1,depth/1.1), gr=g.createRadialGradient(sx,sy,0,sx,sy,240);
-      gr.addColorStop(0,'rgba(0,0,0,'+al+')'); gr.addColorStop(0.5,'rgba(0,0,0,'+(0.55*al)+')'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(rx,ry,rw,rh);
-      g.globalCompositeOperation='source-atop'; var gw=g.createRadialGradient(sx,sy,0,sx,sy,180);
-      gw.addColorStop(0,'rgba(242,166,90,1)'); gw.addColorStop(.55,'rgba(242,166,90,.45)'); gw.addColorStop(1,'rgba(242,166,90,0)'); g.fillStyle=gw; g.fillRect(rx,ry,rw,rh); g.restore();
-      ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(glow,rx*dpr,ry*dpr,rw*dpr,rh*dpr,rx*dpr,ry*dpr,rw*dpr,rh*dpr);
-    }
     ctx.restore();
   }
   function frame(){

@@ -13,7 +13,7 @@ const H = level;
       <H class="pl-h" id={`pl-${home ? 'h' : 'p'}${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></H>
       <ol class="pl-l" role="list">
         {g.items.map((it, ii) => (
-          <li class="pl-i" data-glow>
+          <li class="pl-i">
             <p class="pl-s m">{it.status}</p>
             <p class="pl-t" set:html={it.text} />
             <div class="pl-a m">

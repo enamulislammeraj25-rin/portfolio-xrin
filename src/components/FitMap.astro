@@ -10,7 +10,7 @@ const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(sl
   <svg class="fit-lines" aria-hidden="true" focusable="false"></svg>
   <ul class="fit-dirs" aria-label="Research directions">
     {directions.map((d) => (
-      <li class="fit-b" data-glow>
+      <li class="fit-b">
         <button type="button" class="fit-dir" data-dir={d.id} aria-pressed="false" aria-describedby={`fd-${d.id}`}>{d.t}</button>
         <p class="fit-dd" id={`fd-${d.id}`}>{d.d}</p>
         <p class="fit-chips">
@@ -22,7 +22,7 @@ const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(sl
   </ul>
   <ul class="fit-projs" aria-label="Projects">
     {used.map((p) => (
-      <li class="fit-b" data-glow>
+      <li class="fit-b">
         <a class="fit-proj" href={`/research/${p.slug}/`} data-proj={p.slug} data-dirs={dirsOf(p.slug).join(' ')}>
           <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt="" loading="lazy" decoding="async">
           <span>

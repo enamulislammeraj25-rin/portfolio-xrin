@@ -103,7 +103,7 @@ const jsonld = {
               <h3 class="pl-h" id={`edu-${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></h3>
               <ol class="pl-l" role="list">
                 {g.items.map((e) => (
-                  <li class="pl-i" data-glow>
+                  <li class="pl-i">
                     <p class="pl-s m">{e.period}</p>
                     <h4 class="pl-n">{e.title}</h4>
                     <p class="pl-t">{[e.school, e.result, e.recog].filter(Boolean).join('. ')}</p>
