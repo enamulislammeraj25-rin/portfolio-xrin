@@ -1,47 +1,38 @@
 # Portfolio section: handoff
 
-Route `/portfolio/`. Every kind of work, research or not. Built 22 Dec 2026.
+`/portfolio/` shows every kind of work, research or not. It is its own place: own header, own typeface (Mona Sans) and own stylesheet (`src/styles/portfolio.css`). It shares only the background colour `rgb(3,12,13)` and the gold `#e9b86a` with the main site.
 
-## Who it is for
-No user interviews or tests were run. The choices below come from the project brief (busy professors, academic recruiters) and from the owner's feedback so far.
+## Parts
 
-| Reader need | What the page does |
+| Part | File | What it does |
+|---|---|---|
+| Opening | `src/components/Billboard.astro` | Seven full-screen frames, 6.5 s each. Thumbnails, arrow keys, swipe and a pause button. |
+| Living background | `src/components/Light.astro` | One fixed WebGL2 canvas: lit ground with thin contour lines. Its colour follows the section on screen (`tone` in the data). |
+| Pictures | `src/components/Pictures.astro`, `src/scripts/pictures.ts` | Current picture in the middle, neighbours behind it. |
+| Transition | `src/scripts/passage.ts` and the `pass` / `open` keyframes in both stylesheets | Same movement for pages, in-page jumps, slides and pictures. |
+| Home doorway | `.door` in `src/pages/index.astro`, styles at the end of `global.css` | Five works side by side; the one under the pointer opens. |
+
+## Data
+
+Everything is in `src/data/portfolio.ts`. A work with `shots` gets the picture layout. A work without gets a row in the glass panel. A work with `film`, `short`, `tab` and `line` also appears in the opening, in the order of `ORDER`.
+
+To add a frame to the opening, make `film-<name>.webp` (2000 × 1250, subject in the right 65 %) and `film-<name>-s.webp` (960 × 800) in `public/img/portfolio/`. The scripts that made the present ones are kept outside the repo in the project files, `site-build/portfolio-frames/`.
+
+## Rules
+
+- A picture is never shown wider than its file width / 1.25, 640 px, or a height of 440 px, whichever is smallest. This keeps it sharp on a 125 % laptop screen.
+- The hand lens works only on model figures and the paper page (`fig: true`), which have the resolution for it.
+- Text sits on the dark left side. Lines and light are weaker there on purpose.
+- The map in the opening is ground elevation (SRTM), with height exaggerated for the view. It is not a hazard result.
+- No co-author emails in the paper picture.
+
+## States
+
+| Case | Behaviour |
 |---|---|
-| Decide in seconds whether to look further | Opening lists seven works by name; each name is a link |
-| See evidence, not claims | Every pictured work shows its real photos or model outputs, with PDFs where they exist |
-| Not mistake practice for research | Models section says so in its first lines; in-progress work says so |
-| Get back quickly | "Main site" is always top left |
-
-`/research/` explains questions, methods and status. `/portfolio/` shows the pieces themselves and links back to the project pages.
-
-## Files
-| File | Role |
-|---|---|
-| `src/data/portfolio.ts` | All text and pictures. Add a work here |
-| `src/components/GrainStage.astro` | The sand opening (raw WebGL, no library) |
-| `src/layouts/Portfolio.astro`, `src/styles/portfolio.css` | Own header, type and styles; `global.css` is not loaded |
-| `tools/portfolio-grains.py` | Builds `grains.webp` from the real pictures |
-| `tools/portfolio-stills.cjs` | Renders `still.webp` (fallback) and `door.webp` (home) from the built page |
-
-## Tokens
-Background `rgb(3,12,13)`, ink `#f6efe2`, text `#d9d6cc`, quiet `#aeb2ab`, gold `#e9b86a`. Type: Mona Sans, width 125 % for the title and section names, 100 % for the rest.
-
-## Opening
-| Moment | Behaviour |
-|---|---|
-| Arrival | Old page scales up and fades (.55 s), then sand falls and builds the first work (3 s) |
-| Idle | Each work holds 6.2 s, then flies to the next (2.3 s). Pause button |
-| Point at, or tab to, a name | Sand builds that work; if grains are in the air they land first |
-| Pointer over the sand | Pushes grains aside and turns the picture slightly |
-| Scroll | Picture collapses into the sand bed |
-| Per scene | Classroom shakes, current runs along the ERT cables, soil layers part, pressure bulb swells, map turns, paper curls |
-
-Slow machines draw fewer, larger grains (down to about a third). Drawing stops off screen and in hidden tabs. Reduced motion: still pictures, changed only by the list. No WebGL or JavaScript: `still.webp`.
-
-The Dhaka map scene is ground elevation (SRTM), not a hazard result. Keep that wording.
-
-## Works
-Large picture has a hand lens on hover (2.2x). Thumbnails swap the picture; without JavaScript they open the file. Works without pictures are rows whose names widen on hover. Below 860 px everything is one column.
-
-## Adding a work
-Add it to its kind in `portfolio.ts`. With `shots` it gets the picture layout, without them a row. To put it in the sand, add a scene in `portfolio-grains.py`, give the work its `scene` number, and add a line to `LOOK` in `GrainStage.astro`; then run both tools and build again.
+| Reduced motion | No autoplay, no transitions, background is a still frame. |
+| Tab hidden or opening scrolled away | Autoplay and background stop. |
+| Slow graphics | Background drops its resolution and leaves out the contour lines. |
+| No WebGL2 | Plain dark green background. |
+| No JavaScript | First frame stays, pictures stand in a row that scrolls. |
+| Browser without view transitions | Normal jumps and page loads. |

@@ -40,6 +40,8 @@ const jsonld = {
   sameAs: links.map((l) => l.href),
   knowsAbout: directions.map((d) => d.t),
 };
+import { films } from '../data/portfolio';
+const doors = ['survey', 'mesh', 'map', 'quake', 'paper'].map((f) => films.find((w) => w.film === f)!);
 ---
 <Base footer={false}>
   <Fragment slot="head">
@@ -83,14 +85,16 @@ const jsonld = {
     </section>
 
     <section class="sec pdoor" id="portfolio" aria-labelledby="h-port">
-      <a class="pd-a" href="/portfolio/" data-glow>
-        <img src="/img/portfolio/door.webp" width="2000" height="720" alt="" loading="lazy" decoding="async">
-        <span class="pd-t">
+      <div class="door">
+        <div class="door-t">
           <h2 id="h-port">Portfolio</h2>
-          <span class="pd-d">Site surveys, laboratory tests, numerical models, maps and writing, shown in pictures.</span>
-          <span class="pd-c">Enter the portfolio</span>
-        </span>
-      </a>
+          <p>Site surveys, laboratory tests, numerical models, maps and writing, shown in pictures.</p>
+          <a class="door-c" href="/portfolio/">Enter the portfolio</a>
+        </div>
+        <ul class="door-w" role="list">
+          {doors.map((w) => <li><a href={`/portfolio/#${w.id}`} aria-label={w.short}><img src={`/img/portfolio/door-${w.film}.webp`} width="672" height="840" alt="" loading="lazy" decoding="async"><span>{w.short}</span></a></li>)}
+        </ul>
+      </div>
     </section>
 
     <section class="sec" id="publications" aria-labelledby="h-pubs">

@@ -4,7 +4,7 @@ import '@fontsource-variable/mona-sans/wdth.css';
 import '../styles/portfolio.css';
 import { person, links } from '../data/site';
 import { kinds } from '../data/portfolio';
-const title = `Portfolio · ${person.name}`;
+const title = `Portfolio, ${person.name}`;
 const description = 'Site surveys, laboratory tests, numerical models, maps and writing by Md Enamul Islam Bhuiyan Meraj, civil and geotechnical engineer in Dhaka.';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -28,10 +28,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <body>
   <a class="skip" href="#works">Skip to the works</a>
   <header class="ph">
-    <a class="ph-b" href="/"><span aria-hidden="true">←</span> Main site</a>
+    <h1><a href="#top">Portfolio</a></h1>
     <nav aria-label="Kinds of work">
       <ul>{kinds.map((k) => <li><a href={`#${k.id}`}>{k.nav}</a></li>)}</ul>
     </nav>
+    <a class="ph-b" href="/">Main site</a>
   </header>
   <slot />
   <footer class="pf">
@@ -43,5 +44,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       {links.map((l) => <li><a href={l.href} rel="me noopener">{l.label}</a></li>)}
     </ul>
   </footer>
+  <script>import '../scripts/passage';</script>
 </body>
 </html>

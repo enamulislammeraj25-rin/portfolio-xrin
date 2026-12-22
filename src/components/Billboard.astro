@@ -1,0 +1,77 @@
+---
+// Opening of the portfolio, like the top of a film site: one full-screen frame at a time, changing by itself.
+// The frames are made from the real photos, model outputs and map (sources: /mnt/project-files/site-build/portfolio-frames).
+import { films } from '../data/portfolio';
+const img = (f: string) => `/img/portfolio/film-${f}`;
+---
+<section class="bb" id="top" aria-roledescription="carousel" aria-label="Featured works">
+  {films.map((w, i) => (
+    <div class:list={['bb-s', { on: i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${films.length}`} data-slide inert={i > 0}>
+      <picture>
+        <source media="(max-width: 860px)" srcset={i ? undefined : `${img(w.film!)}-s.webp`} data-srcset={`${img(w.film!)}-s.webp`}>
+        <img src={i ? undefined : `${img(w.film!)}.webp`} data-src={`${img(w.film!)}.webp`} width="2000" height="1250" alt={w.shots![0].alt} fetchpriority={i ? undefined : 'high'} decoding="async">
+      </picture>
+      <div class="bb-t">
+        <h2>{w.short}</h2>
+        <p>{w.line}</p>
+        <a class="bb-go" href={`#${w.id}`}>See this work</a>
+      </div>
+    </div>
+  ))}
+  <div class="bb-r">
+    <ul role="list">
+      {films.map((w, i) => (
+        <li><button type="button" data-to={i} aria-label={`Show ${w.short}`} aria-current={i === 0 ? 'true' : undefined}>
+          <img src={`${img(w.film!)}-s.webp`} width="960" height="800" alt="" loading="lazy" decoding="async">
+          <span>{w.tab}</span>
+        </button></li>
+      ))}
+    </ul>
+    <button class="bb-p" type="button" aria-label="Pause the pictures" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="i-play" d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+  </div>
+</section>
+
+<script>
+  const bb = document.querySelector<HTMLElement>('.bb')!;
+  const slides = [...bb.querySelectorAll<HTMLElement>('[data-slide]')], thumbs = [...bb.querySelectorAll<HTMLButtonElement>('[data-to]')], p = bb.querySelector<HTMLButtonElement>('.bb-p')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = 6500;
+  let at = 0, t = 0, last = 0, raf = 0, auto = !still, seen = true, busy = false;
+
+  const load = (i: number) => {
+    const s = slides[i].querySelector('source')!, m = slides[i].querySelector('img')!;
+    if (!m.getAttribute('src')) { s.srcset = s.dataset.srcset!; m.src = m.dataset.src!; }
+    return m.decode().catch(() => {});
+  };
+  async function show(i: number) {
+    i = (i + slides.length) % slides.length;
+    if (i === at || busy) return;
+    busy = true; await load(i); busy = false;        // never open onto a half-loaded picture
+    const out = slides[at], on = slides[i];
+    slides.forEach((s) => s.classList.remove('out'));
+    out.classList.remove('on'); out.classList.add('out'); out.inert = true;
+    on.classList.add('on', 'again'); on.inert = false;
+    thumbs.forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); b.style.setProperty('--go', '0'); });
+    const li = thumbs[i].parentElement!, ul = li.parentElement!;
+    if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: li.offsetLeft - ul.clientWidth / 2 + li.offsetWidth / 2, behavior: still ? 'auto' : 'smooth' });
+    at = i; t = 0; load((i + 1) % slides.length);
+  }
+  function tick(now: number) {
+    raf = 0; const dt = last ? Math.min(now - last, 100) : 0; last = now;
+    if (auto) { t += dt; thumbs[at].style.setProperty('--go', String(Math.min(1, t / HOLD))); if (t >= HOLD) show(at + 1); }
+    run();
+  }
+  const run = () => { if (!raf && seen && auto && !document.hidden) raf = requestAnimationFrame(tick); else if (!raf) last = 0; };
+  thumbs.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  bb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+  let x0 = 0; bb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  bb.addEventListener('touchend', (e) => { if ((e.target as Element).closest('.bb-r')) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); }, { passive: true });
+  if (!still) {
+    p.hidden = false;
+    p.addEventListener('click', () => { auto = !auto; bb.classList.toggle('held', !auto); p.setAttribute('aria-label', auto ? 'Pause the pictures' : 'Play the pictures'); last = 0; run(); });
+    // someone reading a slide by keyboard is not moved on
+    bb.addEventListener('focusin', (e) => { if ((e.target as Element).matches('.bb-go:focus-visible')) t = -1e4; });
+  }
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; run(); }, { threshold: 0.35 }).observe(bb);
+  document.addEventListener('visibilitychange', () => { last = 0; run(); });
+  addEventListener('load', () => { load(1); run(); });
+</script>
