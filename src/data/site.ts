@@ -24,7 +24,6 @@ export const links = [
 export const nav = [
   { label: 'About', href: '/#about' },
   { label: 'Research', href: '/research/' },
-  { label: 'Portfolio', href: '/portfolio/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Education', href: '/#education' },
   { label: 'Contact', href: '/#contact' },

@@ -40,8 +40,6 @@ const jsonld = {
   sameAs: links.map((l) => l.href),
   knowsAbout: directions.map((d) => d.t),
 };
-import { films } from '../data/portfolio';
-const doors = ['survey', 'mesh', 'map', 'quake', 'paper'].map((f) => films.find((w) => w.film === f)!);
 ---
 <Base footer={false}>
   <Fragment slot="head">
@@ -81,19 +79,6 @@ const doors = ['survey', 'mesh', 'map', 'quake', 'paper'].map((f) => films.find(
     <section class="sec wide sc-home" id="research" aria-labelledby="home-h">
       <div class="body">
         <ProjectGrid id="home" intro scene={false} />
-      </div>
-    </section>
-
-    <section class="sec pdoor" id="portfolio" aria-labelledby="h-port">
-      <div class="door">
-        <div class="door-t">
-          <h2 id="h-port">Portfolio</h2>
-          <p>Site surveys, laboratory tests, numerical models, maps and writing, shown in pictures.</p>
-          <a class="door-c" href="/portfolio/">Enter the portfolio</a>
-        </div>
-        <ul class="door-w" role="list">
-          {doors.map((w) => <li><a href={`/portfolio/#${w.id}`} aria-label={w.short}><img src={`/img/portfolio/door-${w.film}.webp`} width="672" height="840" alt="" loading="lazy" decoding="async"><span>{w.short}</span></a></li>)}
-        </ul>
       </div>
     </section>
 
