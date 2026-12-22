@@ -2,18 +2,16 @@
 // "How the work connects": research directions linked to the projects that build them.
 import { directions } from '../data/site';
 import { projects } from '../data/projects';
-const used = projects.filter((p) => directions.some((d) => d.projects.includes(p.slug)));
+// projects in the order the directions name them, so the lines cross as little as possible
+const used = [...new Set(directions.flatMap((d) => d.projects))].map((s) => projects.find((p) => p.slug === s)!);
 const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(slug)).map((d) => d.id);
 ---
 <div class="fit" data-fit>
   <svg class="fit-lines" aria-hidden="true" focusable="false"></svg>
   <ul class="fit-dirs" aria-label="Research directions">
     {directions.map((d) => (
-      <li>
-        <button type="button" class="fit-dir" data-dir={d.id} aria-pressed="false" aria-describedby={`fd-${d.id}`}>
-          <span class="fit-dot" aria-hidden="true"></span>
-          <span class="fit-dt">{d.t}</span>
-        </button>
+      <li class="fit-b" data-glow>
+        <button type="button" class="fit-dir" data-dir={d.id} aria-pressed="false" aria-describedby={`fd-${d.id}`}>{d.t}</button>
         <p class="fit-dd" id={`fd-${d.id}`}>{d.d}</p>
         <p class="fit-chips">
           <span class="sr">Projects: </span>
@@ -24,10 +22,13 @@ const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(sl
   </ul>
   <ul class="fit-projs" aria-label="Projects">
     {used.map((p) => (
-      <li>
+      <li class="fit-b" data-glow>
         <a class="fit-proj" href={`/research/${p.slug}/`} data-proj={p.slug} data-dirs={dirsOf(p.slug).join(' ')}>
-          <span class="fit-pt">{p.title}</span>
-          <span class="fit-ps">{p.status}, {p.kind.replace(/^[A-Z][a-z]/, (c) => c.toLowerCase())}</span>
+          <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt="" loading="lazy" decoding="async">
+          <span>
+            <span class="fit-pt">{p.title}</span>
+            <span class="fit-ps">{p.status}, {p.kind.replace(/^[A-Z][a-z]/, (c) => c.toLowerCase())}</span>
+          </span>
         </a>
       </li>
     ))}
@@ -44,21 +45,25 @@ const dirsOf = (slug: string) => directions.filter((d) => d.projects.includes(sl
     while(svg.firstChild) svg.removeChild(svg.firstChild); paths=[];
     if(getComputedStyle(svg).display==='none') return;
     var R=root.getBoundingClientRect(); svg.setAttribute('width',R.width); svg.setAttribute('height',R.height);
-    var colR=root.querySelector('.fit-dirs').getBoundingClientRect().right-R.left+18;
     var ends={};
-    function node(x,y,key){ if(ends[key]) return; ends[key]=1; var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',2.6); c.dataset.key=key; svg.appendChild(c); }
+    function node(x,y,key){ if(ends[key]) return; ends[key]=1; var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',4); c.dataset.key=key; svg.appendChild(c); }
+    // each line runs from the edge of a direction box to the edge of a project box; a second, gold copy lights up on hover
     projs.forEach(function(p){
-      var pr=p.querySelector('.fit-pt').getBoundingClientRect();
+      var pr=p.parentNode.getBoundingClientRect();
       p.dataset.dirs.split(' ').forEach(function(id){
-        var d=root.querySelector('.fit-dir[data-dir="'+id+'"] .fit-dot'); if(!d) return;
-        var dr=d.getBoundingClientRect();
-        var x1=colR, y1=dr.top+dr.height/2-R.top, x2=pr.left-R.left-14, y2=pr.top+Math.min(pr.height/2,12)-R.top, mx=(x1+x2)/2;
-        node(x1,y1,'d:'+id); node(x2,y2,'p:'+p.dataset.proj);
-        var path=document.createElementNS(NS,'path');
-        path.setAttribute('d','M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2);
-        path.setAttribute('pathLength','1'); path.dataset.dir=id; path.dataset.proj=p.dataset.proj; svg.appendChild(path); paths.push(path);
+        var d=root.querySelector('.fit-dir[data-dir="'+id+'"]'); if(!d) return;
+        var dr=d.parentNode.getBoundingClientRect();
+        var x1=dr.right-R.left, y1=dr.top+dr.height/2-R.top, x2=pr.left-R.left, y2=pr.top+pr.height/2-R.top, mx=(x1+x2)/2;
+        ['','lit'].forEach(function(c){
+          var path=document.createElementNS(NS,'path');
+          path.setAttribute('d','M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2);
+          path.setAttribute('pathLength','1'); path.dataset.dir=id; path.dataset.proj=p.dataset.proj; if(c) path.setAttribute('class',c);
+          svg.appendChild(path); paths.push(path);
+        });
       });
     });
+    projs.forEach(function(p){ var r=p.parentNode.getBoundingClientRect(); node(r.left-R.left,r.top+r.height/2-R.top,'p:'+p.dataset.proj); });
+    dirs.forEach(function(d){ var r=d.parentNode.getBoundingClientRect(); node(r.right-R.left,r.top+r.height/2-R.top,'d:'+d.dataset.dir); });
     apply();
   }
   function state(dir,proj){

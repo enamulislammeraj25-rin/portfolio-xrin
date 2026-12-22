@@ -21,15 +21,17 @@ import { projects } from '../../data/projects';
     </div>
   </header>
   <main id="main">
-    <section class="sec rsec" aria-labelledby="h-dir">
-      <h2 class="m" id="h-dir">Research directions</h2>
-      <div class="body">
+    <section class="sec rsec fitsec" aria-labelledby="h-dir">
+      <div class="fitbox">
+        <header class="fit-top">
+          <h2 id="h-dir">Research directions</h2>
+          <p class="fit-hint">Point to a direction to see its projects, or to a project to see where it fits.</p>
+        </header>
         <FitMap />
-        <p class="fit-hint">Point to a research direction to see the projects behind it, or a project to see where it fits.</p>
       </div>
     </section>
     <section class="sec wide rsec" aria-labelledby="h-all">
-      <h2 class="m" id="h-all">All projects</h2>
+      <h2 class="rs-h" id="h-all">All projects</h2>
       <div class="body">
         <ProjectGrid id="all" />
       </div>

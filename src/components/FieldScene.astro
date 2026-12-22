@@ -31,10 +31,12 @@
     const nEl = fig.querySelector<HTMLElement>('.fs-n b');
     const ppEl = fig.querySelector<HTMLElement>('.fs-pp');
     const liqEl = fig.querySelector<HTMLElement>('.fs-lq');
-    const IV = (a: number) => `rgba(246,239,226,${a})`;
-    const GOLD = (a: number) => `rgba(233,184,106,${a})`;
-    const SEA = (a: number) => `rgba(127,220,198,${a})`;
-    const AMB = (a: number) => `rgba(255,184,107,${a})`;
+    // every line is lifted a step so the drawing reads clearly on the dark ground
+    const lift = (a: number) => Math.min(1, a * 1.4);
+    const IV = (a: number) => `rgba(250,245,234,${lift(a)})`;
+    const GOLD = (a: number) => `rgba(244,200,120,${lift(a)})`;
+    const SEA = (a: number) => `rgba(150,238,216,${lift(a)})`;
+    const AMB = (a: number) => `rgba(255,190,116,${lift(a)})`;
     const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
@@ -52,11 +54,11 @@
     ];
     // grain per layer: dots per 1000 px², size, colour
     const grain = [
-      { n: 1.6, r: [0.5, 1.2], c: ['rgba(201,170,120,.42)', 'rgba(246,239,226,.16)'] },
-      { n: 2.6, r: [0.4, 0.9], c: ['rgba(233,184,106,.40)', 'rgba(246,239,226,.22)'] },
-      { n: 2.2, r: [0.4, 0.85], c: ['rgba(233,184,106,.30)', 'rgba(246,239,226,.18)'] },
-      { n: 0.7, r: [0.35, 0.6], c: ['rgba(246,239,226,.16)', 'rgba(246,239,226,.08)'] },
-      { n: 1.2, r: [0.45, 1.0], c: ['rgba(246,239,226,.18)', 'rgba(233,184,106,.14)'] },
+      { n: 1.6, r: [0.6, 1.4], c: ['rgba(226,192,138,.75)', 'rgba(250,245,234,.4)'] },
+      { n: 2.6, r: [0.5, 1.1], c: ['rgba(244,200,120,.72)', 'rgba(250,245,234,.46)'] },
+      { n: 2.2, r: [0.5, 1.0], c: ['rgba(244,200,120,.6)', 'rgba(250,245,234,.4)'] },
+      { n: 0.7, r: [0.45, 0.8], c: ['rgba(250,245,234,.4)', 'rgba(250,245,234,.24)'] },
+      { n: 1.2, r: [0.55, 1.2], c: ['rgba(250,245,234,.46)', 'rgba(244,200,120,.42)'] },
     ];
 
     // geometry of the props
@@ -109,8 +111,8 @@
       for (let L = 1; L < 5; L++) {
         g.beginPath();
         for (let x = 0; x <= W; x += 6) (x ? g.lineTo(x, b[L](x)) : g.moveTo(x, b[L](x)));
-        if (L === 2) { g.setLineDash([5, 5]); g.strokeStyle = SEA(0.55); g.lineWidth = 1; }
-        else { g.setLineDash([]); g.strokeStyle = IV(0.13); g.lineWidth = 0.8; }
+        if (L === 2) { g.setLineDash([5, 5]); g.strokeStyle = SEA(0.7); g.lineWidth = 1.2; }
+        else { g.setLineDash([]); g.strokeStyle = IV(0.32); g.lineWidth = 0.9; }
         g.stroke();
       }
       g.setLineDash([]);
@@ -141,7 +143,7 @@
       if (pp > 0) {
         const cx = BLD.x + BLD.w * 0.8, cy = (b[2](cx) + b[3](cx)) / 2;
         const rg = ctx.createRadialGradient(cx, cy, 4, cx, cy, 150);
-        rg.addColorStop(0, AMB(0.55 * pp)); rg.addColorStop(0.5, AMB(0.18 * pp)); rg.addColorStop(1, AMB(0));
+        rg.addColorStop(0, AMB(0.34 * pp)); rg.addColorStop(0.5, AMB(0.15 * pp)); rg.addColorStop(1, AMB(0));
         ctx.save();
         ctx.beginPath(); ctx.moveTo(0, b[2](0)); for (let x = 0; x <= W; x += 10) ctx.lineTo(x, b[2](x));
         for (let x = W; x >= 0; x -= 10) ctx.lineTo(x, b[3](x)); ctx.closePath(); ctx.clip();
@@ -173,7 +175,7 @@
       for (let k = 0; k < 3; k++) {
         const r = (t - t0 - k * 0.22) * 180;
         if (r <= 0 || r > 430) continue;
-        const a = 0.75 * (1 - r / 430);
+        const a = 1.1 * (1 - r / 430);
         ctx.strokeStyle = GOLD(a); ctx.lineWidth = k === 0 ? 1.3 : 0.8;
         ctx.beginPath(); ctx.ellipse(SRC, GY, r, r * 0.72, 0, 0, Math.PI); ctx.stroke();
       }
@@ -272,9 +274,9 @@
         ctx.fillStyle = 'rgba(3,12,13,.85)'; ctx.fillRect(L + off, y, bw, fh);
         for (let w = 0; w < 4; w++) {
           const wx = L + off + 10 + w * 31.5;
-          ctx.fillStyle = (f + w) % 3 === 0 ? GOLD(0.32) : IV(0.06);
+          ctx.fillStyle = (f + w) % 3 === 0 ? GOLD(0.5) : IV(0.08);
           ctx.fillRect(wx, y + 9, 22, 14);
-          ctx.strokeStyle = IV(0.25); ctx.lineWidth = 0.6; ctx.strokeRect(wx, y + 9, 22, 14);
+          ctx.strokeStyle = IV(0.42); ctx.lineWidth = 0.7; ctx.strokeRect(wx, y + 9, 22, 14);
         }
         ctx.strokeStyle = IV(0.75); ctx.lineWidth = 1;
         const offB = sway * f * 0.9;
@@ -294,7 +296,7 @@
       ppEl && (ppEl.style.opacity = String(clamp((pp - 0.1) * 1.4)));
       // ---- 4. Vs profile panel (glass) ----
       const p = ease(seg(t, 2.2, 4.6)) * (1 - seg(t, 11.2, 11.9));
-      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.lineWidth = 1;
       ctx.beginPath(); (ctx as any).roundRect ? (ctx as any).roundRect(PAN.x, PAN.y, PAN.w, PAN.h, 10) : ctx.rect(PAN.x, PAN.y, PAN.w, PAN.h); ctx.fill(); ctx.stroke();
       const gx = PAN.x + 14, gy = PAN.y + 30, gw = PAN.w - 26, gh = PAN.h - 40;
       ctx.strokeStyle = IV(0.3); ctx.lineWidth = 0.8; line(gx, gy, gx + gw, gy); line(gx, gy, gx, gy + gh);
@@ -337,14 +339,15 @@
 <style>
   .fs{margin:0}
   .fs-cv{display:block;width:100%;height:auto;aspect-ratio:820/330;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 94%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);
-    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 94%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
-  .fs-l span{position:absolute;white-space:nowrap;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:rgba(246,239,226,.8);text-shadow:0 0 8px rgba(3,12,13,.9)}
-  .fs-l .fs-n{font-family:"JetBrains Mono",ui-monospace,monospace;color:#e9b86a}
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 96%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 96%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
+  .fs-l span{position:absolute;white-space:nowrap;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#f6efe2;text-shadow:0 0 8px rgba(3,12,13,.9)}
+  .fs-l .fs-n{font-family:"JetBrains Mono",ui-monospace,monospace;color:#f4cf8a}
   .fs-l .fs-n b{font-weight:500}
-  .fs-l .fs-ws{color:#7fdcc6}
-  .fs-l .fs-ls{color:#ffb86b}
-  .fs-l .fs-dim{color:rgba(246,239,226,.62)}
-  .fs-l .fs-pp{color:#ffb86b;opacity:0;transition:opacity .3s}
+  .fs-l .fs-ws{color:#96eed8}
+  .fs-l .fs-ls{color:#ffc684}
+  .fs-l .fs-ws,.fs-l .fs-ls,.fs-l .fs-dim{margin:-3px 0 0 -6px;padding:3px 6px;border-radius:4px;background:rgba(3,12,13,.88)}
+  .fs-l .fs-dim{color:rgba(246,239,226,.86)}
+  .fs-l .fs-pp{color:#fff3df;opacity:0;transition:opacity .3s}
   @media (max-width:700px){.fs-l{display:none}}
 </style>
