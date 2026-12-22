@@ -1,0 +1,107 @@
+---
+import Portfolio from '../../layouts/Portfolio.astro';
+import GrainStage from '../../components/GrainStage.astro';
+import { kinds } from '../../data/portfolio';
+---
+<Portfolio>
+  <GrainStage />
+  <main id="works">
+    {kinds.map((k) => {
+      const shown = k.works.filter((w) => w.shots), rest = k.works.filter((w) => !w.shots);
+      return (
+        <section class="kd" id={k.id} aria-labelledby={`h-${k.id}`}>
+          <header class="kd-h">
+            <h2 id={`h-${k.id}`}>{k.label}</h2>
+            {k.intro && <p>{k.intro}</p>}
+          </header>
+          {shown.map((w) => (
+            <article class="wk" id={w.id}>
+              <div class="wk-t">
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+                <dl>
+                  {w.where && <><dt>Where</dt><dd>{w.where}</dd></>}
+                  {w.when && <><dt>When</dt><dd>{w.when}</dd></>}
+                  {w.tools && <><dt>With</dt><dd>{w.tools}</dd></>}
+                </dl>
+                {w.links?.map((l) => <a class="wk-l" href={l.href}>{l.label}</a>)}
+              </div>
+              <div class:list={['vw', { one: w.shots!.length === 1 }]} data-viewer>
+                <figure>
+                  <div class="vw-f" data-loupe style={`--ar:${w.shots![0].w / w.shots![0].h}`}>
+                    <img src={w.shots![0].src} width={w.shots![0].w} height={w.shots![0].h} alt={w.shots![0].alt} loading="lazy" decoding="async">
+                    <span class="vw-g" aria-hidden="true"></span>
+                  </div>
+                  <figcaption><span aria-live="polite">{w.shots![0].caption}</span> <a href={w.shots![0].pdf} hidden={!w.shots![0].pdf}>Open the PDF</a></figcaption>
+                </figure>
+                {w.shots!.length > 1 && (
+                  <ul class="vw-s" role="list">
+                    {w.shots!.map((s, i) => (
+                      <li><a href={s.pdf ?? s.src} data-src={s.src} data-w={s.w} data-h={s.h} data-alt={s.alt} data-cap={s.caption} data-pdf={s.pdf} aria-current={i === 0 ? 'true' : undefined} aria-label={s.caption}><img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" decoding="async"></a></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))}
+          {rest.length > 0 && (
+            <ul class="ld" role="list">
+              {rest.map((w) => (
+                <li id={w.id}>
+                  <h3>{w.links ? <a href={w.links[0].href}>{w.title}</a> : w.title}</h3>
+                  <p>{w.text}</p>
+                  <p class="ld-m">{[w.tools, w.where].filter(Boolean).join(', ')}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+  </main>
+</Portfolio>
+
+<script>
+  // figure viewer: a thumbnail swaps the large picture; without JavaScript it opens the file
+  document.querySelectorAll<HTMLElement>('[data-viewer]').forEach((v) => {
+    const img = v.querySelector<HTMLImageElement>('.vw-f img')!, cap = v.querySelector('figcaption span')!, pdf = v.querySelector<HTMLAnchorElement>('figcaption a')!;
+    v.querySelectorAll<HTMLAnchorElement>('.vw-s a').forEach((a, _, all) => {
+      a.setAttribute('role', 'button');
+      const pick = (e: Event) => {
+        const m = e as MouseEvent; if (m.ctrlKey || m.metaKey || m.shiftKey) return;
+        e.preventDefault();
+        const d = a.dataset;
+        img.src = d.src!; img.width = +d.w!; img.height = +d.h!; img.alt = d.alt!; cap.textContent = d.cap ?? '';
+        pdf.hidden = !d.pdf; if (d.pdf) pdf.href = d.pdf;
+        all.forEach((o) => (o === a ? o.setAttribute('aria-current', 'true') : o.removeAttribute('aria-current')));
+      };
+      a.addEventListener('click', pick);
+      a.addEventListener('keydown', (e) => { if (e.key === ' ') pick(e); });
+    });
+  });
+  // loupe: a hand lens over the large picture
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-loupe]').forEach((f) => {
+      const img = f.querySelector('img')!, g = f.querySelector<HTMLElement>('.vw-g')!, Z = 2.2;
+      f.addEventListener('pointermove', (e) => {
+        const r = img.getBoundingClientRect(), b = f.getBoundingClientRect();
+        // the picture is contained in its box, so find its real edges first
+        const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+        const x = e.clientX - r.left, y = e.clientY - r.top, on = x >= 0 && y >= 0 && x <= w && y <= h;
+        f.classList.toggle('zoom', on); if (!on) return;
+        const R = g.offsetWidth / 2;
+        g.style.transform = `translate(${e.clientX - b.left - R}px,${e.clientY - b.top - R}px)`;
+        g.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+        g.style.backgroundSize = `${w * Z}px ${h * Z}px`;
+        g.style.backgroundPosition = `${R - x * Z}px ${R - y * Z}px`;
+      }, { passive: true });
+      f.addEventListener('pointerleave', () => f.classList.remove('zoom'));
+    });
+  }
+  // header shows which kind of work is on screen
+  const tabs = new Map([...document.querySelectorAll<HTMLAnchorElement>('.ph nav a')].map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { const a = tabs.get(e.target.id)!; e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('.kd').forEach((s) => io.observe(s));
+  const bar = document.querySelector('.ph')!;
+  const f = () => bar.classList.toggle('stuck', scrollY > innerHeight * 0.5); f(); addEventListener('scroll', f, { passive: true });
+</script>
