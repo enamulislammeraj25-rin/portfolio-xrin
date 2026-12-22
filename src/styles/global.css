@@ -1496,5 +1496,5 @@ html:not(.js) .fit-hint{display:none}
 @media (max-width:860px){.jump{right:14px;bottom:16px;width:48px;height:48px}.foot{padding-right:76px}}
 @media print{.jump{display:none}}
 /* a soft dark pool keeps contour lines from running through the group headings */
-.pl-h{position:relative;width:fit-content}
+.pl-h{position:relative;isolation:isolate;width:fit-content}
 .pl-h::before{content:"";position:absolute;z-index:-1;inset:-14px -34px;pointer-events:none;background:radial-gradient(closest-side,rgba(var(--bg-rgb),.96) 55%,rgba(var(--bg-rgb),0))}
