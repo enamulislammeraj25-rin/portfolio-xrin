@@ -13,7 +13,7 @@ import { person, links, education, publications, directions, schooling } from '.
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
-// Every level of education, from the M.Sc. down to the PSC, in the same open rows as Publications (.pl-*), two columns wide.
+// Every level of education, from the M.Sc. down to the PSC, in the same cards as Publications (.pl-*).
 const eduAll = [
   ...education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, recog: undefined as string | undefined, thesis: e.thesis, href: e.href, supervisor: e.supervisor, note: e.note })),
   ...schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: undefined as string | undefined, recog: x.note, thesis: undefined as string | undefined, href: undefined as string | undefined, supervisor: undefined as string | undefined, note: undefined as string | undefined })),
@@ -82,7 +82,7 @@ const jsonld = {
 
     <section class="sec wide sc-home" id="research" aria-labelledby="home-h">
       <div class="body">
-        <ProjectGrid id="home" intro scene={false} />
+        <ProjectGrid id="home" intro />
       </div>
     </section>
 
@@ -101,14 +101,14 @@ const jsonld = {
           {eduGroups.map((g, gi) => (
             <section class="pl-g" aria-labelledby={`edu-${gi}`}>
               <h3 class="pl-h" id={`edu-${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></h3>
-              <ol class="pl-l pl-2" role="list">
+              <ol class="pl-l" role="list">
                 {g.items.map((e) => (
                   <li class="pl-i" data-glow>
                     <p class="pl-s m">{e.period}</p>
                     <h4 class="pl-n">{e.title}</h4>
-                    <p class="pl-t">{e.school}</p>
-                    {(e.result || e.recog) && <p class="pl-t">{[e.result, e.recog].filter(Boolean).join(', ')}</p>}
-                    {e.thesis && <p class="pl-t">Thesis: <i>{e.thesis}</i>. Supervisor: {e.supervisor}.</p>}
+                    <p class="pl-t">{[e.school, e.result, e.recog].filter(Boolean).join('. ')}</p>
+                    {e.thesis && <p class="pl-t">Thesis: <i>{e.thesis}</i></p>}
+                    {e.supervisor && <p class="pl-t">Supervisor: {e.supervisor}</p>}
                     {e.note && <p class="pl-t">{e.note}</p>}
                     {e.href && <p class="pl-a m"><a href={e.href}>Project →<span class="sr"> page for the {e.title} thesis</span></a></p>}
                   </li>

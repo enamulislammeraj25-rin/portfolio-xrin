@@ -3,9 +3,8 @@ import '@fontsource/cormorant-garamond/500.css';
 import '@fontsource/cormorant-garamond/500-italic.css';
 import '@fontsource/cormorant-garamond/600.css';
 import { projects, cats } from '../data/projects';
-import FieldScene from './FieldScene.astro';
-interface Props { id: string; intro?: boolean; scene?: boolean }
-const { id, intro = false, scene = true } = Astro.props;
+interface Props { id: string; intro?: boolean }
+const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
 const count = (c: string) => projects.filter((p) => p.cat === c).length;
 const labels: Record<string, string> = { field: 'Field Survey', lab: 'Laboratory', numerical: 'Numerical & Data', review: 'Review' };
@@ -22,13 +21,13 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
 ---
 <div class="sc-wrap">
   {intro && (
-    <header class:list={['sc-intro', { 'sc-glass': !scene }]}>
-      <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> Research Projects</h2>
-      <div class="sc-side">
+    <header class="sc-top">
+      <div>
+        <p class="m sc-lab">Research</p>
+        <h2 class="sc-h" id={`${id}-h`}><span>Selected</span> Research Projects</h2>
         <p class="sc-lede">Geotechnical research across field investigation, laboratory testing, numerical modelling and a systematic review.</p>
-        <a class="sc-out" href="/research/">Explore all projects <i aria-hidden="true">→</i></a>
       </div>
-      {scene && <FieldScene />}
+      <a class="sc-all-go m" href="/research/">Explore all projects <i aria-hidden="true">→</i></a>
     </header>
   )}
   <div class="sc-bar">
