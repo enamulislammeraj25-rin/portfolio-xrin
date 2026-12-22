@@ -1345,29 +1345,10 @@ body{background:var(--bg)}
 @media (max-width:960px){.ph-grid,.pd{grid-template-columns:minmax(0,1fr)}.pd-rail{position:static;order:-1}.ph-grid{gap:24px}}
 @media (max-width:860px){.ph-in{padding:84px 0 22px}.ph-in,.pd,.pnav{margin:0 16px}.pnav{grid-template-columns:minmax(0,1fr)}.pnav .nx{text-align:left}.pd .figs{grid-template-columns:minmax(0,1fr)}}
 
-/* education: six entries, one open design, hairlines only */
-.ed{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.ed-i{position:relative;padding:18px 18px 22px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;transition:background .3s ease,transform .3s ease}
-.ed-i::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
-.ed-i:hover,.ed-i:focus-within{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));transform:translateY(-2px)}
-.ed-i:hover::before,.ed-i:focus-within::before{transform:scaleX(1)}
-.ed-p{margin:0;color:var(--sea);font-size:12px}
-.ed-i h3{margin:8px 0 4px;font:500 23px/1.2 var(--disp);color:#f6efe2;transition:color .2s ease}
-.ed-i:hover h3,.ed-i:focus-within h3{color:var(--gold)}
-.ed-s{margin:0;color:var(--soft);font-size:15px}
-.ed-r{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;font-size:14.5px;color:var(--ink)}
-.ed-a{color:var(--gold)}
-.ed-n{margin:8px 0 0;color:var(--soft);font-size:14px;line-height:1.5;max-width:46em}
-.ed-n .m{color:var(--label);font-size:11px;margin-right:4px}
-.ed-n a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(242,241,236,.3);text-underline-offset:4px}
-.ed-n a:hover,.ed-n a:focus-visible{color:var(--gold);text-decoration-color:var(--gold)}
-.ed-c{color:var(--mute)}
-@media (max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.ed-i{padding:16px 4px 18px}}
-@media (prefers-reduced-motion:reduce){.ed-i,.rt-l a{transition:none}.ed-i:hover,.ed-i:focus-within,.rt-l a:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.rt-l a{transition:none}.rt-l a:hover{transform:none}}
 @media (min-width:861px){.sc-wrap{padding:0}}
 /* a soft dark pool behind the animation so the header contours fade out around it */
 .rh .sc-hero.fs::before{content:"";position:absolute;z-index:-1;inset:-36px -30px;pointer-events:none;background:radial-gradient(closest-side,rgba(var(--bg-rgb),.94) 0%,rgba(var(--bg-rgb),.82) 62%,rgba(var(--bg-rgb),0) 100%)}
-.ed-i h3{text-transform:none;letter-spacing:0}
 /* education sits on a faint field of the landing contours, like the research entry */
 #education{position:relative;isolation:isolate}
 #education::after{content:"";position:absolute;z-index:-1;inset:0 calc(var(--gut) * -1);pointer-events:none;
@@ -1438,21 +1419,6 @@ body{background:var(--bg)}
 #publications .pl-i{background:rgba(var(--bg-rgb),.4)}
 @media (max-width:860px){.pubh .rh-in{grid-template-columns:minmax(0,1fr)}.pubm{margin:0 16px}}
 
-/* education hover: a lens onto the gold contour map follows the pointer; the line under the title draws in */
-.ed-i{transform:none!important;background:none!important;isolation:isolate;overflow:hidden}
-.ed-i::before{top:auto;bottom:-1px;left:18px;right:auto;width:0;height:1px;transform:none;background:var(--gold);transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.ed-i::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;transition:opacity .45s ease;
-  background:url(/img/bg/contours-gold.svg) 50% 50%/1700px auto fixed;
-  -webkit-mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);
-  mask-image:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.55) 45%,transparent 100%)}
-.ed-i:hover::after,.ed-i:focus-within::after{opacity:1}
-.ed-i:hover::before,.ed-i:focus-within::before{width:calc(100% - 36px)}
-.ed-i h3{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:color .3s ease,background-size .5s cubic-bezier(.2,.7,.2,1);display:inline}
-.ed-i:hover h3,.ed-i:focus-within h3{background-size:100% 1px}
-.ed-i h3+.ed-s{margin-top:6px}
-.ed-i:hover .ed-p,.ed-i:focus-within .ed-p{color:var(--gold)}
-.ed-p{transition:color .3s ease}
-.ed-i h3{display:block;background:none!important}
 .sc-home .sc-wrap{margin:0}
 .sc-home::after{opacity:.85}
 #education::after{opacity:.28}
@@ -1461,6 +1427,12 @@ body{background:var(--bg)}
   background:url(/img/bg/contours-gold.svg) 30% 20%/max(1700px,118%) auto no-repeat;opacity:.3;transform:scaleY(-1);
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .pl-a .cite-d summary{font:400 11.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.ed-i::before{bottom:0}
-.ed-i::after{background:url(/img/bg/contours-gold.svg) 50% 50%/1500px auto no-repeat}
-.ed-i::after{background:url(/img/bg/contours-gold.svg) 50% 50%/1500px auto no-repeat,radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(233,184,106,.09),rgba(233,184,106,0) 75%);filter:brightness(1.7) saturate(1.15)}
+
+/* education: the same rows and hover as Publications, two columns wide */
+.pl-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.pl-2>.pl-i:nth-child(2){border-top:1px solid var(--line)}
+#education .pl-i{background:rgba(var(--bg-rgb),.4)}
+.pl-n{margin:0 0 4px;color:var(--ink);font:500 18px/1.4 var(--sans);letter-spacing:0;text-transform:none;transition:color .3s ease}
+.pl-i:hover .pl-n,.pl-i:focus-within .pl-n{color:var(--gold)}
+.pl-t+.pl-t{margin-top:6px}
+@media (max-width:860px){.pl-2{grid-template-columns:minmax(0,1fr)}.pl-2>.pl-i:nth-child(2){border-top:0}}

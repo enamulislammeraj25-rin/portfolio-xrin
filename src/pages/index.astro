@@ -13,7 +13,7 @@ import { person, links, education, publications, directions, schooling } from '.
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
-// One list for every level of education, from the M.Sc. down to the PSC, rendered with one design.
+// Every level of education, from the M.Sc. down to the PSC, in the same open rows as Publications (.pl-*), two columns wide.
 const eduAll = [
   ...education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, recog: undefined as string | undefined, thesis: e.thesis, href: e.href, supervisor: e.supervisor, note: e.note })),
   ...schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: undefined as string | undefined, recog: x.note, thesis: undefined as string | undefined, href: undefined as string | undefined, supervisor: undefined as string | undefined, note: undefined as string | undefined })),
@@ -24,6 +24,10 @@ const coverFor = (links: { href: string }[] = []) => {
   const slug = h?.split('/').filter(Boolean)[1];
   return projects.find((p) => p.slug === slug)?.cover;
 };
+const eduGroups = [
+  { group: 'University', items: eduAll.slice(0, education.length) },
+  { group: 'School', items: eduAll.slice(education.length) },
+];
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -93,18 +97,26 @@ const jsonld = {
     <section class="sec" id="education" aria-labelledby="h-edu">
       <h2 class="m" id="h-edu">Education</h2>
       <div class="body">
-        <ol class="ed" role="list">
-          {eduAll.map((e) => (
-            <li class="ed-i" data-glow>
-              <p class="ed-p m">{e.period}</p>
-              <h3>{e.title}</h3>
-              <p class="ed-s">{e.school}</p>
-              {(e.result || e.recog) && <p class="ed-r">{e.result && <span>{e.result}</span>}{e.recog && <span class="ed-a">{e.recog}</span>}</p>}
-              {e.thesis && <p class="ed-n"><span class="m">Thesis</span> <a href={e.href}>{e.thesis}</a>. Supervisor: {e.supervisor}.</p>}
-              {e.note && <p class="ed-n ed-c">{e.note}</p>}
-            </li>
+        <div class="pl">
+          {eduGroups.map((g, gi) => (
+            <section class="pl-g" aria-labelledby={`edu-${gi}`}>
+              <h3 class="pl-h" id={`edu-${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></h3>
+              <ol class="pl-l pl-2" role="list">
+                {g.items.map((e) => (
+                  <li class="pl-i" data-glow>
+                    <p class="pl-s m">{e.period}</p>
+                    <h4 class="pl-n">{e.title}</h4>
+                    <p class="pl-t">{e.school}</p>
+                    {(e.result || e.recog) && <p class="pl-t">{[e.result, e.recog].filter(Boolean).join(', ')}</p>}
+                    {e.thesis && <p class="pl-t">Thesis: <i>{e.thesis}</i>. Supervisor: {e.supervisor}.</p>}
+                    {e.note && <p class="pl-t">{e.note}</p>}
+                    {e.href && <p class="pl-a m"><a href={e.href}>Project →<span class="sr"> page for the {e.title} thesis</span></a></p>}
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
 
