@@ -26,7 +26,7 @@ export type Project = {
   slug: string;
   cat: 'field' | 'lab' | 'numerical' | 'review';
   cover: Cover;
-  // Drawn background behind the whole card and the page header: /img/bg/<name>.webp and <name>-sm.webp
+  // Drawn background behind the whole project page: /img/bg/<name>.webp and <name>-sm.webp
   backdrop?: string;
   title: string;
   kind: string;

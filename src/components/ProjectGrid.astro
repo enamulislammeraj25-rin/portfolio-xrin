@@ -54,10 +54,10 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
       const feat = i === 0;
       const st = slugStatus(p.status);
       return (
-        <li id={`p-${p.slug}`} class:list={['sc', { feat, art: p.cover.src.includes('/research/') && !feat, net: !!p.backdrop }]} data-cat={p.cat}>
+        <li id={`p-${p.slug}`} class:list={['sc', { feat, art: p.cover.src.includes('/research/') && !feat }]} data-cat={p.cat}>
           <a href={`/research/${p.slug}/`}>
             <span class="sc-vis">
-              {p.backdrop ? <img src={`/img/bg/${p.backdrop}-sm.webp`} width="1000" height="562" alt="" loading="lazy" decoding="async"> : <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>}
+              <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>
               {p.cover.src.includes('-render') && <span class="sc-ill" aria-hidden="true">3D render</span>}
               {feat && (
                 <>
