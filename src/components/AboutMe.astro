@@ -2,8 +2,9 @@
 // About Me (round 16): the user's amber-contour rock image as the section background (graded to the
 // site charcoal, edges faded so there is no seam), a warm sand-grain portrait on the calm left side,
 // and the text in one dark panel on the right so it never mixes with the background.
-// Only the opening line types; the rest fades in. It types once per visit.
-import '@fontsource-variable/newsreader/opsz.css';
+// The whole text types, from the first line to the research interests. It types once per visit.
+// The full text is always in the page: the untyped part is only transparent, so nothing moves while
+// it types and screen readers get plain sentences.
 import { interests, aboutMe, person } from '../data/site';
 import outline from '../data/about-outline.json';
 ---
@@ -20,13 +21,13 @@ import outline from '../data/about-outline.json';
   <div class="am-panel glass">
     <h2 class="m" id="h-about">About</h2>
     <div class="am-copy">
-      <p class="am-lead" data-type>{aboutMe.lead}</p>
+      <p class="am-lead">{aboutMe.lead}</p>
       <div class="am-body">
         {aboutMe.body.map((t) => <p>{t}</p>)}
       </div>
-      <p class="am-int"><span class="m">Research interests</span>{interests.join('; ')}; ground improvement; life cycle assessment of geotechnical works.</p>
+      <p class="am-int"><span class="m">Research interests</span>{interests.join('; ')}; Ground improvement; Life cycle assessment of geotechnical works.</p>
     </div>
-    <div class="am-cta">
+    <div class="am-cta m">
       <a class="btn" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
       <a class="btn ghost" href="#contact">Contact</a>
     </div>
@@ -62,42 +63,57 @@ import outline from '../data/about-outline.json';
 })();
 (function(){
   var sec=document.querySelector('.am'); if(!sec) return;
-  var lead=sec.querySelector('[data-type]'), copy=sec.querySelector('.am-copy');
+  var copy=sec.querySelector('.am-copy');
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false;
   try{ seen=sessionStorage.getItem('am-typed')==='1'; }catch(e){}
   if(still || seen || !('IntersectionObserver' in window)){ sec.classList.add('done','in'); return; }
-  // screen readers keep the plain sentence; the visual copy is split into characters
-  var sr=document.createElement('span'); sr.className='sr'; sr.textContent=lead.textContent;
-  var t=lead.textContent; lead.textContent=''; lead.appendChild(sr);
-  var vis=document.createElement('span'); vis.setAttribute('aria-hidden','true'); lead.appendChild(vis);
-  var chars=[], word=null;
-  for(var i=0;i<t.length;i++){
-    var c=t[i];
-    if(c===' '){ word=null; vis.appendChild(document.createTextNode(' ')); continue; }
-    if(!word){ word=document.createElement('span'); word.className='w'; vis.appendChild(word); }
-    var s=document.createElement('span'); s.textContent=c; word.appendChild(s); chars.push(s);
-  }
+  // every piece of text becomes a typed part and a transparent rest; the border between them moves
+  var parts=[], walk=document.createTreeWalker(copy,NodeFilter.SHOW_TEXT), n, list=[];
+  while((n=walk.nextNode())) if(n.data.trim()) list.push(n);
+  list.forEach(function(node){
+    var on=document.createTextNode(''), rest=document.createElement('span'), t=node.data;
+    rest.className='rest'; rest.textContent=t;
+    node.parentNode.insertBefore(on,node); node.parentNode.replaceChild(rest,node);
+    parts.push({on:on,rest:rest,t:t,k:0,lead:!!rest.closest('.am-lead')});
+  });
   var caret=document.createElement('i'); caret.className='caret'; caret.setAttribute('aria-hidden','true'); copy.appendChild(caret);
   sec.classList.add('typing');
-  var k=0, timer=null, started=false;
-  function place(el){ var r=el.getBoundingClientRect(), b=copy.getBoundingClientRect(); caret.style.transform='translate('+(r.right-b.left+2)+'px,'+(r.top-b.top)+'px)'; caret.style.height=r.height+'px'; }
+  var p=0, raf=0, last=0, credit=0, hold=0, started=false, range=document.createRange();
+  function place(part){
+    var end=part.k; while(end>0 && /[\s\u00ad]/.test(part.t[end-1])) end--;
+    if(!end) return;
+    range.setStart(part.on,end-1); range.setEnd(part.on,end);
+    var r=range.getBoundingClientRect(), b=copy.getBoundingClientRect(); if(!r.height) return;
+    caret.style.transform='translate('+(r.right-b.left+2)+'px,'+(r.top-b.top)+'px)'; caret.style.height=r.height+'px';
+  }
+  function show(part,k){ part.k=k; part.on.data=part.t.slice(0,k); part.rest.textContent=part.t.slice(k); }
   function finish(){
-    clearTimeout(timer); for(;k<chars.length;k++) chars[k].className='on'; place(chars[chars.length-1]);
+    if(sec.classList.contains('done')) return;
+    cancelAnimationFrame(raf);
+    parts.forEach(function(q){ show(q,q.t.length); q.rest.remove(); });
+    place(parts[parts.length-1]);
     sec.classList.add('done'); sec.classList.remove('typing');
     try{ sessionStorage.setItem('am-typed','1'); }catch(e){}
     setTimeout(function(){ caret.classList.add('off'); },2200);
   }
-  function tick(){
-    if(k>=chars.length){ finish(); return; }
-    var s=chars[k++]; s.className='on'; place(s);
-    var c=s.textContent, d=14+Math.random()*16;
-    if(c==='.') d=320; else if(c===',') d=120;
-    timer=setTimeout(tick,d);
+  function tick(now){
+    var dt=Math.min(60,now-last); last=now;
+    if(hold>0){ hold-=dt; raf=requestAnimationFrame(tick); return; }
+    var q=parts[p], k=q.k;
+    credit+=dt*(q.lead?0.05:0.12);                     // letters per millisecond
+    while(credit>=1 && k<q.t.length){
+      var c=q.t[k++]; if(c==='\u00ad') continue;       // soft hyphens are not letters
+      credit--;
+      if(c==='.' && (k===q.t.length||q.t[k]===' ')){ hold=q.lead?300:140; credit=0; break; }
+    }
+    show(q,k); place(q);
+    if(k>=q.t.length){ p++; credit=0; if(p>=parts.length){ finish(); return; } hold=Math.max(hold,160); }
+    raf=requestAnimationFrame(tick);
   }
-  function start(){ if(started) return; started=true; sec.classList.add('in'); timer=setTimeout(tick,450); }
+  function start(){ if(started) return; started=true; sec.classList.add('in'); hold=450; last=performance.now(); raf=requestAnimationFrame(tick); }
   new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ sec.classList.add('in'); o.disconnect(); } }); },{threshold:.15}).observe(sec.querySelector('.am-fig'));
-  new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ start(); o.disconnect(); } }); },{rootMargin:'0px 0px -20% 0px'}).observe(lead);
-  sec.addEventListener('click',function(e){ if(started && !sec.classList.contains('done') && !e.target.closest('a')) finish(); });
-  document.addEventListener('keydown',function(){ if(started && !sec.classList.contains('done')) finish(); });
+  new IntersectionObserver(function(es,o){ es.forEach(function(e){ if(e.isIntersecting){ start(); o.disconnect(); } }); },{rootMargin:'0px 0px -20% 0px'}).observe(sec.querySelector('.am-lead'));
+  sec.addEventListener('click',function(e){ if(started && !e.target.closest('a')) finish(); });
+  document.addEventListener('keydown',function(){ if(started) finish(); });
 })();
 </script>

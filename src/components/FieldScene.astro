@@ -11,7 +11,7 @@
     <span style="left:24.6%;top:4.6%">Vs profile</span>
     <span style="left:14%;top:35%">Seismic survey</span>
     <span style="left:60.8%;top:76%">SPT borehole</span>
-    <span class="fs-n" style="left:60.8%;top:82.5%">N = <b>12</b></span>
+    <span class="fs-n" style="left:60.8%;top:82.5%">N = <b>34</b></span>
     <span class="fs-ws" style="left:11.5%;top:45.5%">Water table</span>
     <span class="fs-ls" style="left:11.5%;top:55%">Loose saturated sand</span>
     <span class="fs-dim" style="left:11.5%;top:73%">Soft clay</span>
@@ -238,7 +238,8 @@
       ctx.strokeStyle = IV(0.8); ctx.lineWidth = 1.4; line(TRI, anvil, TRI, GY + 140 + drive);
       ctx.fillStyle = GOLD(0.9); ctx.beginPath(); ctx.moveTo(TRI - 3, GY + 140 + drive); ctx.lineTo(TRI + 3, GY + 140 + drive); ctx.lineTo(TRI, GY + 150 + drive); ctx.closePath(); ctx.fill();
       ctx.lineWidth = 1;
-      if (nEl && nEl.textContent !== String(9 + blow)) nEl.textContent = String(9 + blow);
+      // the sampler tip sits in the dense sand, so N stays in the 30 to 50 band for dense sand
+      if (nEl && nEl.textContent !== String(31 + blow)) nEl.textContent = String(31 + blow);
 
       // ---- 3. building on the loose sand ----
       const bw = BLD.w, fh = BLD.fh;
@@ -341,8 +342,8 @@
   .fs-cv{display:block;width:100%;height:auto;aspect-ratio:820/330;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 96%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);
     -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 96%,transparent 100%),linear-gradient(180deg,#000 70%,transparent 100%);mask-composite:intersect}
-  .fs-l span{position:absolute;white-space:nowrap;font:500 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;color:#f6efe2;text-shadow:0 0 8px rgba(3,12,13,.9)}
-  .fs-l .fs-n{font-family:"JetBrains Mono",ui-monospace,monospace;color:#f4cf8a}
+  .fs-l span{position:absolute;white-space:nowrap;font:500 var(--t-xs)/1 var(--sans);letter-spacing:.01em;color:#f6efe2;text-shadow:0 0 8px rgba(3,12,13,.9)}
+  .fs-l .fs-n{color:#f4cf8a}
   .fs-l .fs-n b{font-weight:500}
   .fs-l .fs-ws{color:#96eed8}
   .fs-l .fs-ls{color:#ffc684}

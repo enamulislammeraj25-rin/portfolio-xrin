@@ -1,0 +1,62 @@
+---
+// Two figures for the pile project, drawn from the ICACE 2024 paper's own readings.
+import { load, curves, loss } from '../data/pile-tests';
+const W = 390, H = 320, L = 28, R = 92, T = 22, B = 46, XM = 12.5, YM = 90;
+const px = (x: number) => L + (x / XM) * (W - L - R);
+const py = (y: number) => H - B - (y / YM) * (H - T - B);
+// value at the 12.5 mm limit, on the straight line between two readings
+const lim = (xs: number[]) => {
+  const i = xs.findIndex((x) => x >= XM);
+  return load[i - 1] + ((load[i] - load[i - 1]) * (XM - xs[i - 1])) / (xs[i] - xs[i - 1]);
+};
+const lines = curves.map((c) => {
+  const pts = c.x.map((x, i) => [x, load[i]]).filter(([x]) => x < XM);
+  const end = lim(c.x);
+  return { ...c, pts, end, d: 'M' + [...pts, [XM, end]].map(([x, y]) => `${px(x).toFixed(1)} ${py(y).toFixed(1)}`).join('L') };
+});
+// end labels, pushed apart so they never touch
+const short: Record<string, string> = { level: 'Level', '6-against': '1V:6H against', '6-along': '1V:6H along', '3-against': '1V:3H against', '3-along': '1V:3H along' };
+let last = -99;
+const ends = [...lines].sort((a, b) => b.end - a.end).map((l) => { const y = Math.max(py(l.end) + 4, last + 15); last = y; return { ...l, ly: y }; });
+const BH = 320, bx0 = 112, bw = 390 - bx0 - 34, rowH = 50;
+---
+<div class="pcs">
+  <figure class="pcf">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Load and displacement curves for five tests. At 12.5 mm of movement the pile on level ground carries the most load and the pile on the steeper 1V:3H slope, pulled along the slope, carries the least.">
+      {[0, 20, 40, 60, 80].map((v) => <><line class="gr" x1={L} x2={W - R} y1={py(v)} y2={py(v)} /><text class="ax" x={L - 8} y={py(v) + 4} text-anchor="end">{v}</text></>)}
+      {[0, 2.5, 5, 7.5, 10, 12.5].map((v) => <text class="ax" x={px(v)} y={H - B + 20} text-anchor="middle">{v}</text>)}
+      <text class="ax" x={(L + W - R) / 2} y={H - 6} text-anchor="middle">Pile movement at ground level (mm)</text>
+      <text class="ax" x="0" y={T - 10}>Lateral load (kg)</text>
+      {lines.map((l) => <path class="ln" data-s={l.slope} data-d={l.dir} d={l.d} />)}
+      {lines.map((l) => l.pts.slice(1).map(([x, y]) => <g class="pt" data-s={l.slope}><circle cx={px(x)} cy={py(y)} r="3" /><circle class="hit" cx={px(x)} cy={py(y)} r="10"><title>{`${l.label}: ${y} kg at ${x} mm`}</title></circle></g>))}
+      {ends.map((l) => <text class="en" x={W - R + 8} y={l.ly}>{short[l.id]}</text>)}
+    </svg>
+    <figcaption>Load against movement for the shorter pile (L/D = 23). Solid lines are pulls along the slope, dashed lines against it.</figcaption>
+  </figure>
+  <figure class="pcf">
+    <svg viewBox={`0 0 390 ${BH}`} role="img" aria-label="Capacity lost compared with level ground: 10 percent and 13 percent on the 1V:6H slope, 21 percent and 32 percent on the 1V:3H slope, for pulls against and along the slope.">
+      <text class="ax" x="0" y="13">Capacity lost compared with level ground (%)</text>
+      {loss.map((b, i) => {
+        const y = 40 + i * rowH + (i > 1 ? 38 : 0) - (i % 2) * 14, w = (b.v / 35) * bw;
+        return (
+          <g class="pbar" data-s={b.slope} data-d={b.dir}>
+            {i % 2 === 0 && <text class="en" x="0" y={y + 4}>{b.slope === '6' ? '1V:6H slope (milder)' : '1V:3H slope (steeper)'}</text>}
+            <text class="ax" x="0" y={y + 34}>{b.dir === 'along' ? 'Along the slope' : 'Against the slope'}</text>
+            <path d={`M${bx0} ${y + 18}h${w - 4}q4 0 4 4v16q0 4-4 4h-${w - 4}z`}><title>{`${b.v}% lower, pulled ${b.dir} the slope`}</title></path>
+            <text class="vl" x={bx0 + w + 10} y={y + 36}>{b.v}%</text>
+          </g>
+        );
+      })}
+      <line class="gr" x1={bx0} x2={bx0} y1="50" y2={40 + 3 * rowH + 38 + 34} />
+    </svg>
+    <figcaption>Measured at 12.5 mm of movement, half the pile diameter. The longer pile (L/D = 26) showed a similar trend.</figcaption>
+  </figure>
+</div>
+<details class="pcs-t">
+  <summary>Show the readings as a table</summary>
+  <div class="pcs-s"><table>
+    <thead><tr><th scope="col">Load (kg)</th>{curves.map((c) => <th scope="col">{c.label} (mm)</th>)}</tr></thead>
+    <tbody>{load.map((y, i) => <tr><th scope="row">{y}</th>{curves.map((c) => <td>{c.x[i]}</td>)}</tr>)}</tbody>
+  </table></div>
+</details>
+<p class="pcs-src">Drawn from the readings behind Figures 9 to 12 of the <a href="/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf">ICACE 2024 paper</a>.</p>

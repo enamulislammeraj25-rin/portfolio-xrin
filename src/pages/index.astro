@@ -1,7 +1,4 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource/cormorant-garamond/600.css';
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
@@ -9,7 +6,7 @@ import ProjectGrid from '../components/ProjectGrid.astro';
 import PubList from '../components/PubList.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
-import { person, links, education, publications, directions, schooling } from '../data/site';
+import { person, links, education, publications, directions, schooling, skills, awards } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
@@ -120,6 +117,25 @@ const jsonld = {
       </div>
     </section>
 
+    <section class="sec" id="skills" aria-labelledby="h-skills">
+      <h2 class="m" id="h-skills">Skills and awards</h2>
+      <div class="body">
+        <div class="pl sk">
+          <section class="pl-g" aria-labelledby="sk-0">
+            <h3 class="pl-h" id="sk-0">Skills <span class="m">{String(skills.length).padStart(2, '0')}</span></h3>
+            <ol class="pl-l" role="list">
+              {skills.map((x) => <li class="pl-i"><h4 class="pl-n">{x.k}</h4><p class="pl-t">{x.v}</p></li>)}
+            </ol>
+          </section>
+          <section class="pl-g" aria-labelledby="sk-1">
+            <h3 class="pl-h" id="sk-1">Awards <span class="m">{String(awards.length).padStart(2, '0')}</span></h3>
+            <ol class="pl-l" role="list">
+              {awards.map((x) => <li class="pl-i"><h4 class="pl-n">{x.t}</h4><p class="pl-t">{[x.by, x.y].filter(Boolean).join('. ')}</p></li>)}
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
 
     <section class="ground" id="contact" aria-labelledby="h-contact">
       <img class="bgimg" src="/img/bg/bg-pointcloud.webp" srcset="/img/bg/bg-pointcloud-sm.webp 1200w, /img/bg/bg-pointcloud.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">

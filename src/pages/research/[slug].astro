@@ -1,8 +1,7 @@
 ---
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
+import PileCharts from '../../components/PileCharts.astro';
 import { projects } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -15,7 +14,7 @@ const next = projects[(i + 1) % projects.length];
 const photo = ['madhabdi-reconnaissance', 'ert-survey'].includes(p.slug);
 const vs = (t: string) => t.replace(/^Vs-/, 'V<sub>S</sub>-');
 const st = p.status.toLowerCase().replace(/[^a-z]+/g, '-');
-const ill = p.cover.src.includes('illustration');
+const ill = p.cover.src.includes('-render');
 const map = p.cover.src.includes('dmdp');
 const links = p.outputs.filter((o) => o.href);
 const cites = p.publication.includes('(20') || p.publication.includes('Springer');
@@ -36,7 +35,7 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
         </div>
         <figure class:list={['ph-plate', { map, ill }]}>
           <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} decoding="async">
-          {ill && <figcaption class="ph-ill">Illustration</figcaption>}
+          {ill && <figcaption class="ph-ill">3D render</figcaption>}
         </figure>
       </div>
     </div>
@@ -61,6 +60,7 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
             <div class="blk">
               <header><h3>{b.heading}</h3>{b.tag && <span class="m">{b.tag}</span>}</header>
               {b.points && <ol class="msteps">{b.points.map((t) => <li>{t}</li>)}</ol>}
+              {b.charts === 'pile' && <PileCharts />}
               {b.body && <div class="prose">{b.body.map((t) => <p>{t}</p>)}</div>}
               {b.figs && <div class="figs">{b.figs.map((f) => <Figure fig={f} />)}</div>}
             </div>

@@ -17,6 +17,7 @@ export type Block = {
   body?: string[];
   points?: string[];
   figs?: Fig[];
+  charts?: 'pile';
 };
 
 export type Cover = { src: string; w: number; h: number; alt: string };
@@ -245,7 +246,7 @@ const all: Project[] = [
   {
     slug: 'lca-embankment',
     cat: 'numerical',
-    cover: { src: '/img/covers/lca-illustration.webp', w: 740, h: 244, alt: 'AI-generated illustration of a reinforced road embankment slope with geogrid facing.' },
+    cover: { src: '/img/covers/lca-render.webp', w: 1200, h: 675, alt: '3D render of a road embankment cut open to show soil wrapped in layers of geotextile.' },
     group: 'Research and manuscripts',
     area: 'Sustainable ground engineering',
     keyOutput: 'Journal manuscript in preparation (Meraj & Ansary).',
@@ -273,7 +274,7 @@ const all: Project[] = [
   {
     slug: 'sand-tda',
     cat: 'lab',
-    cover: { src: '/img/covers/tda-illustration.webp', w: 720, h: 242, alt: 'AI-generated illustration of sand mixed with black tire-derived aggregate chips.' },
+    cover: { src: '/img/covers/tda-render.webp', w: 1200, h: 675, alt: '3D render of sand mixed with black tire chips in a brass direct shear box.' },
     group: 'Research and manuscripts',
     area: 'Recycled materials in soil',
     keyOutput: 'Laboratory dataset in progress, intended for journal publication.',
@@ -356,10 +357,12 @@ const all: Project[] = [
       {
         heading: 'Findings',
         points: [
-          'Lateral resistance was lower on sloping ground than on level ground.',
-          'The reduction was greater for the steeper (1V:3H) slope.',
-          'Resistance increased with increasing L/D ratio.',
+          'The pile carried less lateral load on sloping ground than on level ground, and the loss grew as the slope got steeper.',
+          'At 12.5 mm of movement, a pile pulled along the slope lost 13% of its level-ground capacity on the 1V:6H slope and 32% on the 1V:3H slope.',
+          'Pulled against the slope, it lost 10% and 21%. Loading along the slope was the weaker direction on both slopes.',
+          'The longer pile (L/D = 26) resisted more than the shorter one (L/D = 23).',
         ],
+        charts: 'pile',
       },
     ],
     publication:
