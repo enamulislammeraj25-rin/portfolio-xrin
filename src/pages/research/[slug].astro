@@ -15,14 +15,15 @@ const photo = ['madhabdi-reconnaissance', 'ert-survey'].includes(p.slug);
 const vs = (t: string) => t.replace(/^Vs-/, 'V<sub>S</sub>-');
 const st = p.status.toLowerCase().replace(/[^a-z]+/g, '-');
 const ill = p.cover.src.includes('-render');
+const bg = p.backdrop ?? 'bg-contours';
 const map = p.cover.src.includes('dmdp');
 const links = p.outputs.filter((o) => o.href);
 const cites = p.publication.includes('(20') || p.publication.includes('Springer');
 const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Results';
 ---
 <Base title={p.title} current="Research" description={p.summary}>
-  <header class="ph">
-    <img class="bgimg" src="/img/bg/bg-contours-sm.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
+  <header class:list={['ph', { net: p.backdrop }]}>
+    <img class="bgimg" src={`/img/bg/${bg}-sm.webp`} srcset={p.backdrop ? `/img/bg/${bg}-sm.webp 1000w, /img/bg/${bg}.webp 2000w` : `/img/bg/${bg}-sm.webp 1200w, /img/bg/${bg}.webp 1920w`} sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">
     <div class="scrim" aria-hidden="true"></div>
     <div class="ph-in">
       <a class="back m" href={`/research/#p-${p.slug}`}><span aria-hidden="true">←</span> All research</a>

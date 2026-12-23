@@ -26,6 +26,8 @@ export type Project = {
   slug: string;
   cat: 'field' | 'lab' | 'numerical' | 'review';
   cover: Cover;
+  // Drawn background behind the whole card and the page header: /img/bg/<name>.webp and <name>-sm.webp
+  backdrop?: string;
   title: string;
   kind: string;
   group: string;
@@ -90,6 +92,7 @@ const all: Project[] = [
     slug: 'hvdm-review',
     cat: 'review',
     cover: { src: '/img/research/hvdm-review.webp', w: 1200, h: 750, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
+    backdrop: 'flow-hvdm',
     group: 'Research and manuscripts',
     area: 'Soft-soil improvement',
     keyOutput: 'Journal manuscript, Innovative Infrastructure Solutions (Springer), under peer review.',

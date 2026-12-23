@@ -1553,3 +1553,13 @@ body{font-variant-numeric:lining-nums}
 .msteps:has(>li:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .pcf figcaption,.pl-t,.prose p{text-wrap:pretty}
 @media (max-width:860px){.am-copy .am-lead{font-size:var(--t-xl)}.msteps:has(>li:nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Flow-thread background (trial, HVDM only): fills the whole card and the page header ===== */
+.sc-wrap .sc.net .sc-vis{bottom:0;overflow:hidden}
+.sc-wrap .sc.net .sc-vis img{position:absolute;left:-13%;top:-37%;width:150%;max-width:none;height:156%;object-fit:cover;object-position:50% 50%;mix-blend-mode:normal;filter:none;-webkit-mask-image:none;mask-image:none}
+.sc-wrap .sc.net .sc-vis::after{content:"";display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 30%,rgba(var(--bg-rgb),.66) 62%,rgba(var(--bg-rgb),.82) 100%)}
+.sc-wrap:has(.sc-v input[value="list"]:checked) .sc.net .sc-vis::after{display:none}
+.ph.net .bgimg{object-position:50% 40%}
+.ph.net .scrim{background:linear-gradient(90deg,rgba(var(--bg-rgb),.86) 0%,rgba(var(--bg-rgb),.62) 42%,rgba(var(--bg-rgb),.05) 72%),linear-gradient(180deg,rgba(var(--bg-rgb),.85) 0%,rgba(var(--bg-rgb),0) 30%,rgba(var(--bg-rgb),0) 68%,var(--bg) 100%)}
+.sc-wrap:has(.sc-v input[value="list"]:checked) .sc.net .sc-vis img{position:static;width:100%;height:100%;object-position:62% 40%}
+@media (max-width:860px){.ph.net .scrim{background:linear-gradient(180deg,rgba(var(--bg-rgb),.8) 0%,rgba(var(--bg-rgb),.72) 70%,var(--bg) 100%)}}
