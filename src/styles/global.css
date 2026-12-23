@@ -1560,6 +1560,7 @@ body{font-variant-numeric:lining-nums}
 .net-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--bg-rgb),.74) 0%,rgba(var(--bg-rgb),.66) 55%,rgba(var(--bg-rgb),.36) 100%)}
 .ph.net .scrim{display:none}
 .net-bg~:is(.ph,.pd,.pnav) :is(h1,h2,h3,p,li,dd,dt){text-shadow:0 0 10px rgba(var(--bg-rgb),.95),0 0 3px rgba(var(--bg-rgb),.8)}
-.net-bg~.pd :is(.msteps li,.sum),.net-bg~.ph .ph-plate{background-color:rgba(var(--bg-rgb),.66)}
+/* boxes nearly solid here, so the threads do not run behind their text */
+.net-bg~.pd :is(.msteps li,.sum),.net-bg~.ph .ph-plate{background-color:rgba(var(--bg-rgb),.9)}
 @media (max-width:860px){.net-bg::after{background:rgba(var(--bg-rgb),.76)}}
 body:has(.net-bg){background:none}

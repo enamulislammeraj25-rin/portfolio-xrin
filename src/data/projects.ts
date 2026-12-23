@@ -91,7 +91,7 @@ const all: Project[] = [
   {
     slug: 'hvdm-review',
     cat: 'review',
-    cover: { src: '/img/research/hvdm-review.webp', w: 1200, h: 750, alt: 'Drawing of 860 records narrowing to 69 included studies.' },
+    cover: { src: '/img/covers/hvdm-render.webp', w: 1200, h: 675, alt: '3D render of a soft-ground site with rows of vacuum pipes, tamping craters and a crane holding a tamper.' },
     backdrop: 'flow-hvdm',
     group: 'Research and manuscripts',
     area: 'Soft-soil improvement',

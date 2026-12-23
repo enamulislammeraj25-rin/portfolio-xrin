@@ -14,7 +14,7 @@ const titleHtml = (t: string) => titleCase(t).replace(/^Vs-/, 'V<sub>S</sub>-');
 const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'ert-survey', 'plaxis-modelling', 'hvdm-review', 'lca-embankment', 'sand-tda'];
 const rank = (s: string) => { const i = order.indexOf(s); return i < 0 ? 99 : i; };
 const list = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
-const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pile-sloping-ground': '50% 40%', 'ert-survey': '50% 45%', 'plaxis-modelling': '20% 30%' };
+const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pile-sloping-ground': '50% 40%', 'ert-survey': '50% 45%', 'plaxis-modelling': '20% 30%', 'hvdm-review': '50% 80%' };
 ---
 <div class="sc-wrap">
   {intro && (
