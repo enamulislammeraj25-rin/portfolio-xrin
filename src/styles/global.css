@@ -1594,3 +1594,70 @@ body:has(.net-bg){background:none}
   .ph-art figcaption{right:16px;bottom:44px}
 }
 :is(h1,h2,h3,h4,.pnav b,.mail){font-variant-numeric:lining-nums}
+
+/* ===== Tablet and phone fixes. Everything here sits inside max-width queries, so 1101px and wider is never touched ===== */
+@media (min-width:861px) and (max-width:1100px){
+  /* the desktop "span 4" rule made extra columns here and squeezed four cards to 2px */
+  .sc-wrap .sc-grid>.sc:not(.feat){grid-column:auto!important}
+  .sc-wrap:not(:has(.sc-f input:not([value="all"]):checked)):not(:has(.sc-v input[value="list"]:checked)) .sc-grid>.sc:last-child{grid-column:1/-1!important}
+  .nav ul a::before{content:"";position:absolute;inset:-12px -6px}
+}
+@media (max-width:860px){
+  /* direction boxes take the height of their own text */
+  .fit-dirs{grid-auto-rows:auto}
+  /* the soft pool behind these headings ran past the screen edge */
+  .pl-h::before{inset:-14px -16px}
+}
+/* thesis card: the map beside the text on tablets, under it on phones, never behind it */
+@media (min-width:641px) and (max-width:860px){
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-vis{left:auto;opacity:1}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-tx{width:52%;padding-right:0}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat :is(.sc-n,.sc-scale){display:block}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-cap{display:flex}
+}
+@media (max-width:640px){
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc-grid{grid-auto-rows:auto}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc:not(.feat){height:268px}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc-grid>.sc.feat{grid-row:auto!important}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat a{display:flex;flex-direction:column;padding:24px 22px;box-sizing:border-box}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-tx{display:contents}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-vis{position:relative;inset:auto;order:1;opacity:1;width:min(100%,290px);margin:20px auto 22px}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-stats{order:2;margin-top:0}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat :is(.sc-n,.sc-scale){display:block}
+  .sc-wrap:not(:has(.sc-v input[value="list"]:checked)) .sc.feat .sc-cap{display:flex}
+}
+/* the legend shares a class name with the filter bar, which stacks on small screens */
+@media (max-width:860px){.sc-wrap .sc.feat .sc-cap .sc-bar{flex-direction:row;align-items:center}}
+@media (max-width:400px){
+  .sc-wrap .sc.feat .sc-stats{gap:11px;padding-right:0}
+  .sc-wrap .sc.feat .sc-stats>span+span{padding-left:11px}
+  .sc-wrap .sc.feat .sc-stats em{letter-spacing:.04em}
+  .sc-wrap .sc.feat .sc-go{right:18px;width:38px;height:38px}
+}
+@media (max-width:400px){
+  .sc-wrap .sc.feat .sc-scale b:nth-of-type(2){display:none}
+  .sc-wrap .sc.feat .sc-cap{top:87%}
+}
+/* list view: the picture column was too wide for phones and pushed the text out of the card */
+@media (max-width:860px){.sc-wrap:has(.sc-v input[value="list"]:checked) .sc.feat .sc-vis{opacity:1}}
+@media (max-width:640px){
+  .sc-wrap:has(.sc-v input[value="list"]:checked) .sc a{grid-template-columns:76px minmax(0,1fr);gap:14px;padding:12px}
+  .sc-wrap:has(.sc-v input[value="list"]:checked) .sc .sc-vis{height:76px}
+  .sc-wrap:has(.sc-v input[value="list"]:checked) .sc h3{margin-top:8px;font-size:var(--t-lg)}
+  .sc-wrap:has(.sc-v input[value="list"]:checked) .sc :is(.sc-d,.sc-go,.sc-per,.sc-ill){display:none}
+}
+@media (max-width:400px){.sc-wrap:has(.sc-v input[value="list"]:checked) .sc a{grid-template-columns:64px minmax(0,1fr);gap:10px;padding:12px 10px}}
+/* contact: the footer lay over the last links on short phones; it now follows the panel */
+@media (max-width:860px){
+  .ground{display:flex;flex-direction:column}
+  .ground>.foot{position:relative;margin-top:auto}
+}
+@media (max-width:430px){.ground .mail{font-size:clamp(22px,7.1vw,30px)}}
+/* bigger tap areas around small links; the links look the same */
+@media (max-width:1100px){
+  .brand,.foot a,.pl-a a,.pubh-l a,.cite-d summary,.sum-cite summary,.sum-l a,.gl a,.pd a.acc{position:relative}
+  .brand::after,.foot a::after,.pl-a a::after,.pubh-l a::after,.cite-d summary::before,.sum-cite summary::after,.sum-l a::after,.gl a::after,.pd a.acc::after{content:"";position:absolute;inset:-9px -5px}
+  .pl-a{row-gap:18px}
+  .gl{row-gap:18px}
+  .sum-l li+li{margin-top:14px}
+}
