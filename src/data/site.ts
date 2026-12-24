@@ -47,8 +47,7 @@ export const education = [
     thesis:
       'Shear Wave Velocity Based Deterministic and Probabilistic Liquefaction Assessment of DMDP Area in Bangladesh',
     supervisor: 'Prof. Dr. Mehedi Ahmed Ansary',
-    note: 'Coursework: Soil Mechanics I and II, Earthquake Engineering, Reinforced Earth, Constitutive Modeling in Soil Mechanics, Earth Dams and Stability of Slopes.',
-    href: '/research/dmdp-liquefaction/',
+    coursework: '18 credits; Soil Mechanics I and II, Earthquake Engineering, Reinforced Earth, Constitutive Modeling in Soil Mechanics, Earth Dams and Stability of Slopes.',
   },
   {
     degree: 'B.Sc. in Civil Engineering',
@@ -59,16 +58,17 @@ export const education = [
     thesis:
       'Behavior of Single Pile in Cohesionless Soil on Horizontal and Sloping Ground Surface under Lateral Loading',
     supervisor: 'Prof. Dr. Md. Abdul Alim',
-    href: '/research/pile-sloping-ground/',
+    // total of the RUET B.Sc. in Civil Engineering, https://www.ce.ruet.ac.bd (checked Dec 2026)
+    coursework: '161 credits',
   },
 ];
 
-// School-level education: shown only behind "Show school education" on the home page (user-confirmed 9 Dec 2026).
+// School-level education. Results given by Meraj, 25 Dec 2026. PSC has none here: the 2010 exam was graded in divisions, GPA began in 2011.
 export const schooling = [
-  { level: 'Higher Secondary Certificate (HSC), Science', school: 'Dhaka College', period: '2016 – 2018' },
-  { level: 'Secondary School Certificate (SSC), Science', school: "Motijheel Government Boys' High School", period: '2014 – 2016', note: 'General Board Scholarship' },
-  { level: 'Junior School Certificate (JSC)', school: "Motijheel Government Boys' High School", period: '2011 – 2013' },
-  { level: 'Primary School Certificate (PSC)', school: 'Sehachar Government Primary School', period: '2010', note: 'General Board Scholarship' },
+  { level: 'Higher Secondary Certificate (HSC), Science', school: 'Dhaka College', period: '2016 – 2018', result: 'GPA 5.00 / 5.00' },
+  { level: 'Secondary School Certificate (SSC), Science', school: "Motijheel Government Boys' High School", period: '2014 – 2016', result: 'GPA 5.00 / 5.00' },
+  { level: 'Junior School Certificate (JSC)', school: "Motijheel Government Boys' High School", period: '2011 – 2013', result: 'GPA 5.00 / 5.00' },
+  { level: 'Primary School Certificate (PSC)', school: 'Sehachar Government Primary School', period: '2010', result: '' },
 ];
 
 export const icaceCite = {

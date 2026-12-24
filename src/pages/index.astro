@@ -2,29 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
 import HeroField from '../components/HeroField.astro';
-import NameDraw from '../components/NameDraw.astro';
+import NameDot from '../components/NameDot.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import PubList from '../components/PubList.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
+import { icons } from '../data/icons';
 import { person, links, education, publications, directions, schooling, skills, awards } from '../data/site';
 import { featured, projects, pad, indexOf } from '../data/projects';
 const year = new Date().getFullYear();
 const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
 // Every level of education, from the M.Sc. down to the PSC, in the same cards as Publications (.pl-*).
-const eduAll = [
-  ...education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, recog: undefined as string | undefined, thesis: e.thesis, href: e.href, supervisor: e.supervisor, note: e.note })),
-  ...schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: undefined as string | undefined, recog: x.note, thesis: undefined as string | undefined, href: undefined as string | undefined, supervisor: undefined as string | undefined, note: undefined as string | undefined })),
-];
-// Picture for a publication or degree: the cover of the project it links to.
-const coverFor = (links: { href: string }[] = []) => {
-  const h = links.find((l) => l.href.startsWith('/research/'))?.href;
-  const slug = h?.split('/').filter(Boolean)[1];
-  return projects.find((p) => p.slug === slug)?.cover;
-};
-const eduGroups = [
-  { group: 'University', items: eduAll.slice(0, education.length) },
-  { group: 'School', items: eduAll.slice(education.length) },
+type Edu = { title: string; school: string; period: string; result: string; facts: [string, string][] };
+const eduGroups: { group: string; items: Edu[] }[] = [
+  { group: 'University', items: education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, facts: [['Thesis', e.thesis], ['Supervisor', e.supervisor], ['Coursework', e.coursework]] })) },
+  { group: 'School', items: schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: x.result, facts: [] })) },
 ];
 const jsonld = {
   '@context': 'https://schema.org',
@@ -56,11 +48,10 @@ const jsonld = {
       <div class="mid halo">
         <h1>{person.nameLines[0]}<br>{person.nameLines[1]} <span class="acc">{person.surname}</span></h1>
         <p class="role m">{person.role} <span>{person.dept}</span></p>
-        <NameDraw />
+        <NameDot />
       </div>
       <div class="ctas m">
         <a class="btn" href="/research/">Explore research</a>
-        <a class="btn ghost" href={person.cv}>Download CV <span class="sr">(PDF)</span></a>
       </div>
       <div class="bl m halo">{person.location}</div>
       <div class="bc"><Rail inline /></div>
@@ -85,6 +76,7 @@ const jsonld = {
       </div>
     </section>
 
+    <div class="field">
     <section class="sec" id="publications" aria-labelledby="h-pubs">
       <h2 class="m" id="h-pubs">Publications</h2>
       <div class="body">
@@ -99,17 +91,15 @@ const jsonld = {
         <div class="pl">
           {eduGroups.map((g, gi) => (
             <section class="pl-g" aria-labelledby={`edu-${gi}`}>
-              <h3 class="pl-h" id={`edu-${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></h3>
+              <h3 class="pl-h" id={`edu-${gi}`}>{g.group}</h3>
               <ol class="pl-l" role="list">
                 {g.items.map((e) => (
-                  <li class="pl-i">
-                    <p class="pl-s m">{e.period}</p>
-                    <h4 class="pl-n">{e.title}</h4>
-                    <p class="pl-t">{[e.school, e.result, e.recog].filter(Boolean).join('. ')}</p>
-                    {e.thesis && <p class="pl-t">Thesis: <i>{e.thesis}</i></p>}
-                    {e.supervisor && <p class="pl-t">Supervisor: {e.supervisor}</p>}
-                    {e.note && <p class="pl-t">{e.note}</p>}
-                    {e.href && <p class="pl-a m"><a href={e.href}>Project →<span class="sr"> page for the {e.title} thesis</span></a></p>}
+                  <li class="pl-i ed-i">
+                    <div class="ed-r"><h4 class="pl-n">{e.title}</h4><p class="ed-d">{e.period}</p></div>
+                    <div class="ed-r"><p class="pl-t">{e.school}</p>{e.result && <p class="ed-g">{e.result}</p>}</div>
+                    {e.facts.length > 0 && (
+                      <dl class="ed-f">{e.facts.map(([k, v]) => <div><dt>{k}:</dt><dd>{v}</dd></div>)}</dl>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -124,13 +114,13 @@ const jsonld = {
       <div class="body">
         <div class="pl sk">
           <section class="pl-g" aria-labelledby="sk-0">
-            <h3 class="pl-h" id="sk-0">Skills <span class="m">{String(skills.length).padStart(2, '0')}</span></h3>
+            <h3 class="pl-h" id="sk-0">Skills</h3>
             <ol class="pl-l" role="list">
               {skills.map((x) => <li class="pl-i"><h4 class="pl-n">{x.k}</h4><p class="pl-t">{x.v}</p></li>)}
             </ol>
           </section>
           <section class="pl-g" aria-labelledby="sk-1">
-            <h3 class="pl-h" id="sk-1">Awards <span class="m">{String(awards.length).padStart(2, '0')}</span></h3>
+            <h3 class="pl-h" id="sk-1">Awards</h3>
             <ol class="pl-l" role="list">
               {awards.map((x) => <li class="pl-i"><h4 class="pl-n">{x.t}</h4><p class="pl-t">{[x.by, x.y].filter(Boolean).join('. ')}</p></li>)}
             </ol>
@@ -139,19 +129,38 @@ const jsonld = {
       </div>
     </section>
 
+    </div>
+
     <section class="ground" id="contact" aria-labelledby="h-contact">
       <img class="bgimg" src="/img/bg/bg-pointcloud.webp" srcset="/img/bg/bg-pointcloud-sm.webp 1200w, /img/bg/bg-pointcloud.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">
       <div class="scrim" aria-hidden="true"></div>
       <div class="gin">
         <h2 class="m" id="h-contact">Contact</h2>
-        <div class="c lg">
-          <div class="mailrow"><a class="mail" id="mail" href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr>@{person.email.split('@')[1]}</a>
-          <button class="copy m" type="button" aria-live="polite" data-copy="mail" data-text={person.email}>Copy email</button></div>
-          <p class="gnote">{person.dept}, Dhaka 1000. Institutional: <a href={`mailto:${person.emailInstitutional}`}>{person.emailInstitutional}</a></p>
-          <div class="gl m">
-            {links.map((l) => <a href={l.href} rel="me noopener">{l.label} ↗</a>)}
-            <a class="acc" href={person.cv}>CV (PDF) ↗</a>
+        <div class="ct">
+          <div class="ct-main">
+            <p class="ct-h">Open to PhD opportunities in geotechnical earthquake engineering.</p>
+            <p class="ct-p">My work is on liquefaction, ground improvement and numerical modelling of soil. If your group works on any of these, please write to me.</p>
+            <dl class="ct-mail">
+              {[['Personal', person.email], ['BUET', person.emailInstitutional]].map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd><a class="mail" href={`mailto:${v}`}>{v.split('@')[0]}<wbr>@{v.split('@')[1]}</a>
+                  <button class="copy m" type="button" aria-live="polite" aria-label={`Copy the ${k === 'BUET' ? 'BUET' : 'personal'} email address`} data-copy data-text={v}>Copy</button></dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <div class="ct-side">
+            <ul class="ct-l" role="list">
+              {[{ label: 'CV', name: 'Curriculum vitae (PDF)', href: person.cv }, ...links.map((l) => ({ ...l, name: l.label }))].map((l) => (
+                <li><a href={l.href} rel={l.label === 'CV' ? undefined : 'me noopener'}>
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[l.label]} />
+                  <span>{l.name}</span><i aria-hidden="true">↗</i>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+          <p class="ct-a">{person.dept}, Dhaka 1000, Bangladesh</p>
         </div>
       </div>
       <footer class="foot m"><span>© {year} {person.name}</span><span>{person.location}</span></footer>

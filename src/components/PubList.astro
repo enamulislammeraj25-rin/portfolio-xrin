@@ -9,7 +9,7 @@ const H = level;
 <div class="pl">
   {groups.map((g, gi) => (
     <section class="pl-g" aria-labelledby={`pl-${home ? 'h' : 'p'}${gi}`}>
-      <H class="pl-h" id={`pl-${home ? 'h' : 'p'}${gi}`}>{g.group} <span class="m">{String(g.items.length).padStart(2, '0')}</span></H>
+      <H class="pl-h" id={`pl-${home ? 'h' : 'p'}${gi}`}>{g.group}</H>
       <ol class="pl-l" role="list">
         {g.items.map((it, ii) => (
           <li class="pl-i">

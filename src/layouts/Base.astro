@@ -10,8 +10,8 @@ import '../styles/global.css';
 import { person, nav } from '../data/site';
 import Rail from '../components/Rail.astro';
 
-interface Props { title?: string; description?: string; current?: string; footer?: boolean }
-const { title, description = person.description, current = '', footer = true } = Astro.props;
+interface Props { title?: string; description?: string; current?: string; footer?: boolean; back?: { href: string; label: string } }
+const { title, description = person.description, current = '', footer = true, back } = Astro.props;
 const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · Geotechnical earthquake engineering`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL('/og.jpg', Astro.site).href;
@@ -49,6 +49,7 @@ const year = new Date().getFullYear();
         <li><a class="acc" href={person.cv}>CV (PDF) ↗</a></li>
       </ul>
     </nav>
+    {back && <a class="back m" href={back.href}><span aria-hidden="true">←</span> {back.label}</a>}
   </header>
   <Rail />
   <slot />

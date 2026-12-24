@@ -100,14 +100,14 @@ import outline from '../data/about-outline.json';
     var dt=Math.min(60,now-last); last=now;
     if(hold>0){ hold-=dt; raf=requestAnimationFrame(tick); return; }
     var q=parts[p], k=q.k;
-    credit+=dt*(q.lead?0.05:0.12);                     // letters per millisecond
+    credit+=dt*(q.lead?0.05:0.32);                     // letters per millisecond
     while(credit>=1 && k<q.t.length){
       var c=q.t[k++]; if(c==='\u00ad') continue;       // soft hyphens are not letters
       credit--;
-      if(c==='.' && (k===q.t.length||q.t[k]===' ')){ hold=q.lead?300:140; credit=0; break; }
+      if(c==='.' && (k===q.t.length||q.t[k]===' ')){ hold=q.lead?300:40; credit=0; break; }
     }
     show(q,k); place(q);
-    if(k>=q.t.length){ p++; credit=0; if(p>=parts.length){ finish(); return; } hold=Math.max(hold,160); }
+    if(k>=q.t.length){ p++; credit=0; if(p>=parts.length){ finish(); return; } hold=Math.max(hold,q.lead?160:60); }
     raf=requestAnimationFrame(tick);
   }
   function start(){ if(started) return; started=true; sec.classList.add('in'); hold=450; last=performance.now(); raf=requestAnimationFrame(tick); }

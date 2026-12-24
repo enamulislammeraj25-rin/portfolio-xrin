@@ -1239,9 +1239,8 @@ body{background:var(--bg)}
 .pd-main>section+section{padding-top:26px;border-top:1px solid var(--line)}
 .pd-main h2{margin:0 0 14px;color:var(--label)}
 .pd-main .prose p{margin:0 0 10px;max-width:none}
-.msteps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.msteps li{counter-increment:s;padding:14px 16px 15px;border:1px solid var(--lg-line);border-radius:12px;background:var(--lg-fill);color:var(--soft);font-size:var(--t-md);line-height:1.5}
-.msteps li::before{content:counter(s,decimal-leading-zero);display:block;margin-bottom:6px;font:400 var(--t-xs)/1 var(--sans);color:var(--gold)}
+.msteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.msteps li{padding:14px 16px 15px;border:1px solid var(--lg-line);border-radius:12px;background:var(--lg-fill);color:var(--soft);font-size:var(--t-md);line-height:1.5}
 .pd .blk{margin-top:18px}
 .pd .blk:first-of-type{margin-top:0}
 .pd .blk header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
@@ -1304,7 +1303,6 @@ body{background:var(--bg)}
 /* publications: open rows, serif group headings, light that follows the pointer */
 .pl{display:grid;gap:30px}
 .pl-h{margin:0 0 14px;font:italic 500 var(--t-2xl)/1.1 var(--disp);color:#f6efe2;letter-spacing:0;text-transform:none;display:flex;align-items:baseline;gap:12px}
-.pl-h .m{font-style:normal;font-size:var(--t-xs);color:var(--gold);letter-spacing:.1em}
 .pl-l{list-style:none;margin:0;padding:0}
 /* one see-through pane per entry: the contour lines stay visible, only dimmed behind the words */
 .pl-l{display:grid;gap:12px}
@@ -1662,6 +1660,107 @@ body:has(.net-bg){background:none}
   .sum-l li+li{margin-top:14px}
 }
 
-/* landing name: temporary line drawing over the heading (NameDraw.astro) */
-.name-draw{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
-.name-draw .nd-l{fill:none;stroke:var(--gold-2);stroke-width:1.3px;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-linejoin:round}
+/* ===== 25 Dec: thirteen points from the review ===== */
+/* landing name: the travelling dot of the j (NameDot.astro) */
+.name-dot{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+/* Vercel's own review toolbar has no place on the site */
+vercel-live-feedback{display:none!important}
+
+/* "Explore all projects": same glass as the other buttons, gold corners kept */
+.sc-all-go{background:
+    linear-gradient(var(--c),var(--c)) 0 0/var(--l) 2px,linear-gradient(var(--c),var(--c)) 0 0/2px var(--l),
+    linear-gradient(var(--c),var(--c)) 100% 0/var(--l) 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px var(--l),
+    linear-gradient(var(--c),var(--c)) 0 100%/var(--l) 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px var(--l),
+    linear-gradient(var(--c),var(--c)) 100% 100%/var(--l) 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px var(--l),
+    var(--lg-fill);background-repeat:no-repeat;background-origin:border-box;border-color:var(--lg-line);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px -18px rgba(0,0,0,.7)}
+
+/* one contour field from Publications to Skills: soft behind the text, slowly sharper towards both sides.
+   Both files are the same drawing (contour-field/field.py); the soft one is blurred beforehand. */
+.field{position:relative;isolation:isolate}
+#publications::after,#education::after{content:none}
+.field::before,.field::after,.pubm::before,.pubm::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;transform:none;
+  --side:calc(var(--gut)*.55);--deep-in:calc(var(--gut) + 15vw);
+  background:url(/img/bg/contours-field-soft.webp) 50% 0/max(1440px,100%) auto repeat-y;opacity:.5;
+  -webkit-mask:linear-gradient(90deg,transparent 0,transparent var(--side),#000 var(--deep-in),#000 calc(100% - var(--deep-in)),transparent calc(100% - var(--side))),linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 320px),transparent 100%);
+  mask:linear-gradient(90deg,transparent 0,transparent var(--side),#000 var(--deep-in),#000 calc(100% - var(--deep-in)),transparent calc(100% - var(--side))),linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 320px),transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.field::after,.pubm::after{background-image:url(/img/bg/contours-field.svg);opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 var(--side),transparent var(--deep-in),transparent calc(100% - var(--deep-in)),#000 calc(100% - var(--side))),linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 320px),transparent 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 var(--side),transparent var(--deep-in),transparent calc(100% - var(--deep-in)),#000 calc(100% - var(--side))),linear-gradient(180deg,transparent 0,#000 260px,#000 calc(100% - 320px),transparent 100%)}
+.pubm::before,.pubm::after{inset:0 calc(var(--gut)*-1)}
+
+/* pointer on a card: its left edge thickens and runs out round the corners */
+.pl-i::before,.fit-b::before,.msteps li::before,.sc::after{content:"";position:absolute;z-index:3;inset:0 auto 0 0;width:22px;margin:0;border-left:3px solid var(--hot);border-radius:15px 0 0 15px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.fit-b::before,.msteps li::before{border-radius:11px 0 0 11px}
+.msteps li{position:relative;transition:border-color .3s ease}
+.sc{position:relative}
+.sc::after{border-radius:16px 0 0 16px;transition:opacity .3s ease,transform .35s ease}
+.pl-i:is(:hover,:focus-within)::before,.fit-b.hot::before,.msteps li:hover::before,.sc:is(:hover,:focus-within)::after{opacity:1}
+.sc:is(:hover,:focus-within)::after{transform:translateY(-3px)}
+.msteps li:hover{border-color:rgba(255,220,156,.5)}
+
+/* education: name and date on one line, school and result on the next */
+.ed-i{padding:22px 28px 22px 30px}
+.ed-r{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 28px}
+.ed-r p{margin:0}
+.ed-r .pl-n{margin:0}
+.ed-r+.ed-r{margin-top:4px}
+.ed-d{color:var(--sea);font-size:var(--t-sm);font-variant-numeric:lining-nums tabular-nums}
+.ed-g{color:var(--ink);font-size:var(--t-md);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.ed-f{margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(246,239,226,.12);display:grid;gap:6px}
+.ed-f div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;font-size:var(--t-md);line-height:1.6}
+.ed-f dt{color:var(--gold);font-weight:500}
+.ed-f dd{margin:0;color:var(--soft);text-wrap:pretty}
+
+/* project pages: the way back sits in the fixed bar, so the page itself starts higher */
+.top .back{grid-column:1/-1;grid-row:2;justify-self:start;margin:6px 0 0 var(--pad);padding:4px 0}
+.top.stuck:has(.back){padding-bottom:8px}
+.top.stuck .back{margin-top:2px}
+html:has(.top .back){scroll-padding-top:96px}
+.ph{align-items:flex-start;min-height:clamp(430px,60vh,560px)}
+.ph-in{padding:118px 0 36px}
+.pd-rail{top:100px}
+
+/* contact */
+.ct{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);border:1px solid rgba(233,184,106,.28);border-radius:var(--lg-r);
+  background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%),rgba(var(--bg-rgb),.8);box-shadow:var(--lg-shadow);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ct::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url(/img/bg/contours-field.svg) 100% 22%/1100px auto no-repeat;opacity:.8;
+  -webkit-mask-image:radial-gradient(90% 120% at 100% 0,#000 0,transparent 78%);mask-image:radial-gradient(90% 120% at 100% 0,#000 0,transparent 78%)}
+.ct-main{padding:46px 48px 40px}
+.ct-h{margin:0;max-width:12.5em;font:500 var(--t-3xl)/1.08 var(--disp);color:#f6efe2;text-wrap:balance}
+.ct-p{margin:18px 0 0;max-width:34em;text-wrap:pretty;color:var(--soft);font-size:var(--t-md);line-height:1.65}
+.ct-mail{margin:34px 0 0;display:grid;gap:14px}
+.ct-mail div{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:12px}
+.ct-mail dt{color:var(--gold);font-size:var(--t-sm);font-weight:500}
+.ct-mail dd{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.ct .mail{font:500 var(--t-xl)/1.3 var(--sans);letter-spacing:-.005em;color:var(--ink);border-bottom:1px solid rgba(233,184,106,.55);padding-bottom:3px;white-space:normal}
+.ct-mail div+div .mail{font-size:var(--t-lg);font-weight:400;color:var(--soft)}
+.ct .mail:hover,.ct .mail:focus-visible{color:var(--hot);border-color:var(--hot)}
+.ct .copy{border-radius:999px;padding:7px 14px;margin:0}
+.ct-side{display:grid;align-items:center;padding:30px 40px 30px 0}
+.ct-l{list-style:none;margin:0;padding:0}
+.ct-l li+li{border-top:1px solid rgba(246,239,226,.13)}
+.ct-l a{display:grid;grid-template-columns:19px 1fr auto;align-items:center;gap:16px;padding:16px 6px;color:var(--ink);transition:color .25s ease}
+.ct-l svg{color:var(--gold);transition:color .25s ease}
+.ct-l i{font-style:normal;color:var(--mute);transition:transform .25s ease,color .25s ease}
+.ct-l a:hover,.ct-l a:focus-visible,.ct-l a:is(:hover,:focus-visible) :is(svg,i){color:var(--hot)}
+.ct-l a:is(:hover,:focus-visible) i{transform:translate(3px,-3px)}
+.ct-a{grid-column:1/-1;margin:0;padding:15px 48px;border-top:1px solid rgba(246,239,226,.13);color:var(--soft);font-size:var(--t-sm)}
+
+@media (max-width:1000px){
+  .ct{grid-template-columns:minmax(0,1fr)}
+  .ct-side{padding:0 48px 26px}
+}
+@media (max-width:860px){
+  .ph-in{padding:300px 0 22px}
+  .pd-rail{top:auto}
+  .top .back{margin:2px 0 0 var(--pad)}
+  .ed-i{padding:18px}
+  .ed-f div{grid-template-columns:minmax(0,1fr);gap:0}
+  .ed-f{gap:10px}
+  .ct-main{padding:30px 20px 26px}.ct-side{padding:0 20px 18px}.ct-a{padding:14px 20px}
+  .ct-mail div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .ct .mail{font-size:var(--t-lg)}.ct-mail div+div .mail{font-size:var(--t-md)}
+}
+@media (max-width:1100px){.top .back{position:relative}.top .back::after{content:"";position:absolute;inset:-6px -12px -10px}}
