@@ -1661,3 +1661,7 @@ body:has(.net-bg){background:none}
   .gl{row-gap:18px}
   .sum-l li+li{margin-top:14px}
 }
+
+/* landing name: temporary line drawing over the heading (NameDraw.astro) */
+.name-draw{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.name-draw .nd-l{fill:none;stroke:var(--gold-2);stroke-width:1.3px;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-linejoin:round}
