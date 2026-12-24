@@ -63,12 +63,12 @@ export const education = [
   },
 ];
 
-// School-level education. Results given by Meraj, 25 Dec 2026. PSC has none here: the 2010 exam was graded in divisions, GPA began in 2011.
+// School-level education. Results given by Meraj, 25 Dec 2026. He confirmed that his PSC certificate shows a GPA.
 export const schooling = [
   { level: 'Higher Secondary Certificate (HSC), Science', school: 'Dhaka College', period: '2016 – 2018', result: 'GPA 5.00 / 5.00' },
   { level: 'Secondary School Certificate (SSC), Science', school: "Motijheel Government Boys' High School", period: '2014 – 2016', result: 'GPA 5.00 / 5.00' },
   { level: 'Junior School Certificate (JSC)', school: "Motijheel Government Boys' High School", period: '2011 – 2013', result: 'GPA 5.00 / 5.00' },
-  { level: 'Primary School Certificate (PSC)', school: 'Sehachar Government Primary School', period: '2010', result: '' },
+  { level: 'Primary School Certificate (PSC)', school: 'Sehachar Government Primary School', period: '2010', result: 'GPA 5.00 / 5.00' },
 ];
 
 export const icaceCite = {
