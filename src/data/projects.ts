@@ -35,8 +35,6 @@ const schema = z.object({
   scope: text,
   publication: text,
   outputs: z.array(z.object({ label: text, href: link.optional(), file: upload.optional() })).default([]),
-  // 'glass': plain dark page with soft, blurred light instead of the contour lines
-  backdrop: z.enum(['glass']).optional(),
 });
 
 type Raw = z.infer<typeof schema>;

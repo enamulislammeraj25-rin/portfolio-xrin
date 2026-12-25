@@ -177,7 +177,6 @@ collections:
               - { name: label, label: Name, widget: string }
               - { name: href, label: Address, widget: string, required: false, pattern: ['^(https?://|/)\S+$', 'Paste the full address, starting with https://'] }
               - { name: file, label: Or a file, widget: file, choose_url: false, required: false, accept: .pdf, media_folder: /public/files/uploads, public_folder: /files/uploads }
-          - { name: backdrop, widget: hidden }
 
 singletons:
   - name: about

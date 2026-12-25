@@ -14,17 +14,14 @@ const next = projects[(i + 1) % projects.length];
 const vs = (t: string) => t.replace(/^Vs-/, 'V<sub>S</sub>-');
 const st = p.status.toLowerCase().replace(/[^a-z]+/g, '-');
 const ill = p.cover.src.includes('-render');
-const glass = p.backdrop === 'glass';
 const map = p.cover.src.includes('dmdp');
 const links = p.outputs.filter((o) => o.href);
 const cites = p.publication.includes('(20') || p.publication.includes('Springer');
 const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Results';
 ---
 <Base title={p.title} current="Research" description={p.summary} back={{ href: `/research/#p-${p.slug}`, label: 'All research' }}>
-  {glass && <div class="gl-bg" aria-hidden="true"></div>}
+  <div class="gl-bg" aria-hidden="true"></div>
   <header class="ph">
-    {!glass && <img class="bgimg" src="/img/bg/bg-contours-sm.webp" srcset="/img/bg/bg-contours-sm.webp 1200w, /img/bg/bg-contours.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high" decoding="async">}
-    <div class="scrim" aria-hidden="true"></div>
     <figure class:list={['ph-art', p.slug, { map }]}>
       <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} decoding="async">
       {ill && <figcaption>3D render, for illustration</figcaption>}
