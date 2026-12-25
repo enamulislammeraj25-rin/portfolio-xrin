@@ -1,22 +1,25 @@
 # Md Enamul Islam Bhuiyan Meraj — academic website
 
-Static site built with [Astro](https://astro.build) and plain CSS. No client-side framework; the only script is the small inline mobile-menu toggle.
+Static site built with [Astro](https://astro.build) and plain CSS. No client-side framework, only small scripts.
 
 ## Routes
 
-- `/` — home: name, role, selected research, publications, education, interests and tools, awards, contact
-- `/portfolio/` — all projects
-- `/portfolio/<slug>/` — one page per project (context, role, methods, evidence, publication status, outputs)
-- `/cv.pdf` — CV (PDF)
-- `/files/<project>/*.pdf` — figure PDFs
-- `404`
+- `/`: home (about, path, research, publications, education, skills and awards, contact)
+- `/research/` and `/research/<slug>/`: all projects, one page per project
+- `/publications/`
+- `/cv.pdf`: always the newest CV uploaded in the admin panel
+- `/admin/`: admin panel
 
 ## Edit content
 
-- Profile, links, education, publications, skills, awards: `src/data/site.ts`
-- Projects: `src/data/projects.ts`
-- Styles: `src/styles/global.css`
-- Images: `public/img/` (WebP; backgrounds in `public/img/bg/` are procedurally rendered)
+Open `/admin/` and sign in with a GitHub access key (fine-grained token, only this repository, Contents: read and write).
+The panel is [Sveltia CMS](https://sveltiacms.app) 5.22.0 (MIT), stored in `public/admin/cms/`. Its forms are in `public/admin/config.yml`.
+Each save is a commit to the branch named there under `backend.branch`, and Vercel then builds the site again.
+
+- Texts: `src/content/` (JSON, written by the panel)
+- Uploaded pictures: `public/img/uploads/`. Uploaded PDFs: `public/files/uploads/` and `public/files/cv/`
+- Checks at build time: `src/data/load.ts`, `projects.ts`, `site.ts`. If something required is missing, the build stops and the last good version stays online.
+- Only in code: colours and layout (`src/styles/global.css`), animations, pile test charts (`src/data/pile-tests.ts`)
 
 ## Run
 

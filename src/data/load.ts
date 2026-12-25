@@ -26,7 +26,7 @@ function clean(v: unknown): unknown {
 }
 
 export function load<T extends z.ZodType>(file: string, data: unknown, schema: T): z.infer<T> {
-  const r = schema.safeParse(clean(data) ?? {});
+  const r = schema.safeParse(clean(data) ?? (Array.isArray(data) ? [] : {}));
   if (r.success) return r.data;
   return fail(file, r.error.issues.map((i) => {
     const where = i.path.map((k) => (typeof k === 'number' ? `item ${k + 1}` : String(k))).join(' > ') || 'file';

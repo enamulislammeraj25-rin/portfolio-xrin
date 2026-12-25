@@ -84,22 +84,20 @@ const kinds = [
   { group: 'Theses' },
   { group: 'Presentations' },
 ];
-const pubs = load('publications.json', publicationsJson, z.object({
-  publications: z.array(z.object({
-    type: z.enum(kinds.map((k) => k.group) as [string, ...string[]]),
-    authors: text.optional(),
-    year: text.optional(),
-    title: text,
-    journal: text.optional(),
-    details: text.optional(),
-    status: text,
-    pdf: upload.optional(),
-    project: text.optional(),
-    links: z.array(z.object({ label: text, href: link })).default([]),
-    apa: text.optional(),
-    bibtex: text.optional(),
-  })).default([]),
-})).publications;
+const pubs = load('publications.json', publicationsJson, z.array(z.object({
+  type: z.enum(kinds.map((k) => k.group) as [string, ...string[]]),
+  authors: text.optional(),
+  year: text.optional(),
+  title: text,
+  journal: text.optional(),
+  details: text.optional(),
+  status: text,
+  pdf: upload.optional(),
+  project: text.optional(),
+  links: z.array(z.object({ label: text, href: link })).default([]),
+  apa: text.optional(),
+  bibtex: text.optional(),
+})));
 type RawPub = (typeof pubs)[number];
 
 const dot = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
@@ -144,4 +142,4 @@ export const path = load('site/path.json', pathJson, z.object({
 })).steps.map((s) => {
   checkLink('site/path.json', s.link, slugs);
   return { d: s.date, t: s.text, href: s.link, future: s.future };
-});
+}).sort((a, b) => Number(!!a.future) - Number(!!b.future)); // a new past step may be added below the future ones

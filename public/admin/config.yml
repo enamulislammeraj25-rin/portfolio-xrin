@@ -1,0 +1,310 @@
+# Forms of the admin panel (Sveltia CMS). Each form writes one JSON file in src/content/,
+# and src/data/*.ts checks those files when the site is built.
+backend:
+  name: github
+  repo: enamulislammeraj25-rin/portfolio-xrin
+  # Preview branch. Change to "main" at launch, together with the live site.
+  branch: claude/project-thread-q2j5ol
+  auth_methods: [token]
+  commit_messages:
+    create: 'Admin: add {{collection}} "{{slug}}"'
+    update: 'Admin: change {{collection}} "{{slug}}"'
+    delete: 'Admin: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Admin: upload "{{path}}"'
+    deleteMedia: 'Admin: delete "{{path}}"'
+
+app_title: Website admin
+logo:
+  src: /favicon.svg
+show_preview_links: false
+editor:
+  preview: false
+  assistant: false
+
+media_folder: public/img/uploads
+public_folder: /img/uploads
+media_libraries:
+  stock_assets: false
+  default:
+    config:
+      # 20 MB per file
+      max_file_size: 20971520
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 85, width: 2000 }
+        svg: { optimize: true }
+
+slug:
+  encoding: ascii
+  maxlength: 60
+
+output:
+  omit_empty_optional_fields: true
+
+# Pictures and files that came with the site, so the forms can show them.
+asset_collections:
+  - { name: covers, label: First covers, media_folder: public/img/covers, public_folder: /img/covers }
+  - { name: work, label: First figures, media_folder: public/img/work, public_folder: /img/work }
+  - { name: research, label: First maps, media_folder: public/img/research, public_folder: /img/research }
+
+fieldsets:
+  figure:
+    - { name: src, label: Picture, widget: image, choose_url: false }
+    - { name: alt, label: What the picture shows, widget: string, hint: 'One sentence for people who cannot see it. Example: Contour plot of excess pore pressure under the embankment.' }
+    - { name: caption, label: Caption, widget: string }
+    - { name: pdf, label: PDF version, widget: file, choose_url: false, required: false, accept: .pdf, media_folder: /public/files/uploads, public_folder: /files/uploads }
+
+collections:
+  - name: publications
+    label: Publications
+    label_singular: publication
+    icon: menu_book
+    description: 'Papers, theses and presentations. To change the order, press Reorder and drag.'
+    file: src/content/publications.json
+    summary: '{{title}}'
+    table_columns: [title, type, status]
+    fields:
+      - name: type
+        label: Shown under
+        widget: select
+        options: [Journal articles, Conference papers, Manuscripts in preparation, Theses, Presentations]
+      - { name: authors, label: Authors, widget: string, required: false, hint: 'Example: Meraj, M. E. I. B., & Ansary, M. A. Your own name turns bold by itself.' }
+      - { name: year, label: Year, widget: string, required: false, pattern: ['^\d{4}$', 'Write a year with four digits, like 2026'], hint: Leave empty if it is not published yet. }
+      - { name: title, label: Title, widget: text }
+      - { name: journal, label: Journal or proceedings, widget: string, required: false, hint: Shown in italics. }
+      - { name: details, label: Rest of the reference, widget: text, required: false, hint: 'What comes after the journal. Example: 12(3), 45–67 or CUET, Chattogram, Bangladesh' }
+      - { name: status, label: Status line, widget: string, hint: 'Example: Published 2026, or Under peer review · submitted Oct 2026' }
+      - { name: pdf, label: PDF, widget: file, choose_url: false, required: false, accept: .pdf, media_folder: /public/files/uploads, public_folder: /files/uploads, hint: 'Everyone can open this file. Upload it only if the publisher allows it.' }
+      - { name: project, label: Project page, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], required: false }
+      - name: links
+        label: Other links
+        label_singular: link
+        widget: list
+        required: false
+        summary: '{{fields.label}}'
+        fields:
+          - { name: label, label: Name, widget: string, hint: 'Example: DOI or ResearchGate' }
+          - { name: href, label: Address, widget: string, pattern: ['^https?://\S+$', 'Paste the full address, starting with https://'] }
+      - { name: apa, label: APA citation, widget: text, required: false, hint: Shown when a visitor opens "Cite". }
+      - { name: bibtex, label: BibTeX, widget: text, required: false }
+
+  - name: projects
+    label: Projects
+    label_singular: project
+    icon: science
+    description: 'Each project gets its own page and card. To change the order of the cards, press Reorder and drag. The first card is the large one.'
+    folder: src/content/projects
+    extension: json
+    format: json
+    reorder: { key: position }
+    slug:
+      template: '{{title}}'
+      editable: [create]
+      hint: 'The last part of the page address, like /research/ert-survey/. Keep it short. It cannot be changed later.'
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use only small letters, numbers and hyphens']
+    summary: '{{title}}'
+    thumbnail: cover.src
+    field_groups:
+      - name: card
+        label: Card and header
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: summary, label: Short summary, widget: text, hint: One or two sentences. Shown on the card and under the title. }
+          - name: cover
+            label: Cover picture
+            widget: object
+            fields:
+              - { name: src, label: Picture, widget: image, choose_url: false, hint: 'A wide picture (16:9) works best, at least 1200 pixels wide.' }
+              - { name: alt, label: What the picture shows, widget: string, hint: One sentence for people who cannot see it. }
+          - name: cat
+            label: Filter button
+            widget: select
+            options:
+              - { label: Field, value: field }
+              - { label: Laboratory, value: lab }
+              - { label: Numerical & Data, value: numerical }
+              - { label: Review, value: review }
+          - { name: group, label: Group, widget: select, options: [Research and manuscripts, Field and laboratory, Numerical practice], hint: Decides which project comes next when a visitor presses "Next". }
+          - { name: area, label: Research area, widget: string, hint: 'Example: Soft-soil improvement' }
+          - { name: kind, label: Kind of work, widget: string, hint: 'Example: M.Sc. thesis, Field survey, Journal manuscript' }
+          - { name: status, label: Status, widget: string, hint: 'Example: Ongoing, Completed, Under peer review' }
+          - { name: period, label: Time, widget: string, required: false, hint: 'Example: May 2025 – Feb 2027 (expected)' }
+          - { name: tags, label: Tags, label_singular: tag, widget: list, required: false, field: { name: tag, label: Tag, widget: string } }
+      - name: page
+        label: Page text
+        fields:
+          - { name: role, label: Your role, widget: text }
+          - { name: supervisor, label: Supervisor, widget: string, required: false }
+          - { name: keyOutput, label: Key output, widget: text }
+          - { name: context, label: Context, label_singular: paragraph, widget: list, min: 1, field: { name: paragraph, label: Paragraph, widget: text } }
+          - { name: methods, label: Methodology, label_singular: step, widget: list, min: 1, hint: Each step is one box on the page., field: { name: step, label: Step, widget: text } }
+          - { name: scope, label: Scope and limitations, widget: text }
+      - name: results
+        label: Results and figures
+        fields:
+          - name: blocks
+            label: Sections
+            label_singular: section
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.heading}}'
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: tag, label: Small label, widget: string, required: false, hint: 'Example: PLAXIS 2D · Mohr–Coulomb' }
+              - { name: points, label: Boxes, label_singular: box, widget: list, required: false, field: { name: point, label: Text, widget: text } }
+              - { name: body, label: Paragraphs, label_singular: paragraph, widget: list, required: false, field: { name: paragraph, label: Paragraph, widget: text } }
+              - { name: figs, label: Figures, label_singular: figure, widget: list, required: false, collapsed: true, summary: '{{fields.caption}}', thumbnail: src, fields: [{ include: figure }] }
+              - { name: charts, widget: hidden }
+      - name: photos
+        label: Field photographs
+        fields:
+          - { name: evidence, label: Photographs, label_singular: photograph, widget: list, required: false, collapsed: true, summary: '{{fields.caption}}', thumbnail: src, fields: [{ include: figure }] }
+          - { name: evidenceNote, label: Note about the figures, widget: text, required: false, hint: 'Example: Survey results are not shown here.' }
+      - name: outputs
+        label: Publication and links
+        fields:
+          - { name: publication, label: Publication, widget: text, hint: 'The full reference, or a short line such as "Not published yet."' }
+          - name: outputs
+            label: Outputs
+            label_singular: output
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.label}}'
+            hint: An output with an address or a file becomes a link in the summary box.
+            fields:
+              - { name: label, label: Name, widget: string }
+              - { name: href, label: Address, widget: string, required: false, pattern: ['^(https?://|/)\S+$', 'Paste the full address, starting with https://'] }
+              - { name: file, label: Or a file, widget: file, choose_url: false, required: false, accept: .pdf, media_folder: /public/files/uploads, public_folder: /files/uploads }
+          - { name: backdrop, widget: hidden }
+
+singletons:
+  - name: about
+    label: About
+    icon: person
+    file: src/content/site/about.json
+    fields:
+      - { name: position, label: Position, widget: string, hint: Shown under your name on the home page. }
+      - { name: department, label: Department, widget: string }
+      - { name: lead, label: Opening lines, widget: text }
+      - { name: body, label: Paragraphs, label_singular: paragraph, widget: list, min: 1, field: { name: paragraph, label: Paragraph, widget: text } }
+      - { name: interests, label: Research interests, label_singular: interest, widget: list, min: 1, field: { name: interest, label: Interest, widget: string } }
+      - { name: description, label: Description for Google, widget: text, hint: 'One or two sentences. Search engines show it under the name of the site.' }
+  - name: contact
+    label: Contact and CV
+    icon: mail
+    file: src/content/site/contact.json
+    fields:
+      - { name: cv, label: CV (PDF), widget: file, accept: .pdf, choose_url: false, media_folder: /public/files/cv, public_folder: /files/cv, hint: 'The newest file always opens at /cv.pdf. Everyone can read it, so leave out your phone number and home address.' }
+      - { name: heading, label: Heading, widget: string, hint: Also shown at the bottom of the first screen. }
+      - { name: text, label: Text, widget: text }
+      - { name: email, label: Personal email, widget: string, type: email }
+      - { name: emailInstitutional, label: BUET email, widget: string, type: email }
+      - { name: location, label: Place, widget: string }
+      - { name: address, label: Address line, widget: string }
+      - name: links
+        label: Profiles
+        label_singular: profile
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.label}}'
+        hint: Google Scholar, ORCID, ResearchGate and LinkedIn have their own icons. Any other name gets a link icon.
+        fields:
+          - { name: label, label: Name, widget: string }
+          - { name: href, label: Address, widget: string, pattern: ['^https?://\S+$', 'Paste the full address, starting with https://'] }
+  - name: education
+    label: Education
+    icon: school
+    file: src/content/site/education.json
+    fields:
+      - name: university
+        label: University
+        label_singular: degree
+        widget: list
+        collapsed: true
+        summary: '{{fields.degree}}'
+        fields:
+          - { name: degree, label: Degree, widget: string }
+          - { name: school, label: University, widget: string }
+          - { name: place, label: City, widget: string }
+          - { name: period, label: Time, widget: string }
+          - { name: grade, label: Result, widget: string, required: false }
+          - { name: thesis, label: Thesis, widget: text, required: false }
+          - { name: supervisor, label: Supervisor, widget: string, required: false }
+          - { name: coursework, label: Coursework, widget: text, required: false }
+      - name: school
+        label: School
+        label_singular: certificate
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.level}}'
+        fields:
+          - { name: level, label: Certificate, widget: string }
+          - { name: school, label: School, widget: string }
+          - { name: period, label: Time, widget: string }
+          - { name: result, label: Result, widget: string, required: false }
+  - name: skills
+    label: Skills and awards
+    icon: workspace_premium
+    file: src/content/site/skills.json
+    fields:
+      - name: skills
+        label: Skills
+        label_singular: skill group
+        widget: list
+        collapsed: true
+        summary: '{{fields.name}}'
+        fields:
+          - { name: name, label: Group, widget: string }
+          - { name: text, label: Skills, widget: text }
+      - name: awards
+        label: Awards
+        label_singular: award
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.name}}'
+        fields:
+          - { name: name, label: Award, widget: string }
+          - { name: by, label: Given by, widget: string, required: false }
+          - { name: year, label: Year, widget: string, required: false }
+  - name: path
+    label: Path so far
+    icon: timeline
+    file: src/content/site/path.json
+    fields:
+      - name: steps
+        label: Steps
+        label_singular: step
+        widget: list
+        collapsed: true
+        min: 2
+        max: 12
+        summary: '{{fields.date}}: {{fields.text}}'
+        hint: 'Oldest first. About 10 short steps look best.'
+        fields:
+          - { name: date, label: Date, widget: string, hint: 'Example: Oct 2026' }
+          - { name: text, label: Text, widget: string }
+          - { name: link, label: Opens, widget: string, pattern: ['^(https?://|/)\S*$', 'Start with / for a page of this site, or with https://'], hint: 'Example: /publications/ or /#education or /research/ert-survey/' }
+          - { name: future, label: Still ahead, widget: boolean, required: false, hint: Turn on for steps that have not happened yet. }
+  - name: directions
+    label: Research directions
+    icon: hub
+    file: src/content/site/directions.json
+    fields:
+      - name: directions
+        label: Directions
+        label_singular: direction
+        widget: list
+        collapsed: true
+        min: 1
+        summary: '{{fields.title}}'
+        hint: The map at the top of the Research page. Add a new project here to connect it with a line.
+        fields:
+          - { name: id, widget: hidden }
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text }
+          - { name: projects, label: Projects, widget: relation, collection: projects, value_field: '{{slug}}', display_fields: [title], search_fields: [title], multiple: true, required: false }
