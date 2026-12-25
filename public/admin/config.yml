@@ -3,8 +3,8 @@
 backend:
   name: github
   repo: enamulislammeraj25-rin/portfolio-xrin
-  # Preview branch. Change to "main" at launch, together with the live site.
-  branch: claude/project-thread-q2j5ol
+  # Every save goes to the live site.
+  branch: main
   auth_methods: [token]
   commit_messages:
     create: 'Admin: add {{collection}} "{{slug}}"'
