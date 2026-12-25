@@ -53,6 +53,7 @@ fieldsets:
     - { name: alt, label: What the picture shows, widget: string, hint: 'One sentence for people who cannot see it. Example: Contour plot of excess pore pressure under the embankment.' }
     - { name: caption, label: Caption, widget: string }
     - { name: pdf, label: PDF version, widget: file, choose_url: false, required: false, accept: .pdf, media_folder: /public/files/uploads, public_folder: /files/uploads }
+    - { name: video, label: Video, widget: file, choose_url: false, required: false, accept: '.mp4,.webm', media_folder: /public/files/uploads, public_folder: /files/uploads, hint: 'MP4 file, best under 25 MB. The picture above is shown until someone presses play.' }
 
 collections:
   - name: publications

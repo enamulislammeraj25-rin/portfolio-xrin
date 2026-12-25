@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
+import Viewer from '../../components/Viewer.astro';
 import PileCharts from '../../components/PileCharts.astro';
 import { projects } from '../../data/projects';
 
@@ -17,11 +18,14 @@ const links = p.outputs.filter((o) => o.href);
 const cites = p.publication.includes('(20') || p.publication.includes('Springer');
 const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Results';
 ---
-<Base footer={false} title={p.title} current="Research" description={p.summary} back={{ href: `/research/#p-${p.slug}`, label: 'All research' }}>
+<Base footer={false} title={p.title} current="Research" description={p.summary} back={{ href: `/research/#p-${p.slug}`, label: 'Back' }}>
   <div class="gl-bg" aria-hidden="true"></div>
   <header class="ph">
     <figure class:list={['ph-art', p.slug, { map }]}>
-      <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} decoding="async">
+      <button type="button" class="ph-b" data-view="image" data-src={p.cover.src} data-w={p.cover.w} data-h={p.cover.h} data-cap={p.title}>
+        <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} decoding="async" draggable="false">
+        <span class="sr">(view larger)</span>
+      </button>
       {ill && <figcaption>3D render, for illustration</figcaption>}
       {map && <figcaption class="ph-key">Ground elevation (SRTM)<span>4 m<i aria-hidden="true"></i>18 m</span></figcaption>}
     </figure>
@@ -84,7 +88,7 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
         <div><dt class="m">Key output</dt><dd>{p.keyOutput}</dd></div>
         {(links.length > 0 || cites) && (
           <div><dt class="m">Links</dt><dd>
-            {links.length > 0 && <ul class="sum-l">{links.map((o) => <li><a href={o.href} rel="noopener">{o.label} ↗</a></li>)}</ul>}
+            {links.length > 0 && <ul class="sum-l">{links.map((o) => <li>{/\.pdf$/i.test(o.href!) && o.href!.startsWith('/') ? <button type="button" data-view="pdf" data-src={o.href} data-cap={p.title}>{o.label}</button> : <a href={o.href} rel="noopener">{o.label} ↗</a>}</li>)}</ul>}
             {cites && (
               <details class="sum-cite"><summary class="m">Full citation</summary><p>{p.publication}</p></details>
             )}
@@ -94,4 +98,5 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
       </dl>
     </aside>
   </main>
+  <Viewer />
 </Base>

@@ -86,6 +86,14 @@ const year = new Date().getFullYear();
       function f(){t.classList.toggle('stuck',window.scrollY>60);}
       f();window.addEventListener('scroll',f,{passive:true});
     })();
+    // "Back" returns to the page and place the visitor came from; with no such page it opens the research list.
+    (function(){
+      var b=document.querySelector('.top .back');if(!b)return;
+      b.addEventListener('click',function(e){
+        if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        if(history.length>1&&document.referrer.indexOf(location.origin+'/')===0){e.preventDefault();history.back();}
+      });
+    })();
   </script>
   <button class="jump" type="button" hidden aria-label="Go to the bottom of the page">
     <svg class="jump-r" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26.5"/><circle class="jump-p" cx="28" cy="28" r="26.5" pathLength="1"/></svg>

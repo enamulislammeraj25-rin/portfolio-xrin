@@ -1,0 +1,17 @@
+---
+// The viewer of the project pages: photographs, figures, PDFs and videos open on top of the page. Logic: src/scripts/viewer.ts
+---
+<dialog class="vw" aria-labelledby="vw-cap">
+  <div class="vw-bar">
+    <p id="vw-cap"></p>
+    <div class="vw-zoom">
+      <button type="button" data-do="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-do="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button type="button" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="vw-stage" tabindex="0" role="group" aria-label="Content"></div>
+  <button type="button" class="vw-go prev" data-do="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="vw-go next" data-do="next" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<script>import '../scripts/viewer';</script>

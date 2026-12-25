@@ -2,7 +2,7 @@
 // This file only checks them, reads the picture sizes and puts them in order.
 import { load, text, link, upload, imageSize, fileKB, checkLink, z } from './load';
 
-const figSchema = z.object({ src: upload, alt: text, caption: text, pdf: upload.optional() });
+const figSchema = z.object({ src: upload, alt: text, caption: text, pdf: upload.optional(), video: upload.optional() });
 const list = z.array(text).min(1);
 const schema = z.object({
   title: text,
@@ -38,7 +38,7 @@ const schema = z.object({
 
 type Raw = z.infer<typeof schema>;
 type RawBlock = NonNullable<Raw['blocks']>[number];
-export type Fig = z.infer<typeof figSchema> & { w: number; h: number; pdfKB?: number };
+export type Fig = z.infer<typeof figSchema> & { w: number; h: number };
 export type Block = Omit<RawBlock, 'figs'> & { figs?: Fig[] };
 export type Project = Omit<Raw, 'cover' | 'evidence' | 'blocks' | 'outputs'> & {
   slug: string;
@@ -56,11 +56,10 @@ const all: Project[] = await Promise.all(Object.entries(files).map(async ([path,
   const slug = slugOf(path);
   const file = `projects/${slug}.json`;
   const p = load(file, data, schema);
-  const figs = (list?: z.infer<typeof figSchema>[]) => list && Promise.all(list.map(async (f): Promise<Fig> => ({
-    ...f,
-    ...(await imageSize(file, f.src)),
-    ...(f.pdf ? { pdfKB: fileKB(file, f.pdf) } : {}),
-  })));
+  const figs = (list?: z.infer<typeof figSchema>[]) => list && Promise.all(list.map(async (f): Promise<Fig> => {
+    for (const doc of [f.pdf, f.video]) if (doc) fileKB(file, doc); // stops the build if the file is missing
+    return { ...f, ...(await imageSize(file, f.src)) };
+  }));
   return {
     ...p,
     slug,
