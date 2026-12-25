@@ -1267,16 +1267,9 @@ body{background:var(--bg)}
 .sum-cite summary:hover{color:var(--gold)}
 .sum-cite p{margin:8px 0 0;font-size:var(--t-sm);color:var(--soft)}
 .sum-note{color:var(--mute)!important;font-size:var(--t-sm)!important}
-.pnav{margin:0 var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 0 22px;border-top:1px solid var(--line)}
-.pnav a{display:block;padding:4px 0}
-.pnav span{color:var(--mute);font-size:var(--t-xs)}
-.pnav b{display:block;margin-top:4px;font:500 var(--t-xl)/1.25 var(--disp);color:#f6efe2;text-transform:none;letter-spacing:0;transition:color .2s ease}
-.pnav b sub{font-size:.6em}
-.pnav a:hover b,.pnav a:focus-visible b{color:var(--gold)}
-.pnav .nx{text-align:right}
 @media (max-width:1100px){.pd .figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){.pd{grid-template-columns:minmax(0,1fr)}.pd-rail{position:static;order:-1}}
-@media (max-width:860px){.ph-in{padding:84px 0 22px}.ph-in,.pd,.pnav{margin:0 16px}.pnav{grid-template-columns:minmax(0,1fr)}.pnav .nx{text-align:left}.pd .figs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.ph-in{padding:84px 0 22px}.ph-in,.pd{margin:0 16px}.pd .figs{grid-template-columns:minmax(0,1fr)}}
 
 @media (prefers-reduced-motion:reduce){.rt-l a{transition:none}.rt-l a:hover{transform:none}}
 @media (min-width:861px){.sc-wrap{padding:0}}
@@ -1488,7 +1481,7 @@ html:not(.js) .fit-hint{display:none}
 .jump:hover,.jump:focus-visible{color:var(--hot);background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03)),rgba(var(--bg-rgb),.88);box-shadow:0 14px 34px -12px rgba(0,0,0,.9),0 0 18px -1px var(--hot-glow)}
 .jump:hover circle,.jump:focus-visible circle{stroke:var(--hot)}
 /* titles inside a lit box */
-.pl-i:hover :is(.pl-s,.pl-n,.pl-t b),.pl-i:focus-within :is(.pl-s,.pl-n,.pl-t b),.sc-wrap .sc a:hover h3,.fit-b.hot :is(.fit-dir,.fit-pt),.pnav a:hover b,.pnav a:focus-visible b{color:var(--hot)}
+.pl-i:hover :is(.pl-s,.pl-n,.pl-t b),.pl-i:focus-within :is(.pl-s,.pl-n,.pl-t b),.sc-wrap .sc a:hover h3,.fit-b.hot :is(.fit-dir,.fit-pt){color:var(--hot)}
 /* lines under links, in the menu and on the timeline */
 :is(p,.prose,.pl-a,.pubh-l,.sum-l) a:hover,:is(p,.prose,.pl-a,.pubh-l,.sum-l) a:focus-visible,:is(.cite-d,.sum-cite) summary:hover,.pl-more:hover,.pl-more:focus-visible,.back:hover,.back:focus-visible,.mail:hover,.mail:focus-visible{color:var(--hot);border-color:var(--hot);text-decoration-color:var(--hot)}
 .nav ul a:hover,.nav ul a:focus-visible,.brand:hover,.brand:focus-visible,.rail a:hover,.rail a:focus-visible,.irow a:hover,.path-steps a:hover,.path-steps a:focus-visible,.path-steps a:hover .m{color:var(--hot)}
@@ -1589,7 +1582,7 @@ body:has(.gl-bg){background:none}
   .ph-art.map{padding:110px 16px 44px}.ph-art.map img{object-position:50% 50%}
   .ph-art figcaption{right:16px;bottom:44px}
 }
-:is(h1,h2,h3,h4,.pnav b,.mail){font-variant-numeric:lining-nums}
+:is(h1,h2,h3,h4,.mail){font-variant-numeric:lining-nums}
 
 /* ===== Tablet and phone fixes. Everything here sits inside max-width queries, so 1101px and wider is never touched ===== */
 @media (min-width:861px) and (max-width:1100px){
@@ -1766,3 +1759,8 @@ html:has(.top .back){scroll-padding-top:96px}
 .ground{display:flex;flex-direction:column}
 .ground .gin{padding-bottom:44px}
 .ground>.foot{position:relative;margin-top:auto}
+
+/* The CV link is in the side bar; the menu carries it only where there is no side bar (phones). */
+@media (min-width:861px){.nav-cv{display:none}}
+/* project pages end with their own content, without a footer */
+.gl-bg~.pd{padding-bottom:72px}

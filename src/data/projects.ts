@@ -10,7 +10,6 @@ const schema = z.object({
   summary: text,
   cover: z.object({ src: upload, alt: text }),
   cat: z.enum(['field', 'lab', 'numerical', 'review']),
-  group: z.enum(['Research and manuscripts', 'Field and laboratory', 'Numerical practice']),
   area: text,
   kind: text,
   status: text,
@@ -83,11 +82,6 @@ export const cats = [
   { id: 'review', label: 'Review' },
 ] as const;
 
-// Order of the cards: the "position" number of each project (1 is the large first card). New projects without one go last.
+// In the order of the cards: the "position" number of each project (1 is the large first card). New projects without one go last.
 const place = (p: Project) => p.position ?? 999;
-export const cards = [...all].sort((a, b) => place(a) - place(b) || a.title.localeCompare(b.title));
-
-// Order of "Previous" and "Next" on the project pages: by group. The ERT survey comes before the pile tests here.
-const groups = ['Research and manuscripts', 'Field and laboratory', 'Numerical practice'];
-const walk = (p: Project) => (p.slug === 'ert-survey' ? 2.5 : place(p));
-export const projects: Project[] = groups.flatMap((g) => cards.filter((p) => p.group === g).sort((a, b) => walk(a) - walk(b)));
+export const projects = [...all].sort((a, b) => place(a) - place(b) || a.title.localeCompare(b.title));

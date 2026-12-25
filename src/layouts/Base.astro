@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
         {nav.map((n) => (
           <li><a href={n.href} aria-current={current === n.label ? 'page' : undefined}>{n.label}</a></li>
         ))}
-        <li><a class="acc" href={person.cv}>CV (PDF) ↗</a></li>
+        <li class="nav-cv"><a class="acc" href={person.cv}>CV (PDF) ↗</a></li>
       </ul>
     </nav>
     {back && <a class="back m" href={back.href}><span aria-hidden="true">←</span> {back.label}</a>}
@@ -56,7 +56,7 @@ const year = new Date().getFullYear();
   {footer && (
     <footer class="foot solid m">
       <span>© {year} {person.name}</span>
-      <span><a href="/#contact">Contact</a> · <a href={person.cv}>CV (PDF)</a></span>
+      <span><a href="/#contact">Contact</a></span>
     </footer>
   )}
   <script is:inline>

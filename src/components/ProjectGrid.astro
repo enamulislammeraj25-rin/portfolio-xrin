@@ -1,5 +1,5 @@
 ---
-import { cards as list, cats } from '../data/projects';
+import { projects as list, cats } from '../data/projects';
 interface Props { id: string; intro?: boolean }
 const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');

@@ -9,8 +9,6 @@ export function getStaticPaths() {
 }
 const { i } = Astro.props;
 const p = projects[i];
-const prev = projects[(i - 1 + projects.length) % projects.length];
-const next = projects[(i + 1) % projects.length];
 const vs = (t: string) => t.replace(/^Vs-/, 'V<sub>S</sub>-');
 const st = p.status.toLowerCase().replace(/[^a-z]+/g, '-');
 const ill = p.cover.src.includes('-render');
@@ -19,7 +17,7 @@ const links = p.outputs.filter((o) => o.href);
 const cites = p.publication.includes('(20') || p.publication.includes('Springer');
 const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Results';
 ---
-<Base title={p.title} current="Research" description={p.summary} back={{ href: `/research/#p-${p.slug}`, label: 'All research' }}>
+<Base footer={false} title={p.title} current="Research" description={p.summary} back={{ href: `/research/#p-${p.slug}`, label: 'All research' }}>
   <div class="gl-bg" aria-hidden="true"></div>
   <header class="ph">
     <figure class:list={['ph-art', p.slug, { map }]}>
@@ -96,9 +94,4 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
       </dl>
     </aside>
   </main>
-
-  <nav class="pnav m" aria-label="More projects">
-    <a href={`/research/${prev.slug}/`}><span>← Previous</span><b set:html={vs(prev.title)} /></a>
-    <a class="nx" href={`/research/${next.slug}/`}><span>Next →</span><b set:html={vs(next.title)} /></a>
-  </nav>
 </Base>

@@ -124,7 +124,6 @@ collections:
               - { label: Laboratory, value: lab }
               - { label: Numerical & Data, value: numerical }
               - { label: Review, value: review }
-          - { name: group, label: Group, widget: select, options: [Research and manuscripts, Field and laboratory, Numerical practice], hint: Decides which project comes next when a visitor presses "Next". }
           - { name: area, label: Research area, widget: string, hint: 'Example: Soft-soil improvement' }
           - { name: kind, label: Kind of work, widget: string, hint: 'Example: M.Sc. thesis, Field survey, Journal manuscript' }
           - { name: status, label: Status, widget: string, hint: 'Example: Ongoing, Completed, Under peer review' }
