@@ -1,0 +1,70 @@
+{
+  "publications": [
+    {
+      "type": "Journal articles",
+      "authors": "Mottaqi, A., Meraj, M. E. I. B., & Ansary, M. A.",
+      "title": "Vacuum-based soft soil improvement: A PRISMA-guided systematic review with special emphasis on the High Vacuum Densification Method (HVDM)",
+      "journal": "Innovative Infrastructure Solutions",
+      "details": "(Springer)",
+      "status": "Under peer review · submitted Oct 2026",
+      "project": "hvdm-review"
+    },
+    {
+      "type": "Conference papers",
+      "authors": "Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A.",
+      "year": "2024",
+      "title": "Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading",
+      "journal": "Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024)",
+      "details": "CUET, Chattogram, Bangladesh",
+      "status": "Published 2024 · presented online",
+      "pdf": "/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf",
+      "project": "pile-sloping-ground",
+      "links": [
+        {
+          "label": "ResearchGate",
+          "href": "https://www.researchgate.net/publication/389965030_Behavior_of_single_pile_in_cohesionless_soil_on_horizontal_and_sloping_ground_surface_under_lateral_loading"
+        }
+      ],
+      "apa": "Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. In Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh (Paper ID 194).",
+      "bibtex": "@inproceedings{meraj2024pile,\n  author    = {Meraj, M. E. I. B. and Hridoy, K. H. and Alim, M. A.},\n  title     = {Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading},\n  booktitle = {Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024)},\n  address   = {Chattogram, Bangladesh},\n  organization = {Chittagong University of Engineering and Technology (CUET)},\n  year      = {2024},\n  note      = {Paper ID 194}\n}"
+    },
+    {
+      "type": "Manuscripts in preparation",
+      "authors": "Meraj, M. E. I. B., & Ansary, M. A.",
+      "title": "Regional liquefaction assessment of the DMDP area, Bangladesh, using shear wave velocity profiles: Deterministic, probabilistic, and manifestation-based approaches",
+      "status": "In preparation",
+      "project": "dmdp-liquefaction"
+    },
+    {
+      "type": "Manuscripts in preparation",
+      "authors": "Meraj, M. E. I. B., & Ansary, M. A.",
+      "title": "Comparative life cycle assessment and life cycle cost assessment of a geotextile-reinforced wrapped-face road embankment and a conventional earthen slope",
+      "status": "In preparation",
+      "project": "lca-embankment"
+    },
+    {
+      "type": "Theses",
+      "authors": "Meraj, M. E. I. B.",
+      "title": "Shear Wave Velocity Based Deterministic and Probabilistic Liquefaction Assessment of DMDP Area in Bangladesh",
+      "details": "M.Sc. Engg. thesis, Bangladesh University of Engineering and Technology. Supervisor: Prof. Dr. Mehedi Ahmed Ansary",
+      "status": "In progress · expected Feb 2027",
+      "project": "dmdp-liquefaction"
+    },
+    {
+      "type": "Theses",
+      "authors": "Meraj, M. E. I. B.",
+      "year": "2024",
+      "title": "Behavior of Single Pile in Cohesionless Soil on Horizontal and Sloping Ground Surface under Lateral Loading",
+      "details": "B.Sc. thesis, Rajshahi University of Engineering and Technology. Supervisor: Prof. Dr. Md. Abdul Alim",
+      "status": "Completed 2024",
+      "project": "pile-sloping-ground"
+    },
+    {
+      "type": "Presentations",
+      "title": "Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading",
+      "details": "7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh, 12–14 December 2024",
+      "status": "Presented online",
+      "pdf": "/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf"
+    }
+  ]
+}

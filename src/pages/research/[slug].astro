@@ -11,7 +11,6 @@ const { i } = Astro.props;
 const p = projects[i];
 const prev = projects[(i - 1 + projects.length) % projects.length];
 const next = projects[(i + 1) % projects.length];
-const photo = ['madhabdi-reconnaissance', 'ert-survey'].includes(p.slug);
 const vs = (t: string) => t.replace(/^Vs-/, 'V<sub>S</sub>-');
 const st = p.status.toLowerCase().replace(/[^a-z]+/g, '-');
 const ill = p.cover.src.includes('-render');
@@ -71,7 +70,7 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
       {p.evidence && (
         <section aria-labelledby="h-ev">
           <h2 class="m" id="h-ev">Field photographs</h2>
-          <div class="figs">{p.evidence.map((f) => <Figure fig={f} photo={photo} />)}</div>
+          <div class="figs">{p.evidence.map((f) => <Figure fig={f} photo />)}</div>
         </section>
       )}
 

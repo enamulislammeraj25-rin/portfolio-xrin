@@ -8,14 +8,12 @@ import PubList from '../components/PubList.astro';
 import AboutMe from '../components/AboutMe.astro';
 import PathProfile from '../components/PathProfile.astro';
 import { icons } from '../data/icons';
-import { person, links, education, publications, directions, schooling, skills, awards } from '../data/site';
-import { featured, projects, pad, indexOf } from '../data/projects';
+import { person, links, contact, education, directions, schooling, skills, awards } from '../data/site';
 const year = new Date().getFullYear();
-const lead = ['dmdp-liquefaction', 'hvdm-review', 'madhabdi-reconnaissance', 'pile-sloping-ground'].map((s) => projects.find((p) => p.slug === s)!);
 // Every level of education, from the M.Sc. down to the PSC, in the same cards as Publications (.pl-*).
-type Edu = { title: string; school: string; period: string; result: string; facts: [string, string][] };
+type Edu = { title: string; school: string; period: string; result?: string; facts: [string, string][] };
 const eduGroups: { group: string; items: Edu[] }[] = [
-  { group: 'University', items: education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, facts: [['Thesis', e.thesis], ['Supervisor', e.supervisor], ['Coursework', e.coursework]] })) },
+  { group: 'University', items: education.map((e) => ({ title: e.degree, school: `${e.school}, ${e.place}`, period: e.period, result: e.grade, facts: ([['Thesis', e.thesis], ['Supervisor', e.supervisor], ['Coursework', e.coursework]] as [string, string | undefined][]).filter((f): f is [string, string] => !!f[1]) })) },
   { group: 'School', items: schooling.map((x) => ({ title: x.level, school: x.school, period: x.period, result: x.result, facts: [] })) },
 ];
 const jsonld = {
@@ -55,7 +53,7 @@ const jsonld = {
       </div>
       <div class="bl m halo">{person.location}</div>
       <div class="bc"><Rail inline /></div>
-      <div class="br m halo"><a href="#contact">Open to PhD opportunities ↗</a></div>
+      <div class="br m halo"><a href="#contact">{contact.heading} ↗</a></div>
     </div>
   </div>
 
@@ -116,13 +114,13 @@ const jsonld = {
           <section class="pl-g" aria-labelledby="sk-0">
             <h3 class="pl-h" id="sk-0">Skills</h3>
             <ol class="pl-l" role="list">
-              {skills.map((x) => <li class="pl-i"><h4 class="pl-n">{x.k}</h4><p class="pl-t">{x.v}</p></li>)}
+              {skills.map((x) => <li class="pl-i"><h4 class="pl-n">{x.name}</h4><p class="pl-t">{x.text}</p></li>)}
             </ol>
           </section>
           <section class="pl-g" aria-labelledby="sk-1">
             <h3 class="pl-h" id="sk-1">Awards</h3>
             <ol class="pl-l" role="list">
-              {awards.map((x) => <li class="pl-i"><h4 class="pl-n">{x.t}</h4><p class="pl-t">{[x.by, x.y].filter(Boolean).join('. ')}</p></li>)}
+              {awards.map((x) => <li class="pl-i"><h4 class="pl-n">{x.name}</h4><p class="pl-t">{[x.by, x.year].filter(Boolean).join('. ')}</p></li>)}
             </ol>
           </section>
         </div>
@@ -138,8 +136,8 @@ const jsonld = {
         <h2 class="m" id="h-contact">Contact</h2>
         <div class="ct">
           <div class="ct-main">
-            <p class="ct-h">Open to PhD opportunities</p>
-            <p class="ct-p">My work is on liquefaction, ground improvement and numerical modelling of soil. If your group works on any of these, please write to me.</p>
+            <p class="ct-h">{contact.heading}</p>
+            <p class="ct-p">{contact.text}</p>
             <dl class="ct-mail">
               {[['Personal', person.email], ['BUET', person.emailInstitutional]].map(([k, v]) => (
                 <div>
@@ -154,13 +152,13 @@ const jsonld = {
             <ul class="ct-l" role="list">
               {[{ label: 'CV', name: 'Curriculum vitae (PDF)', href: person.cv }, ...links.map((l) => ({ ...l, name: l.label }))].map((l) => (
                 <li><a href={l.href} rel={l.label === 'CV' ? undefined : 'me noopener'}>
-                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[l.label]} />
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[l.label] ?? icons.Link} />
                   <span>{l.name}</span><i aria-hidden="true">↗</i>
                 </a></li>
               ))}
             </ul>
           </div>
-          <p class="ct-a">{person.dept}, Dhaka 1000, Bangladesh</p>
+          <p class="ct-a">{contact.address}</p>
         </div>
       </div>
       <footer class="foot m"><span>© {year} {person.name}</span><span>{person.location}</span></footer>

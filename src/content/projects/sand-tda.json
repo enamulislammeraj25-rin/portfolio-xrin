@@ -1,0 +1,37 @@
+{
+  "title": "Sand gradation and TDA content in sand–TDA mixtures",
+  "position": 8,
+  "summary": "Experimental study of how sand gradation and tire-derived aggregate content affect shear strength and compressibility.",
+  "cover": {
+    "src": "/img/covers/tda-render.webp",
+    "alt": "3D render of sand mixed with black tire chips in a brass direct shear box."
+  },
+  "cat": "lab",
+  "group": "Research and manuscripts",
+  "area": "Recycled materials in soil",
+  "kind": "Laboratory",
+  "status": "Ongoing",
+  "tags": [
+    "Direct shear",
+    "Consolidation",
+    "TDA"
+  ],
+  "role": "Contributor: literature review, research-objective development, direct shear testing and ongoing consolidation testing.",
+  "keyOutput": "Laboratory dataset in progress, intended for journal publication.",
+  "context": [
+    "An experimental study of the effects of sand gradation and tire-derived aggregate (TDA) content on the shear strength and compressibility of sand–TDA mixtures. Findings are intended for journal publication."
+  ],
+  "methods": [
+    "Literature review and research-objective development.",
+    "Direct shear testing.",
+    "Consolidation testing (ongoing)."
+  ],
+  "evidenceNote": "Results are not shown while testing is in progress.",
+  "scope": "Direct shear and consolidation tests on sand–TDA mixtures. Consolidation testing is still running.",
+  "publication": "Intended for journal publication.",
+  "outputs": [
+    {
+      "label": "Laboratory dataset (in progress)"
+    }
+  ]
+}

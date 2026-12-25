@@ -1,0 +1,60 @@
+{
+  "title": "Madhabdi earthquake reconnaissance",
+  "position": 2,
+  "summary": "ATC-20 rapid safety evaluations of more than 50 structures in Narsingdi and Narayanganj after the 21 November 2025 earthquake.",
+  "cover": {
+    "src": "/img/work/madhabdi-team-masonry.webp",
+    "alt": "Survey team beside a collapsed masonry wall after the Madhabdi earthquake."
+  },
+  "cat": "field",
+  "group": "Field and laboratory",
+  "area": "Post-earthquake reconnaissance",
+  "kind": "Field survey",
+  "status": "Completed",
+  "period": "Nov 2025",
+  "tags": [
+    "ATC-20",
+    "Damage survey",
+    "Earthquake"
+  ],
+  "role": "Member of the BUET research team that responded to the 21 November 2025 Madhabdi earthquake.",
+  "keyOutput": "ATC-20 rapid safety evaluations of more than 50 structures.",
+  "context": [
+    "Post-earthquake reconnaissance in Narsingdi and Narayanganj after the 21 November 2025 Madhabdi earthquake."
+  ],
+  "methods": [
+    "ATC-20 rapid safety evaluation of more than 50 structures, through exterior and interior inspections.",
+    "Recorded construction type, structural damage and hazards, and the applicable ATC-20 safety category.",
+    "Recorded GPS location, occupancy and available foundation information."
+  ],
+  "evidence": [
+    {
+      "src": "/img/work/madhabdi-team-college.webp",
+      "alt": "Five members of the reconnaissance team standing in front of a college administration building.",
+      "caption": "Reconnaissance team at Palash Residential Model College, Palash, Narsingdi."
+    },
+    {
+      "src": "/img/work/madhabdi-team-masonry.webp",
+      "alt": "Reconnaissance team standing beside the rubble of a collapsed masonry building.",
+      "caption": "With the reconnaissance team at a collapsed masonry building."
+    },
+    {
+      "src": "/img/work/crack.webp",
+      "alt": "Interior masonry wall with diagonal and stepped cracks.",
+      "caption": "Interior wall with diagonal and stepped cracking."
+    },
+    {
+      "src": "/img/work/crack2.webp",
+      "alt": "Classroom wall with a long horizontal crack and patches of delaminated plaster.",
+      "caption": "Classroom wall with a horizontal crack and plaster delamination."
+    }
+  ],
+  "evidenceNote": "Building-level survey records (locations, occupancy) are not published here.",
+  "scope": "Rapid ATC-20 safety evaluations in Narsingdi and Narayanganj after the 21 November 2025 earthquake.",
+  "publication": "Field reconnaissance; no publication listed.",
+  "outputs": [
+    {
+      "label": "ATC-20 evaluations of more than 50 structures"
+    }
+  ]
+}

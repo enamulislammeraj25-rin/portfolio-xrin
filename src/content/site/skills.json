@@ -1,0 +1,33 @@
+{
+  "skills": [
+    {
+      "name": "Software",
+      "text": "PLAXIS 2D/3D, GeoStudio (SEEP/W), ArcGIS Pro, openLCA, AutoCAD"
+    },
+    {
+      "name": "Laboratory and field",
+      "text": "Index and engineering property tests, direct shear and consolidation testing, ERT acquisition (assisted), ATC-20 rapid safety evaluation"
+    },
+    {
+      "name": "Programming",
+      "text": "Python (Monte Carlo simulation)"
+    }
+  ],
+  "awards": [
+    {
+      "name": "Postgraduate Fellowship",
+      "by": "Bangladesh University of Engineering and Technology",
+      "year": "2025"
+    },
+    {
+      "name": "Technical Education Scholarship",
+      "by": "Bangladesh Technical Education Board",
+      "year": "2019 to 2022"
+    },
+    {
+      "name": "Board Scholarship (SSC)",
+      "by": "Dhaka Education Board",
+      "year": "2016"
+    }
+  ]
+}

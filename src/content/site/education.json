@@ -1,0 +1,50 @@
+{
+  "university": [
+    {
+      "degree": "M.Sc. Engg. (Civil & Geotechnical)",
+      "school": "Bangladesh University of Engineering and Technology (BUET)",
+      "place": "Dhaka",
+      "period": "May 2025 – Feb 2027 (expected)",
+      "grade": "CGPA 3.50 / 4.00",
+      "thesis": "Shear Wave Velocity Based Deterministic and Probabilistic Liquefaction Assessment of DMDP Area in Bangladesh",
+      "supervisor": "Prof. Dr. Mehedi Ahmed Ansary",
+      "coursework": "18 credits; Soil Mechanics I and II, Earthquake Engineering, Reinforced Earth, Constitutive Modeling in Soil Mechanics, Earth Dams and Stability of Slopes."
+    },
+    {
+      "degree": "B.Sc. in Civil Engineering",
+      "school": "Rajshahi University of Engineering and Technology (RUET)",
+      "place": "Rajshahi",
+      "period": "Feb 2019 – Apr 2024",
+      "grade": "CGPA 3.63 / 4.00",
+      "thesis": "Behavior of Single Pile in Cohesionless Soil on Horizontal and Sloping Ground Surface under Lateral Loading",
+      "supervisor": "Prof. Dr. Md. Abdul Alim",
+      "coursework": "161 credits"
+    }
+  ],
+  "school": [
+    {
+      "level": "Higher Secondary Certificate (HSC), Science",
+      "school": "Dhaka College",
+      "period": "2016 – 2018",
+      "result": "GPA 5.00 / 5.00"
+    },
+    {
+      "level": "Secondary School Certificate (SSC), Science",
+      "school": "Motijheel Government Boys' High School",
+      "period": "2014 – 2016",
+      "result": "GPA 5.00 / 5.00"
+    },
+    {
+      "level": "Junior School Certificate (JSC)",
+      "school": "Motijheel Government Boys' High School",
+      "period": "2011 – 2013",
+      "result": "GPA 5.00 / 5.00"
+    },
+    {
+      "level": "Primary School Certificate (PSC)",
+      "school": "Sehachar Government Primary School",
+      "period": "2010",
+      "result": "GPA 5.00 / 5.00"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "HVDM and vacuum-based soft soil improvement, systematic review",
+  "position": 6,
+  "summary": "PRISMA-guided review of 69 eligible studies from 860 records, with emphasis on the High Vacuum Densification Method (HVDM).",
+  "cover": {
+    "src": "/img/covers/hvdm-render.webp",
+    "alt": "3D render of a soft-ground site with rows of vacuum pipes, tamping craters and a crane holding a tamper."
+  },
+  "cat": "review",
+  "group": "Research and manuscripts",
+  "area": "Soft-soil improvement",
+  "kind": "Journal manuscript",
+  "status": "Under peer review",
+  "period": "Submitted Oct 2026",
+  "tags": [
+    "PRISMA",
+    "Soft soil",
+    "Vacuum methods"
+  ],
+  "role": "Co-author. Contributed to the PRISMA-guided systematic review and to manuscript drafting.",
+  "keyOutput": "Journal manuscript, Innovative Infrastructure Solutions (Springer), under peer review.",
+  "context": [
+    "The review synthesises 69 eligible studies, screened from 860 records, on vacuum-based improvement of soft soils.",
+    "It compares treatment mechanisms, geotechnical performance, field applicability and research gaps, with emphasis on HVDM, and proposes a method-selection framework."
+  ],
+  "methods": [
+    "PRISMA-guided identification, screening and eligibility assessment.",
+    "Comparison of treatment mechanisms and geotechnical performance across methods.",
+    "Assessment of field applicability and research gaps.",
+    "Method-selection framework, with emphasis on HVDM."
+  ],
+  "evidenceNote": "Figures and text will be linked after publication.",
+  "scope": "Limited to the 69 eligible studies screened from 860 records on vacuum-based improvement of soft soils.",
+  "publication": "Mottaqi, A., Meraj, M. E. I. B., & Ansary, M. A. Vacuum-based soft soil improvement: A PRISMA-guided systematic review with special emphasis on the High Vacuum Densification Method (HVDM). Innovative Infrastructure Solutions (Springer). Submitted October 2026; under peer review.",
+  "outputs": [
+    {
+      "label": "Journal manuscript under peer review"
+    }
+  ],
+  "backdrop": "glass"
+}

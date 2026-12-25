@@ -1,0 +1,56 @@
+{
+  "steps": [
+    {
+      "date": "Feb 2019",
+      "text": "Began B.Sc. in Civil Engineering at RUET",
+      "link": "/#education"
+    },
+    {
+      "date": "2023–24",
+      "text": "Lateral load tests on model piles, RUET geotechnical lab",
+      "link": "/research/pile-sloping-ground/"
+    },
+    {
+      "date": "Apr 2024",
+      "text": "Completed the B.Sc., CGPA 3.63",
+      "link": "/#education"
+    },
+    {
+      "date": "Dec 2024",
+      "text": "Presented the lateral pile paper online at ICACE 2024",
+      "link": "/publications/"
+    },
+    {
+      "date": "May 2025",
+      "text": "Began M.Sc. Engg. at BUET",
+      "link": "/research/dmdp-liquefaction/"
+    },
+    {
+      "date": "Nov 2025",
+      "text": "Madhabdi earthquake reconnaissance",
+      "link": "/research/madhabdi-reconnaissance/"
+    },
+    {
+      "date": "Dec 2025",
+      "text": "Started the BUET Postgraduate Fellowship",
+      "link": "/#education"
+    },
+    {
+      "date": "Oct 2026",
+      "text": "Systematic review submitted for peer review",
+      "link": "/research/hvdm-review/"
+    },
+    {
+      "date": "Feb 2027",
+      "text": "M.Sc. thesis expected",
+      "link": "/research/dmdp-liquefaction/",
+      "future": true
+    },
+    {
+      "date": "Next",
+      "text": "A PhD position",
+      "link": "/#contact",
+      "future": true
+    }
+  ]
+}

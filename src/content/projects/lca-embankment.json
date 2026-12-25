@@ -1,0 +1,39 @@
+{
+  "title": "Life cycle and cost of reinforced vs conventional road embankments",
+  "position": 7,
+  "summary": "Comparative LCA and LCCA of a geotextile-reinforced wrapped-face embankment and a conventional 1:1 earthen slope, in openLCA.",
+  "cover": {
+    "src": "/img/covers/lca-render.webp",
+    "alt": "3D render of a road embankment cut open to show soil wrapped in layers of geotextile."
+  },
+  "cat": "numerical",
+  "group": "Research and manuscripts",
+  "area": "Sustainable ground engineering",
+  "kind": "Research",
+  "status": "In progress",
+  "tags": [
+    "openLCA",
+    "LCA",
+    "LCCA",
+    "Geotextile"
+  ],
+  "role": "Developing the analysis; first author of the manuscript in preparation (with Prof. Dr. Mehedi Ahmed Ansary).",
+  "keyOutput": "Journal manuscript in preparation (Meraj & Ansary).",
+  "context": [
+    "A comparative life cycle assessment (LCA) and life cycle cost assessment (LCCA) of a geotextile-reinforced wrapped-face road embankment and a conventional 1:1 earthen slope, for a rural road in Jamalpur–Gaibandha, Bangladesh."
+  ],
+  "methods": [
+    "openLCA with ecoinvent v3.12 and the EF 3.1 impact method.",
+    "Construction and transportation stages.",
+    "Water-induced erosion and reconstruction, and maintenance.",
+    "Long-term cost and sensitivity analysis."
+  ],
+  "evidenceNote": "Results are not shown while the work is in progress.",
+  "scope": "One rural road section in Jamalpur–Gaibandha, Bangladesh, covering construction, transportation, erosion and reconstruction, and maintenance.",
+  "publication": "Manuscript in preparation (Meraj & Ansary).",
+  "outputs": [
+    {
+      "label": "Journal manuscript in preparation"
+    }
+  ]
+}

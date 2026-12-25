@@ -1,0 +1,46 @@
+{
+  "title": "Vs-based liquefaction assessment of the DMDP area",
+  "position": 1,
+  "summary": "Deterministic, probabilistic and manifestation-based assessment using about 400 downhole Vs profiles across 1,530 km².",
+  "cover": {
+    "src": "/img/research/dmdp-inset.webp",
+    "alt": "Map of Bangladesh with the DMDP area around Dhaka marked at true size, and an enlarged view of the DMDP area coloured by ground elevation from SRTM data, from low (green) to high (red), with the main rivers in blue."
+  },
+  "cat": "numerical",
+  "group": "Research and manuscripts",
+  "area": "Earthquake-induced ground failure",
+  "kind": "M.Sc. thesis",
+  "status": "Ongoing",
+  "period": "May 2025 – Feb 2027 (expected)",
+  "tags": [
+    "Vs profiles",
+    "Monte Carlo",
+    "Bayesian",
+    "GIS"
+  ],
+  "role": "M.Sc. thesis researcher, BUET.",
+  "supervisor": "Prof. Dr. Mehedi Ahmed Ansary",
+  "keyOutput": "M.Sc. thesis (expected February 2027) and a journal manuscript in preparation.",
+  "context": [
+    "The thesis applies shear-wave-velocity-based liquefaction procedures to a regional dataset of approximately 400 downhole Vs profiles, with associated SPT and geotechnical borehole data.",
+    "The profiles span Pleistocene and Holocene deposits across the 1,530 km² DMDP area around Dhaka."
+  ],
+  "methods": [
+    "Liquefaction susceptibility screening.",
+    "Deterministic triggering with the Andrus–Stokoe and Kayen et al. (2013) procedures.",
+    "A Monte Carlo framework (Python) for uncertainty analysis, compared with the Kayen probabilistic model and Juang Bayesian mapping.",
+    "Manifestation indices: LPI, LPIish and LSN.",
+    "GIS-based regional mapping of liquefaction potential and manifestation severity (ArcGIS Pro)."
+  ],
+  "evidenceNote": "Results are not shown while the thesis is in progress. The borehole and Vs dataset is not public.",
+  "scope": "Regional study of the 1,530 km² DMDP area around Dhaka, in Pleistocene and Holocene deposits, using about 400 downhole Vs profiles with SPT and borehole data.",
+  "publication": "Manuscript in preparation (Meraj & Ansary).",
+  "outputs": [
+    {
+      "label": "M.Sc. thesis, expected February 2027"
+    },
+    {
+      "label": "Journal manuscript in preparation"
+    }
+  ]
+}

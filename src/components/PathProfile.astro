@@ -3,7 +3,8 @@
 // the line is solid up to "Now" and dashed after it. Phones get a vertical list.
 import { path } from '../data/site';
 const n = path.length;
-const nowAt = path.findIndex((p) => p.future) - 0.5; // between the last past step and the first future one
+const next = path.findIndex((p) => p.future);
+const nowAt = (next < 0 ? n : next) - 0.5; // between the last past step and the first future one
 const X = (i: number) => ((i + 0.5) / (n + 1)) * 1000; // one spare column on the right: the line runs on past "Next"
 // Deterministic gentle relief, in viewBox units (0–1000 by 0–100).
 const Y = (x: number) => 52 + 15 * Math.sin(x / 118 + 0.6) + 7 * Math.sin(x / 47 + 1.9) + 3 * Math.sin(x / 19);

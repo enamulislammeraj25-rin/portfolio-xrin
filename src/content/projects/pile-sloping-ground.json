@@ -1,0 +1,61 @@
+{
+  "title": "Lateral response of single piles on level and sloping ground",
+  "position": 3,
+  "summary": "Model-scale lateral load tests on 25 mm stainless-steel piles in cohesionless soil on level and sloping ground.",
+  "cover": {
+    "src": "/img/covers/pile-test-setup.webp",
+    "alt": "Model pile test tank filled with sand and the lateral loading frame, from the ICACE 2024 paper."
+  },
+  "cat": "lab",
+  "group": "Field and laboratory",
+  "area": "Laterally loaded piles",
+  "kind": "B.Sc. thesis",
+  "status": "ICACE 2024",
+  "period": "2023 – 2024",
+  "tags": [
+    "Model tests",
+    "Lateral load",
+    "Sloping ground"
+  ],
+  "role": "B.Sc. thesis, Geotechnical Engineering Laboratory, RUET.",
+  "supervisor": "Prof. Dr. Md. Abdul Alim",
+  "keyOutput": "Conference paper at ICACE 2024 (presented online) and the B.Sc. thesis.",
+  "context": [
+    "Model-scale lateral load tests on 25 mm stainless-steel piles in cohesionless soil, under level, 1V:6H and 1V:3H ground conditions, with loading along and against the slope."
+  ],
+  "methods": [
+    "Pile slenderness ratios L/D = 23 and 26.",
+    "Ground surface: level, 1V:6H and 1V:3H.",
+    "Lateral loading along and against the slope direction."
+  ],
+  "blocks": [
+    {
+      "heading": "Findings",
+      "points": [
+        "The pile carried less lateral load on sloping ground than on level ground, and the loss grew as the slope got steeper.",
+        "At 12.5 mm of movement, a pile pulled along the slope lost 13% of its level-ground capacity on the 1V:6H slope and 32% on the 1V:3H slope.",
+        "Pulled against the slope, it lost 10% and 21%. Loading along the slope was the weaker direction on both slopes.",
+        "The longer pile (L/D = 26) resisted more than the shorter one (L/D = 23)."
+      ],
+      "charts": "pile"
+    }
+  ],
+  "scope": "Model-scale tests with 25 mm stainless-steel piles in cohesionless soil, L/D of 23 and 26, on level, 1V:6H and 1V:3H ground.",
+  "publication": "Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh.",
+  "outputs": [
+    {
+      "label": "Full paper (PDF, 444 KB)",
+      "file": "/files/icace-2024/meraj-2024-icace-single-pile-sloping-ground.pdf"
+    },
+    {
+      "label": "Presented online at ICACE 2024, CUET, 12–14 December 2024"
+    },
+    {
+      "label": "Conference paper on ResearchGate",
+      "href": "https://www.researchgate.net/publication/389965030_Behavior_of_single_pile_in_cohesionless_soil_on_horizontal_and_sloping_ground_surface_under_lateral_loading"
+    },
+    {
+      "label": "B.Sc. thesis, RUET, 2024"
+    }
+  ]
+}

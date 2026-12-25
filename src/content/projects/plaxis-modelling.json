@@ -1,0 +1,147 @@
+{
+  "title": "Numerical modelling in PLAXIS 2D and 3D",
+  "position": 5,
+  "summary": "Replications of published deep excavation, tunnelling and embankment cases, with key outputs compared against reported results.",
+  "cover": {
+    "src": "/img/covers/plaxis-deformed.webp",
+    "alt": "PLAXIS 2D deformed mesh of a strutted diaphragm-wall excavation."
+  },
+  "cat": "numerical",
+  "group": "Numerical practice",
+  "area": "Computational geotechnics",
+  "kind": "Numerical",
+  "status": "Self-directed",
+  "tags": [
+    "PLAXIS 2D/3D",
+    "Mohr–Coulomb",
+    "Consolidation"
+  ],
+  "role": "Self-directed. Models built from data reported in the source papers and tutorials.",
+  "keyOutput": "Two sets of six model figures, each with a PDF.",
+  "context": [
+    "Self-directed PLAXIS 2D and 3D studies based on published papers, with key model outputs compared with the reported results.",
+    "These are replications for learning and verification. They are not presented as original research."
+  ],
+  "methods": [
+    "Staged excavation, groundwater drawdown and structural support modelling.",
+    "Coupled consolidation, drainage and strength-reduction (safety) analysis.",
+    "Comparison of wall deflection, settlement and pore-pressure outputs with published results."
+  ],
+  "blocks": [
+    {
+      "heading": "Sukhumvit MRT Station deep excavation, Bangkok",
+      "tag": "PLAXIS 2D · Mohr–Coulomb",
+      "body": [
+        "Reproduction of the published Sukhumvit MRT Station deep excavation case using the Mohr–Coulomb soil model. The model was built from the case data reported in the original paper: soil stratigraphy, diaphragm wall, support system, staged top-down excavation and groundwater drawdown.",
+        "The focus was horizontal wall deflection as excavation progressed. The calculated response was compared with the published numerical results and field inclinometer measurements. The work also noted the practical limitations of the Mohr–Coulomb model for deep excavation analysis."
+      ],
+      "figs": [
+        {
+          "src": "/img/work/geometry.webp",
+          "alt": "PLAXIS 2D model geometry showing soil layers, diaphragm wall and struts.",
+          "caption": "Model geometry and soil stratigraphy",
+          "pdf": "/files/sukhumvit-excavation/01-geometry-stratigraphy.pdf"
+        },
+        {
+          "src": "/img/work/mesh.webp",
+          "alt": "Finite-element mesh with refinement near the excavation.",
+          "caption": "Finite-element mesh and local refinement",
+          "pdf": "/files/sukhumvit-excavation/02-mesh-refinement.pdf"
+        },
+        {
+          "src": "/img/work/drawdown.webp",
+          "alt": "Groundwater drawdown and initial pore-pressure condition.",
+          "caption": "Groundwater drawdown and initial pore pressure",
+          "pdf": "/files/sukhumvit-excavation/03-groundwater-drawdown.pdf"
+        },
+        {
+          "src": "/img/work/deflection.webp",
+          "alt": "Plot of diaphragm-wall horizontal deflection with depth for successive excavation stages.",
+          "caption": "Wall deflection through excavation stages",
+          "pdf": "/files/sukhumvit-excavation/04-wall-deflection.pdf"
+        },
+        {
+          "src": "/img/work/deformed.webp",
+          "alt": "Deformed mesh at the final excavation stage.",
+          "caption": "Deformed mesh at final excavation stage",
+          "pdf": "/files/sukhumvit-excavation/05-deformed-mesh.pdf"
+        },
+        {
+          "src": "/img/work/axial.webp",
+          "alt": "Axial force distribution in the wall at the final excavation stage.",
+          "caption": "Structural axial forces at final stage",
+          "pdf": "/files/sukhumvit-excavation/06-axial-forces.pdf"
+        }
+      ]
+    },
+    {
+      "heading": "Other published cases",
+      "tag": "PLAXIS 2D/3D",
+      "points": [
+        "Deep excavations in central Hanoi and Ho Chi Minh City: diaphragm-wall deflection and ground-surface settlement; adjacent-building settlement for the Ho Chi Minh City case.",
+        "Greenfield TBM tunnelling in layered soil: surface-settlement profile above the tunnel, compared with the published study.",
+        "DCM-column-supported embankment with a fibre-reinforced load-transfer platform: settlement, lateral displacement and stress transfer.",
+        "Staged road-embankment and PVD-assisted consolidation models."
+      ],
+      "body": [
+        "Figures for these cases are not yet posted."
+      ]
+    },
+    {
+      "heading": "Road embankment on soft soil, tutorial benchmark",
+      "tag": "PLAXIS 3D · Bentley Tutorial 6",
+      "body": [
+        "Replication of the Bentley PLAXIS 3D Tutorial 6 road-embankment benchmark: staged construction, consolidation, drainage effects, excess pore-pressure development and dissipation, and strength-reduction safety analysis. Outputs were checked against the tutorial reference behaviour.",
+        "This is a tutorial benchmark used to practise model set-up and verification. It is not original research."
+      ],
+      "figs": [
+        {
+          "src": "/img/work/p3d-pexcess-contours.webp",
+          "alt": "Contour plot of excess pore pressure during embankment construction.",
+          "caption": "Excess pore pressure contours during construction",
+          "pdf": "/files/plaxis3d-embankment/01-pexcess-contours.pdf"
+        },
+        {
+          "src": "/img/work/p3d-pexcess-distribution.webp",
+          "alt": "Distribution of excess pore pressure beneath the embankment.",
+          "caption": "Excess pore pressure distribution",
+          "pdf": "/files/plaxis3d-embankment/02-pexcess-distribution.pdf"
+        },
+        {
+          "src": "/img/work/p3d-pexcess-time.webp",
+          "alt": "Plot of excess pore pressure against time during construction.",
+          "caption": "Excess pore pressure over time",
+          "pdf": "/files/plaxis3d-embankment/03-pexcess-time.pdf"
+        },
+        {
+          "src": "/img/work/p3d-pexcess-case2.webp",
+          "alt": "Excess pore pressure results for the second case.",
+          "caption": "Excess pore pressure, case 2",
+          "pdf": "/files/plaxis3d-embankment/04-pexcess-case2.pdf"
+        },
+        {
+          "src": "/img/work/p3d-drains-comparison.webp",
+          "alt": "Comparison of pore-pressure dissipation with and without drains.",
+          "caption": "Dissipation with and without drains",
+          "pdf": "/files/plaxis3d-embankment/05-drains-comparison.pdf"
+        },
+        {
+          "src": "/img/work/p3d-msf-displacement.webp",
+          "alt": "Plot of the strength-reduction factor against displacement.",
+          "caption": "Safety factor (ΣMsf) against displacement",
+          "pdf": "/files/plaxis3d-embankment/06-msf-displacement.pdf"
+        }
+      ]
+    }
+  ],
+  "scope": "Replications of published cases and a software tutorial, done for learning and verification. Not original research.",
+  "publication": "Not published. Replications of published cases and a software tutorial.",
+  "outputs": [
+    {
+      "label": "Sukhumvit model: 6 figures with PDFs (above)"
+    },
+    {
+      "label": "PLAXIS 3D tutorial: 6 figures with PDFs (above)"
+    }
+  ]
+}

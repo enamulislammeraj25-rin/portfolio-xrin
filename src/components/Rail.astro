@@ -14,7 +14,7 @@ const items = [
     {items.map((l) => (
       <li>
         <a href={l.href} rel={l.me ? 'me noopener' : undefined} aria-label={l.name}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[l.icon]} />
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false" set:html={icons[l.icon] ?? icons.Link} />
           <span class:list={['tip m', { lc: l.lc }]} aria-hidden="true">{l.tip}</span>
         </a>
       </li>

@@ -1,19 +1,16 @@
 ---
-import { projects, cats } from '../data/projects';
+import { cards as list, cats } from '../data/projects';
 interface Props { id: string; intro?: boolean }
 const { id, intro = false } = Astro.props;
 const slugStatus = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
-const count = (c: string) => projects.filter((p) => p.cat === c).length;
+const count = (c: string) => list.filter((p) => p.cat === c).length;
 const labels: Record<string, string> = { field: 'Field Survey', lab: 'Laboratory', numerical: 'Numerical & Data', review: 'Review' };
 const filterLabels: Record<string, string> = { field: 'Field', lab: 'Laboratory', numerical: 'Numerical & Data', review: 'Review' };
 const catLabel = (c: string) => labels[c] ?? '';
 const small = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'vs', 'with']);
 const titleCase = (t: string) => t.split(' ').map((w, i) => (i > 0 && small.has(w.toLowerCase()) ? w.toLowerCase() : w.split(/([-–])/).map((x) => (x.length > 1 && x === x.toLowerCase() ? x[0].toUpperCase() + x.slice(1) : x)).join(''))).join(' ');
 const titleHtml = (t: string) => titleCase(t).replace(/^Vs-/, 'V<sub>S</sub>-');
-// Thesis first as the feature, then projects with real photographs, then the drawn ones.
-const order = ['dmdp-liquefaction', 'madhabdi-reconnaissance', 'pile-sloping-ground', 'ert-survey', 'plaxis-modelling', 'hvdm-review', 'lca-embankment', 'sand-tda'];
-const rank = (s: string) => { const i = order.indexOf(s); return i < 0 ? 99 : i; };
-const list = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
+// Which part of a cover stays visible in the card, for the covers that need it.
 const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pile-sloping-ground': '50% 40%', 'ert-survey': '50% 45%', 'plaxis-modelling': '20% 30%', 'hvdm-review': '50% 80%' };
 ---
 <div class="sc-wrap">
@@ -52,6 +49,7 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
   <ul class="sc-grid" role="list">
     {list.map((p, i) => {
       const feat = i === 0;
+      const map = p.cover.src.includes('dmdp'); // the elevation map has its own north arrow, scale and legend
       const st = slugStatus(p.status);
       return (
         <li id={`p-${p.slug}`} class:list={['sc', { feat, art: p.cover.src.includes('/research/') && !feat }]} data-cat={p.cat}>
@@ -59,7 +57,7 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
             <span class="sc-vis">
               <img src={p.cover.src} width={p.cover.w} height={p.cover.h} alt={p.cover.alt} loading={feat ? 'eager' : 'lazy'} decoding="async" style={pos[p.slug] ? `object-position:${pos[p.slug]}` : undefined}>
               {p.cover.src.includes('-render') && <span class="sc-ill" aria-hidden="true">3D render</span>}
-              {feat && (
+              {feat && map && (
                 <>
                   <svg class="sc-n" viewBox="0 0 20 34" aria-hidden="true"><text x="10" y="9" text-anchor="middle">N</text><path d="M10 13 L16 32 L10 27 L4 32 Z"/></svg>
                   <span class="sc-scale" aria-hidden="true"><i></i><b>0</b><b>5</b><b>10 km</b></span>
@@ -75,7 +73,7 @@ const pos: Record<string, string> = { 'madhabdi-reconnaissance': '50% 30%', 'pil
               </span>
               <h3 set:html={titleHtml(p.title)} />
               <span class="sc-d">{p.summary}</span>
-              {feat && (
+              {feat && p.slug === 'dmdp-liquefaction' && (
                 <span class="sc-stats">
                   <span><b>1,530 <small>km²</small></b><em>Study area</em></span>
                   <span><b>≈ 400</b><em>Vs profiles</em></span>

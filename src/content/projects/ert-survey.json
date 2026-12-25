@@ -1,0 +1,69 @@
+{
+  "title": "Electrical resistivity tomography survey, BUET campus",
+  "position": 4,
+  "summary": "Assisted electrode layout, cabling and data acquisition on a PASI ERT survey on the BUET campus.",
+  "cover": {
+    "src": "/img/work/ert-electrode-line.webp",
+    "alt": "Line of electrode stakes with orange cables across the BUET campus lawn."
+  },
+  "cat": "field",
+  "group": "Field and laboratory",
+  "area": "Geophysical site characterisation",
+  "kind": "Field survey",
+  "status": "Assisted",
+  "tags": [
+    "ERT",
+    "PASI system",
+    "Site characterisation"
+  ],
+  "role": "Assisting team member: electrode layout, cabling and data acquisition.",
+  "keyOutput": "Hands-on ERT field acquisition (assisted).",
+  "context": [
+    "An electrical resistivity tomography (ERT) field survey on the BUET campus, using a PASI resistivity and tomography system."
+  ],
+  "methods": [
+    "Electrode line layout on site.",
+    "Cabling through link boxes to the acquisition console.",
+    "Data acquisition on the PASI console."
+  ],
+  "evidence": [
+    {
+      "src": "/img/work/ert-console.webp",
+      "alt": "Kneeling at the open PASI acquisition console connected to batteries and cables on a lawn.",
+      "caption": "At the PASI acquisition console during the survey."
+    },
+    {
+      "src": "/img/work/ert-setup.webp",
+      "alt": "Open PASI equipment cases, batteries and cables laid out on grass.",
+      "caption": "Field set-up: PASI cases, batteries and cabling."
+    },
+    {
+      "src": "/img/work/ert-electrode-line.webp",
+      "alt": "A straight line of electrode stakes with orange cables across a campus lawn.",
+      "caption": "Electrode line on the BUET campus lawn."
+    },
+    {
+      "src": "/img/work/ert-electrodes-close.webp",
+      "alt": "Close view of electrode stakes and take-out cables in the grass.",
+      "caption": "Electrode stakes and take-out cables."
+    },
+    {
+      "src": "/img/work/ert-spread.webp",
+      "alt": "Overhead view of the console, link boxes and electrode cables.",
+      "caption": "Instrument spread: console, link boxes and electrode cables."
+    },
+    {
+      "src": "/img/work/ert-console-boxes.webp",
+      "alt": "PASI acquisition console with link boxes and batteries.",
+      "caption": "PASI acquisition console and link boxes."
+    }
+  ],
+  "evidenceNote": "Survey results are not shown here.",
+  "scope": "Assisted with field acquisition only. Survey results are not part of this page.",
+  "publication": "Field survey; no publication.",
+  "outputs": [
+    {
+      "label": "Hands-on ERT acquisition experience (assisted)"
+    }
+  ]
+}

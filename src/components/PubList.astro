@@ -21,10 +21,10 @@ const H = level;
                 <details class="cite-d">
                   <summary>Cite</summary>
                   <div class="cite-box">
-                    <p class="m">APA</p><p class="cite-t" id={`cite-apa-${gi}-${ii}${home ? 'h' : ''}`}>{it.cite.apa}</p>
-                    <button class="copy m" type="button" aria-live="polite" data-copy={`cite-apa-${gi}-${ii}${home ? 'h' : ''}`}>Copy APA</button>
-                    <p class="m">BibTeX</p><pre class="cite-t" id={`cite-bib-${gi}-${ii}${home ? 'h' : ''}`}>{it.cite.bibtex}</pre>
-                    <button class="copy m" type="button" aria-live="polite" data-copy={`cite-bib-${gi}-${ii}${home ? 'h' : ''}`}>Copy BibTeX</button>
+                    {it.cite.apa && (<><p class="m">APA</p><p class="cite-t" id={`cite-apa-${gi}-${ii}${home ? 'h' : ''}`}>{it.cite.apa}</p>
+                    <button class="copy m" type="button" aria-live="polite" data-copy={`cite-apa-${gi}-${ii}${home ? 'h' : ''}`}>Copy APA</button></>)}
+                    {it.cite.bibtex && (<><p class="m">BibTeX</p><pre class="cite-t" id={`cite-bib-${gi}-${ii}${home ? 'h' : ''}`}>{it.cite.bibtex}</pre>
+                    <button class="copy m" type="button" aria-live="polite" data-copy={`cite-bib-${gi}-${ii}${home ? 'h' : ''}`}>Copy BibTeX</button></>)}
                   </div>
                 </details>
               )}

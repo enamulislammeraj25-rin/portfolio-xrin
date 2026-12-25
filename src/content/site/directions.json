@@ -1,0 +1,49 @@
+{
+  "directions": [
+    {
+      "id": "ground-failure",
+      "title": "Earthquake-induced ground failure",
+      "text": "Liquefaction triggering and manifestation from in-situ data such as Vs and SPT profiles.",
+      "projects": [
+        "dmdp-liquefaction",
+        "madhabdi-reconnaissance",
+        "ert-survey"
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "title": "Uncertainty and reliability",
+      "text": "Probabilistic and Bayesian treatment of geotechnical hazard, with Monte Carlo simulation.",
+      "projects": [
+        "dmdp-liquefaction"
+      ]
+    },
+    {
+      "id": "mapping",
+      "title": "Regional hazard mapping",
+      "text": "GIS-based mapping and seismic microzonation from regional borehole datasets.",
+      "projects": [
+        "dmdp-liquefaction"
+      ]
+    },
+    {
+      "id": "computational",
+      "title": "Computational geotechnics",
+      "text": "Finite-element analysis of excavations, piles, embankments and soil–structure interaction.",
+      "projects": [
+        "plaxis-modelling",
+        "pile-sloping-ground"
+      ]
+    },
+    {
+      "id": "sustainable",
+      "title": "Sustainable ground engineering",
+      "text": "Soft-soil improvement and life cycle assessment of geotechnical alternatives.",
+      "projects": [
+        "hvdm-review",
+        "lca-embankment",
+        "sand-tda"
+      ]
+    }
+  ]
+}
