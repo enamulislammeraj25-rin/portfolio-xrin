@@ -26,8 +26,8 @@ export type Project = {
   slug: string;
   cat: 'field' | 'lab' | 'numerical' | 'review';
   cover: Cover;
-  // Drawn background behind the whole project page: /img/bg/<name>.webp and <name>-sm.webp
-  backdrop?: string;
+  // 'glass': plain dark page with soft, blurred light instead of the contour lines
+  backdrop?: 'glass';
   title: string;
   kind: string;
   group: string;
@@ -92,7 +92,7 @@ const all: Project[] = [
     slug: 'hvdm-review',
     cat: 'review',
     cover: { src: '/img/covers/hvdm-render.webp', w: 1200, h: 675, alt: '3D render of a soft-ground site with rows of vacuum pipes, tamping craters and a crane holding a tamper.' },
-    backdrop: 'flow-hvdm',
+    backdrop: 'glass',
     group: 'Research and manuscripts',
     area: 'Soft-soil improvement',
     keyOutput: 'Journal manuscript, Innovative Infrastructure Solutions (Springer), under peer review.',
