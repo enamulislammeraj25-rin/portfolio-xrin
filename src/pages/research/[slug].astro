@@ -64,7 +64,7 @@ const methodsHead = p.blocks?.some((b) => b.figs) ? 'Models and evidence' : 'Res
 
       {p.evidence && (
         <section aria-labelledby="h-ev">
-          <h2 class="m" id="h-ev">Field photographs</h2>
+          <h2 class="m" id="h-ev">{p.cat === 'lab' ? 'Laboratory photographs' : 'Field photographs'}</h2>
           <div class="figs">{p.evidence.map((f) => <Figure fig={f} photo />)}</div>
         </section>
       )}

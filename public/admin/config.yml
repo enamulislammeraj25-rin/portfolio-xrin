@@ -156,7 +156,7 @@ collections:
               - { name: figs, label: Figures, label_singular: figure, widget: list, required: false, collapsed: true, summary: '{{fields.caption}}', thumbnail: src, fields: [{ include: figure }] }
               - { name: charts, widget: hidden }
       - name: photos
-        label: Field photographs
+        label: Photographs
         fields:
           - { name: evidence, label: Photographs, label_singular: photograph, widget: list, required: false, collapsed: true, summary: '{{fields.caption}}', thumbnail: src, fields: [{ include: figure }] }
           - { name: evidenceNote, label: Note about the figures, widget: text, required: false, hint: 'Example: Survey results are not shown here.' }

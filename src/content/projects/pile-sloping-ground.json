@@ -39,6 +39,38 @@
       "charts": "pile"
     }
   ],
+  "evidence": [
+    {
+      "src": "/img/uploads/pile-level-ground.webp",
+      "alt": "Concrete tank filled level with sand, with a steel model pile, a pulling wire and a dial gauge.",
+      "caption": "Level ground, ready for loading."
+    },
+    {
+      "src": "/img/uploads/pile-slope-1v6h.webp",
+      "alt": "The same tank with the sand sloping gently down towards the pulling side.",
+      "caption": "Milder slope, 1V:6H, with the pile pulled along the slope."
+    },
+    {
+      "src": "/img/uploads/pile-slope-1v3h.webp",
+      "alt": "The same tank with the sand sloping more steeply down towards the pulling side.",
+      "caption": "Steeper slope, 1V:3H, with the pile pulled along the slope."
+    },
+    {
+      "src": "/img/uploads/pile-dial-gauge.webp",
+      "alt": "Close view of the steel pile in sand, with a wire tied to its head and a dial gauge touching it near the ground.",
+      "caption": "Model pile with the loading wire, and the dial gauge just above the ground surface."
+    },
+    {
+      "src": "/img/uploads/pile-tank-from-above.webp",
+      "alt": "The sand tank seen from above, with the pile, the dial gauge and the wire running to the right.",
+      "caption": "Test tank from above."
+    },
+    {
+      "src": "/img/uploads/direct-shear-machine.webp",
+      "alt": "Hand-operated direct shear machine with a brass shear box, a proving ring and dial gauges.",
+      "caption": "Direct shear test machine."
+    }
+  ],
   "scope": "Model-scale tests with 25 mm stainless-steel piles in cohesionless soil, L/D of 23 and 26, on level, 1V:6H and 1V:3H ground.",
   "publication": "Meraj, M. E. I. B., Hridoy, K. H., & Alim, M. A. (2024). Behavior of single pile in cohesionless soil on horizontal and sloping ground surface under lateral loading. Proceedings of the 7th International Conference on Advances in Civil Engineering (ICACE 2024), CUET, Chattogram, Bangladesh.",
   "outputs": [
